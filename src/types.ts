@@ -9,7 +9,8 @@ export type IntelligenceMetric =
   | 'frontierCode'
   | 'hleDiamond'
   | 'liveBench'
-  | 'arenaText';
+  | 'arenaText'
+  | 'arenaWebDev';
 
 export interface PriceTier {
   input: number;

@@ -1,90 +1,45 @@
-import { useState } from 'react';
-import { BookOpen, ChevronDown, ChevronUp } from 'lucide-react';
+import './Reference.css';
 
-const GLOSSARY_ITEMS = [
+const terms = [
   {
-    term: 'Tokens (Input vs. Output)',
-    definition:
-      'AI APIs bill by tokens — roughly 1,000 tokens ≈ 750 English words. Input tokens are everything you send in (prompt, files, chat history). Output tokens are everything the AI writes back — and usually cost 3×–5× more than input.',
+    term: 'Benchmarks and Arena Elo',
+    definition: 'AA Index, FrontierCode, HLE-Diamond and LiveBench score performance on test tasks. Arena Elo measures which answers or web apps people prefer in blind votes.',
   },
   {
-    term: 'Prompt Caching',
-    definition:
-      'An automatic billing discount (often 75–98% off input price) when you reuse the exact same beginning of a prompt across turns — huge for coding agents that keep re-reading the same codebase.',
+    term: 'Pareto frontier',
+    definition: 'On Frontier, higher scores sit at the top and lower costs to the left. The dashed line connects the highest scores available at each budget. Hollow markers show open weights.',
   },
   {
-    term: 'Hidden Thinking Tokens ("Thinking Tax")',
-    definition:
-      'Reasoning models think step-by-step behind the scenes before answering. Those hidden thinking tokens are billed at full output price — so a cheap-looking model that thinks for 200k tokens can cost more per answer than a pricier concise model.',
+    term: 'Tharum rank',
+    definition: 'Rank #1 is closest to the highest benchmark result and the lowest price. We scale benchmark results and logarithmic costs to the same range and give both equal weight. Changing the benchmark, cost lens or hosting can change the ranking. Filtering the list keeps each model’s place.',
   },
   {
-    term: 'Pareto Frontier (Amber Dashed Line)',
-    definition:
-      'Connects the best-value models at every price level. Any model sitting below and to the right of the amber line is beaten by another model that is BOTH smarter and cheaper.',
+    term: 'Input and output tokens',
+    definition: 'About 1,000 tokens represent 750 English words. Input includes your prompt, files and chat history. The model generates the output, often priced at 3–5 times the input rate.',
   },
   {
-    term: 'Official Direct API vs. US/EU-Hosted Endpoints',
-    definition:
-      'For open-weights Chinese models (DeepSeek, Kimi, GLM, Qwen), the lab\'s own API is often cheaper, while Western cloud hosts (Fireworks US-Only, Together AI, AWS Bedrock) keep data inside the US/EU under Western billing — sometimes at a 10–120% premium.',
+    term: 'Hidden thinking tokens',
+    definition: 'A model can generate reasoning tokens before it writes the visible answer. Providers can bill these at the full output rate, so even a low price per token can add up to a high cost per task.',
   },
   {
-    term: 'Objective Benchmarks vs. Arena Elo',
-    definition:
-      'AA Intelligence Index, LiveBench 2.0, and FrontierCode grade verifiable right/wrong answers. LMArena Elo measures blind human votes — useful for chat feel, but humans often reward longer, nicer-looking replies even when a shorter answer is more accurate.',
+    term: 'Prompt caching',
+    definition: 'A provider can reuse the identical beginning of a prompt, for example when a coding agent reads the same files repeatedly. Discounts on that input can reach 75–98%.',
+  },
+  {
+    term: 'Direct API and US/EU hosting',
+    definition: 'Direct prices come from the model developer. US or EU hosts such as Fireworks, Together AI and AWS Bedrock can charge a premium of 10–120%. Check the specific endpoint for data residency.',
   },
 ];
 
 export function GlossarySection() {
-  const [open, setOpen] = useState(false);
-
   return (
-    <section
-      id="glossary"
-      className="rounded-xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900"
-    >
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-blue-600 dark:hover:bg-slate-800/50"
-      >
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-400">
-            <BookOpen className="h-4 w-4" aria-hidden="true" />
-          </div>
-          <div>
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
-              New to AI model pricing &amp; benchmarks? Plain-English Glossary
-            </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Quick 1-minute guide to tokens, prompt caching, hidden thinking, Pareto frontier, and US/EU hosting
-            </p>
-          </div>
+    <dl className="radar-terms">
+      {terms.map(({ term, definition }) => (
+        <div key={term}>
+          <dt>{term}</dt>
+          <dd>{definition}</dd>
         </div>
-        {open ? (
-          <ChevronUp className="h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
-        ) : (
-          <ChevronDown className="h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
-        )}
-      </button>
-
-      {open && (
-        <div className="grid gap-4 border-t border-slate-100 p-5 sm:grid-cols-2 lg:grid-cols-3 dark:border-slate-800">
-          {GLOSSARY_ITEMS.map((item) => (
-            <div
-              key={item.term}
-              className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/40"
-            >
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
-                {item.term}
-              </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                {item.definition}
-              </p>
-            </div>
-          ))}
-        </div>
-      )}
-    </section>
+      ))}
+    </dl>
   );
 }

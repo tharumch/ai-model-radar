@@ -1,0 +1,16 @@
+/* Adapted from React Bits Animated List, see public/react-bits-LICENSE.txt */
+.animated-list__track { display: grid; }
+.animated-list__track button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .12rem .7rem;
+  align-items: center;
+  padding: .75rem 1rem;
+  text-align: left;
+  font: 500 1rem/1.25 var(--sans);
+  letter-spacing: -.02em;
+}
+.animated-list__track button + button { border-top: 1px solid var(--line); }
+.animated-list__track button:is(:hover,:focus-visible,[aria-pressed=true]) { background: var(--raised); }
+.animated-list__track button:focus-visible { outline-offset: -2px; }
+.animated-list__track small { grid-column: 1/-1; font: 400 .8rem/1.35 var(--mono); color: var(--copy); }

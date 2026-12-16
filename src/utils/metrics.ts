@@ -8,148 +8,92 @@ import type {
   VerificationStatus,
 } from '../types';
 
-export interface LensMeta {
-  id: CostLens;
-  label: string;
-  shortLabel: string;
-  unit: string;
-  axisLabel: string;
-  plainSummary: string;
-  formulaText: string;
-  exampleText: string;
-}
-
-export const COST_LENSES: Record<CostLens, LensMeta> = {
-  blended: {
-    id: 'blended',
-    label: 'Standard Blended (3:1)',
-    shortLabel: 'Blended 3:1',
-    unit: '/ 1M tokens',
-    axisLabel: 'Blended Sticker Cost ($ / 1M tokens, log scale)',
-    plainSummary:
-      'Fair sticker-price baseline assuming 3 parts input (reading context) to 1 part output (writing an answer), with no caching discount.',
-    formulaText: '(3 × Input Price + 1 × Output Price) ÷ 4',
-    exampleText:
-      'If a model costs $2/1M input and $10/1M output: (3×$2 + $10) ÷ 4 = $4.00 per 1M blended tokens.',
-  },
+export const COST_LENSES = {
   reasoning: {
     id: 'reasoning',
-    label: 'Reasoning-Adjusted (Real Task Cost)',
-    shortLabel: 'Real Task Cost',
-    unit: '/ hard task',
-    axisLabel: 'Measured Real Cost per Hard Benchmark Task (USD, log scale)',
-    plainSummary:
-      'What it actually costs in real dollars to finish a hard standardized task — including every hidden "thinking" token the model burns before answering.',
-    formulaText: 'Measured USD per Artificial Analysis Intelligence Index v5.0.2 task',
-    exampleText:
-      'Claude Fable 5.2 and GPT-6.3 Astra share the exact same $8/$40 sticker price, yet Fable costs $26.54/task vs. Astra\'s $6.13/task because Fable writes ~6× more thinking/output tokens.',
+    label: 'Cost per task',
+    shortLabel: 'Task cost',
+    unit: '/ task',
+    plainSummary: 'Average cost of one Artificial Analysis task, including hidden reasoning tokens.',
+    formulaText: 'Direct API costs are measured. Other host prices scale with the ratio of blended token prices.',
+  },
+  blended: {
+    id: 'blended',
+    label: 'Blended cost per 1M tokens',
+    shortLabel: 'Blended 3:1',
+    unit: '/ 1M tokens',
+    plainSummary: 'Three input tokens for every output token, without caching.',
+    formulaText: '(3 × input price + output price) ÷ 4',
   },
   agentic: {
     id: 'agentic',
-    label: 'Agentic Coding (Cached + Thinking)',
-    shortLabel: 'Agentic Coding',
-    unit: '/ 20-turn session',
-    axisLabel: 'Estimated 20-Turn Coding Session Cost (USD, log scale)',
-    plainSummary:
-      'Models a real coding-agent loop (like Cursor/Claude Code): re-reading a codebase with 80% prompt cache hits, plus output scaled by each model\'s real hidden-thinking verbosity.',
-    formulaText:
-      '120k cached input + 30k fresh input + (15k × measured verbosity factor) output tokens',
-    exampleText:
-      'Because caching discounts repeated input by 75–98%, models with cheap cache reads and concise thinking (like GPT-6.2 Sol or Muse Ember 1.1) beat models with high cache fees or runaway thinking.',
+    label: 'Estimated cost per coding session',
+    shortLabel: 'Coding estimate',
+    unit: '/ session',
+    plainSummary: 'Estimated cost for 20 turns with 80% of input tokens cached.',
+    formulaText: '120k cached + 30k fresh input + 15k output × verbosity. Verbosity is output per task divided by 113k, limited to 0.45–2.5×. Missing data uses 1×.',
   },
   writing: {
     id: 'writing',
-    label: 'Heavy Writing / Chat (1:1)',
-    shortLabel: 'Heavy Writing 1:1',
+    label: 'Writing cost per 1M tokens',
+    shortLabel: 'Writing 1:1',
     unit: '/ 1M tokens',
-    axisLabel: 'Heavy Writing Cost ($ / 1M tokens, 1:1 ratio, log scale)',
-    plainSummary:
-      'Best for long-form drafting, brainstorming, and back-and-forth conversations where the AI writes roughly as much text back as you send in.',
-    formulaText: '(1 × Input Price + 1 × Output Price) ÷ 2',
-    exampleText:
-      'Output tokens cost 3×–5× more than input, so long-reply workflows punish models with high output sticker prices much harder than input-heavy tasks.',
+    plainSummary: 'Equal input and output for long answers and drafting.',
+    formulaText: '(input price + output price) ÷ 2',
   },
-};
+} satisfies Record<CostLens, { id: CostLens; label: string; shortLabel: string; unit: string; plainSummary: string; formulaText: string }>;
 
-export interface MetricMeta {
+interface MetricMeta {
   id: IntelligenceMetric;
   label: string;
   shortLabel: string;
-  unit: string;
   description: string;
-  isPreference?: boolean;
 }
 
 export const INTELLIGENCE_METRICS: Record<IntelligenceMetric, MetricMeta> = {
   aaIndex: {
     id: 'aaIndex',
-    label: 'AA Intelligence Index v5.0.2',
-    shortLabel: 'AA Index (Overall)',
-    unit: 'pts',
-    description:
-      'Independent 9-suite composite covering coding, science, knowledge work, and reasoning (run by Artificial Analysis).',
+    label: 'AA Intelligence Index',
+    shortLabel: 'AA Index',
+    description: 'Artificial Analysis combines nine tests of coding, science, knowledge work and reasoning in its Intelligence Index v5.0.2.',
   },
   frontierCode: {
     id: 'frontierCode',
-    label: 'FrontierCode 2.0 (Coding)',
-    shortLabel: 'Coding (FrontierCode)',
-    unit: '%',
-    description:
-      'Hard independent agentic software-engineering evaluation (percentage of tasks solved).',
+    label: 'FrontierCode 2.0',
+    shortLabel: 'FrontierCode',
+    description: 'Percentage of software engineering tasks solved by an agent.',
   },
   hleDiamond: {
     id: 'hleDiamond',
-    label: 'HLE-Diamond (Hard Reasoning)',
-    shortLabel: 'Reasoning (HLE)',
-    unit: '%',
-    description:
-      'Humanity\'s Last Exam Diamond subset — expert-level science, math, and multi-step reasoning.',
+    label: 'HLE-Diamond',
+    shortLabel: 'HLE-Diamond',
+    description: 'Percentage of expert-level science, maths and reasoning questions answered correctly.',
   },
   liveBench: {
     id: 'liveBench',
-    label: 'LiveBench 2.0 (Contamination-Free)',
-    shortLabel: 'LiveBench 2.0',
-    unit: 'pts',
-    description:
-      'Regularly refreshed objective benchmark built to prevent training-data contamination.',
+    label: 'LiveBench 2.0',
+    shortLabel: 'LiveBench',
+    description: 'Score on a test that regularly refreshes its questions to limit training overlap.',
   },
   arenaText: {
     id: 'arenaText',
-    label: 'LMArena Text (Human Preference)',
-    shortLabel: 'Arena Elo (Preference)',
-    unit: 'Elo',
-    description:
-      'Blind human A/B vote rating. Useful for writing style & feel, but reflects preference (often favoring verbosity) rather than pure correctness.',
-    isPreference: true,
+    label: 'LMArena Text (preference)',
+    shortLabel: 'Text Elo',
+    description: 'Blind votes between pairs of answers measure human preference. Voters can favour style over accuracy.',
+  },
+  arenaWebDev: {
+    id: 'arenaWebDev',
+    label: 'WebDev Arena',
+    shortLabel: 'WebDev Elo',
+    description: 'People compare web apps built for the same prompt and vote for their favourite without seeing the model names.',
   },
 };
 
-export const REGION_STYLE: Record<
-  Region,
-  { color: string; darkColor: string; bgClass: string; badgeClass: string; shape: 'circle' | 'diamond' | 'triangle' }
-> = {
-  US: {
-    color: '#1D4ED8',
-    darkColor: '#60A5FA',
-    bgClass: 'bg-blue-600',
-    badgeClass: 'bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-950/60 dark:text-blue-200 dark:border-blue-800',
-    shape: 'circle',
-  },
-  'China / East Asia': {
-    color: '#DC2626',
-    darkColor: '#F87171',
-    bgClass: 'bg-red-600',
-    badgeClass: 'bg-red-50 text-red-800 border-red-200 dark:bg-red-950/60 dark:text-red-200 dark:border-red-800',
-    shape: 'diamond',
-  },
-  Europe: {
-    color: '#047857',
-    darkColor: '#34D399',
-    bgClass: 'bg-emerald-700',
-    badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800',
-    shape: 'triangle',
-  },
-};
+export const REGION_STYLE = {
+  US: { color: 'var(--us)', shape: 'circle', label: 'United States' },
+  'China / East Asia': { color: 'var(--asia)', shape: 'diamond', label: 'East Asia' },
+  Europe: { color: 'var(--europe)', shape: 'triangle', label: 'Europe' },
+} as const satisfies Record<Region, {color: string; shape: string; label: string}>;
 
 export function getActivePriceTier(
   model: ModelEntry,
@@ -230,6 +174,17 @@ export function getMetricValue(
   return model.benchmarks[metric];
 }
 
+// Compare only the prices and scores currently plotted.
+export function findCostlyLead(points: PlottedPoint[]) {
+  const [leader, ...rest] = [...points].sort((a, b) => b.score - a.score || a.cost - b.cost);
+  const peer = rest
+    .filter(p => leader.score - p.score <= 2 && p.cost <= leader.cost / 2)
+    .sort((a, b) => a.cost - b.cost)[0];
+  if (!peer) return null;
+  const savings = Math.round(100 * (1 - peer.cost / leader.cost));
+  return { leader, peer, savings, gap: leader.score - peer.score };
+}
+
 export interface PlottedPoint {
   model: ModelEntry;
   cost: number;
@@ -250,13 +205,11 @@ export function computeParetoFrontier(points: Omit<PlottedPoint, 'onPareto'>[]):
   });
 
   const frontierIds = new Set<string>();
-  let maxScoreSoFar = -Infinity;
+  let best: (typeof sorted)[number] | undefined;
 
   for (const pt of sorted) {
-    if (pt.score > maxScoreSoFar) {
-      frontierIds.add(pt.model.id);
-      maxScoreSoFar = pt.score;
-    }
+    if (!best || pt.score > best.score) best = pt;
+    if (pt.score === best.score && pt.cost === best.cost) frontierIds.add(pt.model.id);
   }
 
   return points.map((pt) => ({
@@ -265,37 +218,14 @@ export function computeParetoFrontier(points: Omit<PlottedPoint, 'onPareto'>[]):
   }));
 }
 
-export function verificationPresentation(status: VerificationStatus): {
-  label: string;
-  title: string;
-  badgeClass: string;
-  iconClass: string;
-} {
+export function verificationPresentation(status: VerificationStatus) {
   if (status === 'pending') {
-    return {
-      label: 'Pending independent eval',
-      title: 'List price checked. No independent benchmark yet.',
-      badgeClass:
-        'bg-amber-50 text-amber-900 dark:bg-amber-950/70 dark:text-amber-200',
-      iconClass: 'text-amber-700 dark:text-amber-300',
-    };
+    return { label: 'Verification pending', title: 'List price checked. No independent benchmark yet.' };
   }
   if (status === 'vendor-only') {
-    return {
-      label: 'Vendor-only',
-      title: 'Figures come from the vendor. No independent benchmark yet.',
-      badgeClass:
-        'bg-amber-50 text-amber-900 dark:bg-amber-950/70 dark:text-amber-200',
-      iconClass: 'text-amber-700 dark:text-amber-300',
-    };
+    return { label: 'Vendor data only', title: 'Figures come from the vendor. No independent benchmark yet.' };
   }
-  return {
-    label: 'Independently verified',
-    title: 'Independent benchmark scores are on file.',
-    badgeClass:
-      'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300',
-    iconClass: 'text-emerald-700 dark:text-emerald-400',
-  };
+  return { label: 'Independently verified', title: 'Independent benchmark scores are on file.' };
 }
 
 export function formatUsd(value: number | null): string {
@@ -303,7 +233,6 @@ export function formatUsd(value: number | null): string {
   if (value === 0) return '$0.00';
   if (value < 0.01) return `$${value.toFixed(4)}`;
   if (value < 0.1) return `$${value.toFixed(3)}`;
-  if (value < 10) return `$${value.toFixed(2)}`;
   return `$${value.toFixed(2)}`;
 }
 
@@ -317,7 +246,7 @@ export function formatContext(tokens: number): string {
 
 export function formatScore(value: number | null, metric: IntelligenceMetric): string {
   if (value === null) return '—';
-  if (metric === 'arenaText') return `${Math.round(value)} Elo`;
+  if (metric === 'arenaText' || metric === 'arenaWebDev') return `${Math.round(value)} Elo`;
   if (metric === 'frontierCode' || metric === 'hleDiamond') return `${value.toFixed(1)}%`;
   return value.toFixed(1);
 }

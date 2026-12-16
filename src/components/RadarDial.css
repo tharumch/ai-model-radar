@@ -1,0 +1,179 @@
+.radar {
+  position: relative;
+  align-self: center;
+  grid-column: 2;
+  grid-row: 1 / 4;
+  min-width: 0;
+  color: var(--ink);
+  container-type: inline-size;
+}
+.radar-stage { position: relative; margin: 20px 0 24px; }
+.radar-stage > svg { display: block; width: 100%; }
+.radar-grid { fill: none; stroke-width: 1; }
+.radar-grid > *, .radar .profile { vector-effect: non-scaling-stroke; }
+.radar button:focus-visible { outline: 1px solid var(--muted); outline-offset: 1px; }
+.radar .profile {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.radar .profile-1 { stroke-width: 1.7; stroke-dasharray: 5 4; }
+.radar figcaption { text-align: center; font: 400 12px/1.5 var(--mono); letter-spacing: -.025em; color: var(--muted); }
+
+.axis-readout, .radar-prices {
+  position: absolute;
+  display: grid;
+  align-content: center;
+  justify-items: stretch;
+  transform: translate(-50%, -50%);
+  font-size: clamp(12px, 2.04cqw, 16px);
+  line-height: 1.3;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.axis-readout { min-width: 15cqw; }
+.axis-readout:has(.axis-tip), .radar-prices:has(.axis-tip) { z-index: 4; }
+.axis-readout[data-axis=aaIndex] { left: 50%; top: 12%; transform: translate(-50%, -100%); }
+.axis-readout[data-axis=frontierCode] { left: 89%; top: 39%; }
+.axis-readout[data-axis=arenaWebDev] { left: 11%; top: 39%; }
+.axis-readout[data-axis=liveBench], .axis-readout[data-axis=hleDiamond] {
+  top: 84%; left: 25%; transform: translateX(-50%);
+}
+.axis-readout[data-axis=hleDiamond] { left: 75%; }
+.axis-title, .price-title {
+  font: 500 clamp(15px, 2.7cqw, 21px)/1.25 var(--sans);
+  letter-spacing: -.035em;
+  padding: 0 0 .33em;
+  text-decoration: underline dotted #777 1px;
+  text-underline-offset: .18em;
+}
+.axis-readout[data-active=true] .axis-title,
+.price-title:is(:hover, :focus-visible) { text-decoration-style: solid; text-decoration-color: currentColor; }
+.reading, .price-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .23em .8em;
+  text-align: left;
+  align-items: baseline;
+  min-height: 1.65em;
+}
+.reading > span, .price-row > span:first-child { color: var(--copy); }
+.reading b, .price-row b { font: 400 1em/1.3 var(--mono); letter-spacing: -.045em; }
+.radar button[data-dim=true] { opacity: .38; }
+.radar-prices {
+  left: 45%;
+  top: 51.6%;
+  width: 18.2cqw;
+  font-size: 2.1cqw;
+}
+.price-title { font-size: 1.08em; }
+.price-row .model-icon { display: none; }
+.price-row { gap: .22em 0; padding-block: .18em; }
+.price-track { grid-column: 1 / -1; background: color-mix(in srgb, var(--ink) 13%, transparent); }
+.cost-bar {
+  display: block;
+  height: .29em;
+  background: var(--ink);
+  transform-origin: left;
+}
+.radar[data-inset=false] .radar-prices {
+  top: 85%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(22cqw, 150px);
+  font-size: clamp(12px, 2.12cqw, 15px);
+}
+.radar[data-inset=false] .radar-stage { margin-bottom: 48px; }
+
+.axis-tip {
+  position: absolute;
+  z-index: 4;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(218px, 66cqw);
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--copy);
+  font: 400 13px/1.35 var(--sans);
+  white-space: normal;
+  letter-spacing: -.01em;
+  text-align: left;
+  pointer-events: none;
+}
+.axis-tip b { display: block; color: var(--ink); font-weight: 530; margin-bottom: 2px; }
+[data-axis=aaIndex] .axis-tip { bottom: auto; top: 15%; left: calc(100% + 12px); transform: none; max-width: 29cqw; }
+[data-axis=liveBench] .axis-tip, [data-axis=hleDiamond] .axis-tip { top: 100%; bottom: auto; }
+[data-axis=arenaWebDev] .axis-tip { left: 0; transform: none; }
+[data-axis=frontierCode] .axis-tip { left: auto; right: 0; transform: none; }
+
+.radar-metric p { color: var(--copy); font-size: 1rem; }
+.radar-metric dl { border-block: 1px solid var(--line); margin: 20px 0 10px; }
+.radar-metric dl > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  padding: 12px 0;
+  gap: 5px 12px;
+  align-items: center;
+}
+.radar-metric dl > div + div { border-top: 1px solid var(--line); }
+.radar-metric dt { display: flex; align-items: center; gap: 10px; }
+.radar-metric dd { font: 400 1em var(--mono); }
+.radar-metric .metric-note { grid-column: 1/-1; color: var(--muted); font: 400 .87rem/1.4 var(--sans); }
+.radar-metric h3 { margin-top: 26px; margin-bottom: 8px; }
+.radar-metric a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  font: 400 .9rem var(--mono);
+}
+.radar-metric a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 920px) {
+  .radar { width: min(100%, 620px); grid-column: 1; grid-row: 3; margin: 26px auto 0; }
+}
+@container (max-width: 565px) {
+  .radar-stage { margin: 35px 0 42px; }
+  .axis-title { font-size: clamp(13px, 3.65cqw, 16px); }
+  .axis-readout { font-size: clamp(11px, 3.1cqw, 13px); }
+  .reading { column-gap: .48em; min-height: 1.85em; }
+  .radar figcaption { font-size: 11px; }
+  .radar .profile { stroke-width: 1.45; }
+  .radar .profile-1 { stroke-width: 1.3; stroke-dasharray: 4 3; }
+  .radar-grid > * { stroke-width: .75px; }
+  .radar-prices { font-size: 2.86cqw; width: 19.1cqw; }
+  .price-title { font-size: 1em; padding-bottom: .2em; }
+  .price-row { gap: .12em 0; padding-block: .09em; }
+  .radar[data-inset=false] .radar-prices { top: calc(100% + 45px); width: 125px; }
+  .radar[data-inset=false] .radar-stage { margin-bottom: 133px; }
+  [data-axis=aaIndex] .axis-tip { top: 0; left: calc(100% + 6px); max-width: 35cqw; padding: 6px 8px; }
+  [data-axis=hleDiamond] .axis-tip { right: 0; left: auto; transform: none; }
+  [data-axis=liveBench] .axis-tip { left: 0; transform: none; }
+  .axis-tip { font-size: 12px; }
+}
+@container (max-width: 480px) {
+  .axis-readout:is([data-axis=frontierCode], [data-axis=arenaWebDev]) {
+    top: 43%;
+    transform: translateY(-50%);
+    max-width: 22cqw;
+  }
+  .axis-readout[data-axis=frontierCode] { left: auto; right: -1.8%; }
+  .axis-readout[data-axis=arenaWebDev] { left: -1.8%; }
+  .axis-readout:is([data-axis=frontierCode], [data-axis=arenaWebDev]) .reading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 .4em; }
+  .axis-readout:is([data-axis=frontierCode], [data-axis=arenaWebDev]) .reading { padding-block: 2px; }
+  .radar[data-inset=false] .radar-prices { top: calc(100% + 52px); }
+  .radar[data-inset=false] .radar-stage { margin-bottom: 142px; }
+  .radar[data-inset=true][data-long=true] .price-row > span:first-child { display: none; }
+  .radar[data-inset=true][data-long=true] .price-row .model-icon { display: block; align-self: center; width: 1em; height: 1em; }
+  .price-title { letter-spacing: -.055em; }
+  [data-axis=aaIndex] .axis-tip { top: auto; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); max-width: 72cqw; }
+}
+@container (max-width: 336px) {
+  .radar-prices { width: 20cqw; font-size: 3cqw; }
+  .axis-readout[data-axis=arenaWebDev] .reading, .axis-readout[data-axis=frontierCode] .reading { justify-content: center; }
+
+}

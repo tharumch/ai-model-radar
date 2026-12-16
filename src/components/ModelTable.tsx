@@ -1,285 +1,228 @@
-import { useMemo, useState } from 'react';
-import { AlertCircle, ArrowUpDown, ExternalLink, ShieldCheck, Table2 } from 'lucide-react';
-import type { CostLens, HostingMode, ModelEntry } from '../types';
+import { useEffect, useRef, useState } from 'react';
+import { useModelPages } from './ModelPages';
+import type { CostLens, IntelligenceMetric, ModelEntry } from '../types';
 import {
   COST_LENSES,
-  REGION_STYLE,
+  INTELLIGENCE_METRICS,
+  computeParetoFrontier,
   formatContext,
+  formatScore,
   formatUsd,
-  getActivePriceTier,
-  getLensCost,
   verificationPresentation,
+  type PlottedPoint,
 } from '../utils/metrics';
+import { valueRanks } from '../utils/valueRank';
+import { defaultOrder, isBenchmark, isCost, rankModels, type Limit, type SortKey } from '../utils/modelRanking';
+import { Filters, defaults, type FilterProps, type Settings } from './Filters';
+import { RankingControls, LensLimits } from './RankingControls';
+import './ModelTable.css';
 
-interface ModelTableProps {
+interface ModelTableProps extends FilterProps {
   models: ModelEntry[];
-  lens: CostLens;
-  hostingMode: HostingMode;
-  paretoIds: Set<string>;
+  reference: Omit<PlottedPoint, 'onPareto'>[];
   onSelectModel: (model: ModelEntry) => void;
 }
 
-type SortKey =
-  | 'aaIndex'
-  | 'activeCost'
-  | 'input'
-  | 'output'
-  | 'frontierCode'
-  | 'hleDiamond'
-  | 'liveBench'
-  | 'arenaText'
-  | 'speedTokPerSec'
-  | 'releaseDate';
+const benchmarks: IntelligenceMetric[] = ['aaIndex', 'frontierCode', 'hleDiamond', 'liveBench'];
+const benchmarkNames = {
+  aaIndex: 'AA Index', frontierCode: 'Coding', hleDiamond: 'HLE', liveBench: 'LiveBench',
+  arenaText: 'Text Elo', arenaWebDev: 'WebDev Elo',
+};
 
-export function ModelTable({
-  models,
-  lens,
-  hostingMode,
-  paretoIds,
-  onSelectModel,
-}: ModelTableProps) {
-  const [sortKey, setSortKey] = useState<SortKey>('aaIndex');
-  const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
+export function ModelTable({ models, value, onChange, reference, onSelectModel }: ModelTableProps) {
+  const { metric, lens, hostingMode } = value;
+  const [order, setOrder] = useState(() => defaultOrder('tharum'));
+  const [limits, setLimits] = useState<Limit[]>([]);
+  const scrollRegion = useRef<HTMLDivElement>(null);
+  const [fits, setFits] = useState(false);
+  const rows = rankModels(models, hostingMode, valueRanks(reference), order, limits);
+  const selection = rows.map(row => row.model.id).join('|');
+  const { start, end, controls, firstPage } = useModelPages(rows.length, [selection, metric, lens, hostingMode].join());
 
-  const lensMeta = COST_LENSES[lens];
+  useEffect(() => {
+    const region = scrollRegion.current!;
+    const table = region.querySelector('table')!;
+    const observer = new ResizeObserver(() => setFits(table.offsetWidth <= region.clientWidth));
+    observer.observe(region);
+    observer.observe(table);
+    return () => observer.disconnect();
+  }, []);
 
-  const handleSort = (key: SortKey) => {
-    if (sortKey === key) {
-      setSortDir((d) => (d === 'desc' ? 'asc' : 'desc'));
-    } else {
-      setSortKey(key);
-      const lowerIsBetter = key === 'activeCost' || key === 'input' || key === 'output';
-      setSortDir(lowerIsBetter ? 'asc' : 'desc');
+  const extraMetrics = new Set(benchmarks);
+  const extraCosts = new Set<CostLens>();
+  for (const { key } of limits) {
+    if (isBenchmark(key)) extraMetrics.add(key);
+    if (isCost(key)) extraCosts.add(key);
+  }
+  extraMetrics.delete(metric);
+  extraCosts.delete(lens);
+  const matches = new Set(rows.map(row => row.model.id));
+  const frontier = computeParetoFrontier(reference.filter(p => matches.has(p.model.id)));
+  const paretoIds = new Set(frontier.filter(p => p.onPareto).map(p => p.model.id));
+
+  function sortBy(key: SortKey) {
+    if (key === 'tharum' || isBenchmark(key) || isCost(key)) scrollRegion.current?.scrollTo(0, 0);
+    setOrder(key === order.key ? { key, ascending: !order.ascending } : defaultOrder(key));
+    if (isBenchmark(key) && key !== metric) onChange({ ...value, metric: key });
+    if (isCost(key) && key !== lens) onChange({ ...value, lens: key });
+    firstPage();
+  }
+
+  function changeSettings(next: Settings) {
+    if (next === defaults) {
+      setOrder(defaultOrder('tharum'));
+      setLimits([]);
+    } else if (isBenchmark(order.key) && next.metric !== metric) {
+      setOrder(defaultOrder(next.metric));
+    } else if (isCost(order.key) && next.lens !== lens) {
+      setOrder(defaultOrder(next.lens));
     }
-  };
+    onChange(next);
+    firstPage();
+  }
 
-  const sorted = useMemo(() => {
-    const valFor = (m: ModelEntry, key: SortKey): number | string | null => {
-      if (key === 'activeCost') return getLensCost(m, lens, hostingMode).value;
-      if (key === 'input') return getActivePriceTier(m, hostingMode)?.input ?? null;
-      if (key === 'output') return getActivePriceTier(m, hostingMode)?.output ?? null;
-      if (key === 'speedTokPerSec') return m.speedTokPerSec;
-      if (key === 'releaseDate') return m.releaseDate;
-      return m.benchmarks[key];
-    };
+  const visible = rows.slice(start, end);
 
-    return [...models].sort((a, b) => {
-      const av = valFor(a, sortKey);
-      const bv = valFor(b, sortKey);
-      if (av === null && bv === null) return 0;
-      if (av === null) return 1;
-      if (bv === null) return -1;
-      if (typeof av === 'string' && typeof bv === 'string') {
-        return sortDir === 'asc' ? av.localeCompare(bv) : bv.localeCompare(av);
-      }
-      const diff = Number(av) - Number(bv);
-      return sortDir === 'asc' ? diff : -diff;
-    });
-  }, [models, sortKey, sortDir, lens, hostingMode]);
-
-  const HeaderButton = ({
-    label,
-    colKey,
-    align = 'right',
-  }: {
-    label: string;
-    colKey: SortKey;
-    align?: 'left' | 'right';
-  }) => {
-    const active = sortKey === colKey;
+  function header(key: SortKey, label: string, unit?: string, title?: string) {
+    const active = order.key === key;
     return (
-      <button
-        type="button"
-        onClick={() => handleSort(colKey)}
-        className={`inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold uppercase tracking-wider transition-colors hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-blue-600 dark:hover:text-blue-400 ${
-          align === 'right' ? 'justify-end' : 'justify-start'
-        } ${active ? 'text-blue-700 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400'}`}
-      >
-        <span>{label}</span>
-        <ArrowUpDown className="h-3 w-3 shrink-0" aria-hidden="true" />
-      </button>
+      <th key={key} className={key === 'country' ? 'country' : undefined} scope="col" aria-sort={active ? (order.ascending ? 'ascending' : 'descending') : undefined}>
+        <button type="button" onClick={() => sortBy(key)} title={title}>
+          {label}{active && <span aria-hidden="true">{order.ascending ? ' ↑' : ' ↓'}</span>}
+          {unit && <small>{unit}</small>}
+        </button>
+      </th>
     );
-  };
+  }
 
+  function benchmarkHeader(key: IntelligenceMetric) {
+    return header(key, benchmarkNames[key], undefined, INTELLIGENCE_METRICS[key].label + ' · ' + INTELLIGENCE_METRICS[key].description);
+  }
+
+  function costHeader(key: CostLens) {
+    const cost = COST_LENSES[key];
+    return header(key, cost.shortLabel, cost.unit, cost.label);
+  }
+
+  function costCell(row: typeof rows[number], key: CostLens) {
+    return (
+      <td key={key}>
+        {row.noHost ? <small>Direct only</small> : <>
+          {key === 'reasoning' && row.estimated && '~'}{formatUsd(row[key])}
+        </>}
+      </td>
+    );
+  }
+
+  const customOrder = order.key !== 'tharum' || !order.ascending;
+  const showLensRank = isCost(order.key) || isBenchmark(order.key);
   return (
-    <section
-      id="comparison-table"
-      className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-2">
+    <section id="comparison-table" className="block">
+      <div className="intro">
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400">
-            <Table2 className="h-4 w-4" aria-hidden="true" />
-            Source-Backed Dataset
-          </div>
-          <h2 className="mt-1 text-xl font-bold text-slate-900 dark:text-white">
-            Full comparison table ({sorted.length} models)
-          </h2>
+          <p className="section-label"><span>//</span>Models</p>
+          <h1 aria-live="polite">{rows.length} {rows.length === 1 ? 'model' : 'models'}.</h1>
         </div>
-        <span className="text-xs text-slate-500 dark:text-slate-400">
-          Click any column header to sort · Click a row for caveats &amp; sources
-        </span>
+        <RankingControls order={order} onSort={sortBy} preferred={[metric, lens]} limits={limits} onLimits={setLimits} />
       </div>
-
-      <div className="mt-4 overflow-x-auto">
-        <table className="w-full min-w-[960px] border-collapse text-left text-xs">
-          <thead>
-            <tr className="border-b border-slate-200 dark:border-slate-800">
-              <th className="py-2.5 pr-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                Model &amp; Lab
-              </th>
-              <th className="px-2 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                Region / License
-              </th>
-              <th className="px-2 py-2.5 text-right">
-                <HeaderButton label="AA Index" colKey="aaIndex" />
-              </th>
-              <th className="px-2 py-2.5 text-right">
-                <HeaderButton label={lensMeta.shortLabel} colKey="activeCost" />
-              </th>
-              <th className="px-2 py-2.5 text-right">
-                <HeaderButton label="In / Out / Cache" colKey="input" />
-              </th>
-              <th className="px-2 py-2.5 text-right">
-                <HeaderButton label="Coding" colKey="frontierCode" />
-              </th>
-              <th className="px-2 py-2.5 text-right">
-                <HeaderButton label="HLE" colKey="hleDiamond" />
-              </th>
-              <th className="px-2 py-2.5 text-right">
-                <HeaderButton label="LiveBench" colKey="liveBench" />
-              </th>
-              <th className="px-2 py-2.5 text-right">
-                <HeaderButton label="Speed" colKey="speedTokPerSec" />
-              </th>
-              <th className="py-2.5 pl-2 text-right text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                Verified
-              </th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
-            {sorted.map((m) => {
-              const tier = getActivePriceTier(m, hostingMode);
-              const costRes = getLensCost(m, lens, hostingMode);
-              const regionStyle = REGION_STYLE[m.region];
-              const verification = verificationPresentation(m.verificationStatus);
-              const isPareto = paretoIds.has(m.id);
-
-              return (
-                <tr
-                  key={m.id}
-                  onClick={() => onSelectModel(m)}
-                  className="cursor-pointer transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60"
-                >
-                  <td className="py-3 pr-3">
-                    <div className="flex items-center gap-2">
-                      <span className="font-semibold text-slate-900 dark:text-white">
-                        {m.name}
-                      </span>
-                      {isPareto && (
-                        <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 dark:bg-amber-950/70 dark:text-amber-300">
-                          Pareto
-                        </span>
-                      )}
-                    </div>
-                    <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-                      {m.provider} · {m.variant} · {formatContext(m.contextWindow)}
-                    </div>
-                  </td>
-
-                  <td className="px-2 py-3">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span
-                        className={`inline-flex rounded-full border px-2 py-0.5 text-[10px] font-medium ${regionStyle.badgeClass}`}
-                      >
-                        {m.country}
-                      </span>
-                      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                        {m.license === 'open-weights' ? 'Open' : 'Prop.'}
-                      </span>
-                    </div>
-                  </td>
-
-                  <td className="font-mono-num px-2 py-3 text-right font-semibold text-slate-900 dark:text-white">
-                    {m.benchmarks.aaIndex !== null ? m.benchmarks.aaIndex.toFixed(1) : '—'}
-                  </td>
-
-                  <td className="font-mono-num px-2 py-3 text-right">
-                    {costRes.value !== null ? (
-                      <span className="font-semibold text-blue-700 dark:text-blue-400">
-                        {formatUsd(costRes.value)}
-                      </span>
-                    ) : (
-                      <span className="text-[11px] text-slate-400">Direct only</span>
-                    )}
-                  </td>
-
-                  <td className="font-mono-num px-2 py-3 text-right text-[11px] text-slate-600 dark:text-slate-300">
-                    {tier ? (
-                      <>
-                        {formatUsd(tier.input)} / {formatUsd(tier.output)} /{' '}
-                        <span className="text-slate-400 dark:text-slate-500">
-                          {formatUsd(tier.cachedInput)}
-                        </span>
-                      </>
-                    ) : (
-                      <span className="text-slate-400">No US/EU host</span>
-                    )}
-                  </td>
-
-                  <td className="font-mono-num px-2 py-3 text-right text-slate-700 dark:text-slate-300">
-                    {m.benchmarks.frontierCode !== null
-                      ? `${m.benchmarks.frontierCode.toFixed(1)}%`
-                      : '—'}
-                  </td>
-
-                  <td className="font-mono-num px-2 py-3 text-right text-slate-700 dark:text-slate-300">
-                    {m.benchmarks.hleDiamond !== null
-                      ? `${m.benchmarks.hleDiamond.toFixed(1)}%`
-                      : '—'}
-                  </td>
-
-                  <td className="font-mono-num px-2 py-3 text-right text-slate-700 dark:text-slate-300">
-                    {m.benchmarks.liveBench !== null ? m.benchmarks.liveBench.toFixed(1) : '—'}
-                  </td>
-
-                  <td className="font-mono-num px-2 py-3 text-right text-slate-700 dark:text-slate-300">
-                    {m.speedTokPerSec ? `${m.speedTokPerSec}/s` : '—'}
-                  </td>
-
-                  <td className="py-3 pl-2 text-right">
-                    <div className="inline-flex items-center gap-1.5">
-                      <span
-                        title={`${verification.title} Checked ${m.lastVerified}.`}
-                        className={`inline-flex items-center gap-1 text-[11px] ${verification.iconClass}`}
-                      >
-                        {m.verificationStatus === 'independent' ? (
-                          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                        ) : (
-                          <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
+      <Filters value={value} onChange={changeSettings} canReset={customOrder || limits.length > 0} />
+      <LensLimits limits={limits} onLimits={setLimits} />
+      <div className="models-table">
+        <div className="model-table-tools">
+          <details className="value-help">
+            <summary>How Tharum rank works</summary>
+            <p>
+              Rank #1 is closest to the top left of Frontier. We give {INTELLIGENCE_METRICS[metric].shortLabel} and
+              {' '}{COST_LENSES[lens].shortLabel.toLowerCase()} equal weight, using a logarithmic scale for cost.
+            </p>
+            <p>
+              We rank all models with both measurements for the selected hosting. Ties share a rank.
+              Filters keep each model’s Tharum rank. Choose a single benchmark or cost to rank the matching models by that measure.
+            </p>
+          </details>
+          {controls}
+          {!fits && rows.length > 0 && <p className="scroll-hint">More columns ↔</p>}
+        </div>
+        {!rows.length && <div className="empty" role="status">
+          <p>No models match your filters.</p>
+          <button className="underline" onClick={() => changeSettings(defaults)}>Reset filters</button>
+        </div>}
+        <div hidden={!rows.length} ref={scrollRegion} className={fits ? 'models-scroll fits' : 'models-scroll'} role="region"
+          tabIndex={fits ? undefined : 0} aria-label="Model comparison">
+          <table aria-label="Compare benchmark scores and prices">
+            <thead>
+              <tr>
+                {header('name', 'Model', 'Lab · Variant')}
+                {header('tharum', 'Tharum rank', undefined, 'Performance and cost weighted equally')}
+                {benchmarkHeader(metric)}
+                {costHeader(lens)}
+                {Array.from(extraCosts, costHeader)}
+                {header('country', 'Region', 'License')}
+                {header('input', 'Input', '/ 1M', 'Input price per million tokens')}
+                {header('output', 'Output', '/ 1M', 'Output price per million tokens')}
+                {header('cache', 'Cache', '/ 1M', 'Cached input price per million tokens')}
+                {Array.from(extraMetrics, benchmarkHeader)}
+                {header('speed', 'Speed', 'tokens/s')}
+                {header('context', 'Context')}
+                {header('verified', 'Checked')}
+              </tr>
+            </thead>
+            <tbody>
+              {visible.map(row => {
+                const { model, rank, tharum, noHost, input, output, cache, speed, verified } = row;
+                const verification = verificationPresentation(model.verificationStatus);
+                return (
+                  <tr key={model.id} onClick={() => onSelectModel(model)}>
+                    <th scope="row">
+                      <button type="button" aria-haspopup="dialog">
+                        {showLensRank && rank !== undefined && <span className="row-rank" title="Rank by the selected lens">#{rank}</span>}
+                        {model.name}
+                        {paretoIds.has(model.id) && (
+                          <span className="pareto-mark" title="No cheaper model scores as high">Frontier</span>
                         )}
-                        <span className="font-mono-num">{m.lastVerified.slice(5)}</span>
-                      </span>
-                      {m.sources[0] && (
-                        <a
-                          href={m.sources[0].url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          aria-label={`Open primary source for ${m.name}`}
-                          className="rounded p-1 text-slate-400 transition-colors hover:bg-slate-200 hover:text-blue-700 dark:hover:bg-slate-700 dark:hover:text-blue-400"
-                        >
-                          <ExternalLink className="h-3.5 w-3.5" />
+                        <small>{model.provider} · {model.variant}</small>
+                        {model.verificationStatus !== 'independent' && <small title={verification.title}>{verification.label}</small>}
+                      </button>
+                    </th>
+                    <td className="tharum-rank">{tharum === null ? '—' : '#' + tharum}</td>
+                    <td>{formatScore(model.benchmarks[metric], metric)}</td>
+                    {costCell(row, lens)}
+                    {Array.from(extraCosts, key => costCell(row, key))}
+                    <td className="country">
+                      {model.country}
+                      <small>{model.license === 'open-weights' ? 'Open weights' : 'Proprietary'}</small>
+                    </td>
+                    {noHost ? (
+                      <td colSpan={3}><small>No US/EU host</small></td>
+                    ) : (
+                      <>
+                        <td>{formatUsd(input)}</td>
+                        <td>{formatUsd(output)}</td>
+                        <td>{formatUsd(cache)}</td>
+                      </>
+                    )}
+                    {Array.from(extraMetrics, key => <td key={key}>{formatScore(model.benchmarks[key], key)}</td>)}
+                    <td>{speed ?? '—'}</td>
+                    <td>{formatContext(model.contextWindow)}</td>
+                    <td>
+                      <time dateTime={verified} title={`${verification.title} Checked ${verified}.`}>{verified.slice(5)}</time>
+                      {model.sources[0] && (
+                        <a href={model.sources[0].url} target="_blank" rel="noopener noreferrer"
+                          onClick={event => event.stopPropagation()} aria-label={`Open primary source for ${model.name}`}>
+                          source
                         </a>
                       )}
-                    </div>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       </div>
+      {rows.length > 0 && <p className="fine">
+        — No published value.{rows.some(row => row.estimated) && (lens === 'reasoning' || extraCosts.has('reasoning')) && ' ~ Estimated from US/EU rates.'} Prices in USD.
+      </p>}
     </section>
   );
 }
