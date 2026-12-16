@@ -1,0 +1,1414 @@
+{
+  "schemaVersion": "1.0.0",
+  "lastUpdated": "2026-12-16",
+  "methodologyNote": "Every price and benchmark score is pulled from primary pricing schedules and independent evaluation suites (Artificial Analysis Intelligence Index v5.0.2, LiveBench 2.0, LMArena). No scores are estimated from memory; missing cells remain null.",
+  "models": [
+    {
+      "id": "claude-fable-5-2-max",
+      "name": "Claude Fable 5.2",
+      "variant": "Max effort",
+      "provider": "Anthropic",
+      "country": "United States",
+      "region": "US",
+      "license": "proprietary",
+      "releaseDate": "2026-11-09",
+      "contextWindow": 1000000,
+      "speedTokPerSec": 108,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 8.0,
+          "output": 40.0,
+          "cachedInput": 0.2,
+          "providerLabel": "Anthropic Direct API",
+          "notes": "Flat pricing up to 1M context tokens. Cache write is 1.25x (5m) or 2x (1h)."
+        },
+        "westernHosted": {
+          "input": 8.0,
+          "output": 40.0,
+          "cachedInput": 0.2,
+          "providerLabel": "Google Vertex / Azure Global",
+          "notes": "Same standard rate as direct API."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 64.8,
+        "frontierCode": 48.8,
+        "hleDiamond": 80.2,
+        "liveBench": 84.9,
+        "arenaText": 1502,
+        "arenaWebDev": 1817
+      },
+      "reasoning": {
+        "costPerTaskUsd": 26.54,
+        "outputTokensPerTaskK": 275,
+        "reasoningSharePct": 65,
+        "timePerTaskMin": 41.9,
+        "notes": "Ranks #1 on AA Intelligence Index (64.8), but uses ~6x more output/thinking tokens than GPT-6.3 Astra Max (~230k extra tokens per task) for a 0.8-point lead. At xhigh effort, score is 62.2 at $14.83/task (162k tokens, 106k reasoning)."
+      },
+      "caveats": [
+        "Highest real-task bill on the frontier ($26.54/task at max) despite matching GPT-6.3 Astra's $8/$40 sticker price.",
+        "LiveBench 2.0 score (84.9) is measured at xhigh effort."
+      ],
+      "sources": [
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
+        { "label": "Anthropic / Moneylab Dec 14 Price Audit", "url": "https://money-lab.app/blog/llm-api-pricing-per-million-tokens-gpt-6-claude-gemini-grok-table-2026" },
+        { "label": "LiveBench 2.0", "url": "https://livebench.ai/" }
+      ]
+    },
+    {
+      "id": "gpt-6-3-astra-max",
+      "name": "GPT-6.3 Astra",
+      "variant": "Max effort",
+      "provider": "OpenAI",
+      "country": "United States",
+      "region": "US",
+      "license": "proprietary",
+      "releaseDate": "2026-12-11",
+      "contextWindow": 1050000,
+      "speedTokPerSec": 62,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 8.0,
+          "output": 40.0,
+          "cachedInput": 0.4,
+          "providerLabel": "OpenAI Direct API",
+          "notes": "Long-context cliff: prompts over 272K input tokens reprice the entire request to $16.00 in / $60.00 out."
+        },
+        "westernHosted": {
+          "input": 8.0,
+          "output": 40.0,
+          "cachedInput": 0.4,
+          "providerLabel": "AWS Bedrock Global",
+          "notes": "Same standard rate; fast tier costs 2x ($16/$80)."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 64.0,
+        "frontierCode": 48.4,
+        "hleDiamond": 73.9,
+        "liveBench": 85.0,
+        "arenaText": null,
+        "arenaWebDev": 1951
+      },
+      "reasoning": {
+        "costPerTaskUsd": 6.13,
+        "outputTokensPerTaskK": 45,
+        "reasoningSharePct": 56,
+        "timePerTaskMin": 12.1,
+        "notes": "Extremely token-efficient for a frontier model: only 45k output tokens per AA Index task (25k reasoning). Costs 4.3x less per task than Claude Fable 5.2 Max while scoring within 0.8 points."
+      },
+      "caveats": [
+        "Above 272K input tokens, the entire request jumps to 2x input / 1.5x output ($16/$60).",
+        "Not yet ranked on LMArena Text; leads LMArena WebDev (#1 at 1,951 Elo)."
+      ],
+      "sources": [
+        { "label": "OpenAI Official Pricing", "url": "https://developers.openai.com/api/docs/pricing" },
+        { "label": "Artificial Analysis GPT-6.3 Astra Report", "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" },
+        { "label": "BenchLeader Token Comparison", "url": "https://www.benchleader.com/compare/claude-fable-5-2-vs-gpt-6-3-astra" }
+      ]
+    },
+    {
+      "id": "gemini-4-neon-xhigh",
+      "name": "Gemini 4 Neon",
+      "variant": "Xhigh effort",
+      "provider": "Google DeepMind",
+      "country": "United States",
+      "region": "US",
+      "license": "proprietary",
+      "releaseDate": "2026-11-18",
+      "contextWindow": 1000000,
+      "speedTokPerSec": 109,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 3.0,
+          "output": 15.0,
+          "cachedInput": 0.15,
+          "providerLabel": "Google Gemini API",
+          "notes": "Single flat tier up to 1M context. Flex tier available at 50% off ($1.50/$7.50)."
+        },
+        "westernHosted": {
+          "input": 3.0,
+          "output": 15.0,
+          "cachedInput": 0.15,
+          "providerLabel": "Google Vertex AI",
+          "notes": "Standard Vertex Global rate matches Gemini API."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 61.5,
+        "frontierCode": 44.4,
+        "hleDiamond": 71.3,
+        "liveBench": 87.4,
+        "arenaText": 1523,
+        "arenaWebDev": 1757
+      },
+      "reasoning": {
+        "costPerTaskUsd": 6.44,
+        "outputTokensPerTaskK": 142,
+        "reasoningSharePct": 57,
+        "timePerTaskMin": 20.8,
+        "notes": "Sticker price ($3/$15) is 2.7x cheaper than GPT-6.3 Astra, yet real AA task cost ($6.44) is slightly higher because Neon writes 142k tokens/task (81k reasoning) vs. Astra's 45k."
+      },
+      "caveats": [
+        "#1 overall on LiveBench 2.0 (87.4) and #3 on LMArena Text (1,523 Elo).",
+        "Textbook example of why sticker price alone misleads: lower per-token rate, higher reasoning verbosity."
+      ],
+      "sources": [
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
+        { "label": "LiveBench 2.0", "url": "https://livebench.ai/" },
+        { "label": "BenchLeader Gemini 4 Neon Profile", "url": "https://www.benchleader.com/models/gemini-4-neon" }
+      ]
+    },
+    {
+      "id": "gemini-4-carbon-high",
+      "name": "Gemini 4 Carbon",
+      "variant": "High effort",
+      "provider": "Google DeepMind",
+      "country": "United States",
+      "region": "US",
+      "license": "proprietary",
+      "releaseDate": "2026-11-10",
+      "contextWindow": 1000000,
+      "speedTokPerSec": 78,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 4.0,
+          "output": 20.0,
+          "cachedInput": 0.2,
+          "providerLabel": "Google Gemini API",
+          "notes": "Single flat tier up to 1M context. Flex tier 50% off."
+        },
+        "westernHosted": {
+          "input": 4.0,
+          "output": 20.0,
+          "cachedInput": 0.2,
+          "providerLabel": "Google Vertex AI",
+          "notes": "Matches direct API rate."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 60.1,
+        "frontierCode": 40.6,
+        "hleDiamond": 69.1,
+        "liveBench": 83.3,
+        "arenaText": 1539,
+        "arenaWebDev": 1759
+      },
+      "reasoning": {
+        "costPerTaskUsd": 7.76,
+        "outputTokensPerTaskK": null,
+        "reasoningSharePct": null,
+        "timePerTaskMin": 26.5,
+        "notes": "Ranks #1 on LMArena Text human preference (1,539 Elo), though Gemini 4 Neon beats it on objective benchmarks at lower cost."
+      },
+      "caveats": [
+        "Human-preference champion on LMArena Text, but sits behind Gemini 4 Neon on AA Intelligence Index and LiveBench 2.0."
+      ],
+      "sources": [
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
+        { "label": "ModelAny Arena & LiveBench Tracker", "url": "https://www.modelany.app/benchmarks/" }
+      ]
+    },
+    {
+      "id": "claude-opus-5-5-max",
+      "name": "Claude Opus 5.5",
+      "variant": "Max effort",
+      "provider": "Anthropic",
+      "country": "United States",
+      "region": "US",
+      "license": "proprietary",
+      "releaseDate": "2026-09-22",
+      "contextWindow": 1000000,
+      "speedTokPerSec": 111,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 4.0,
+          "output": 20.0,
+          "cachedInput": 0.2,
+          "providerLabel": "Anthropic Direct API",
+          "notes": "Flat up to 1M context tokens."
+        },
+        "westernHosted": {
+          "input": 4.0,
+          "output": 20.0,
+          "cachedInput": 0.2,
+          "providerLabel": "AWS Bedrock / Vertex / Azure",
+          "notes": "Matches direct rate on major clouds (Snowflake Cortex bills $4.80/$24)."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 59.1,
+        "frontierCode": 46.9,
+        "hleDiamond": 67.9,
+        "liveBench": 83.4,
+        "arenaText": 1514,
+        "arenaWebDev": 1818
+      },
+      "reasoning": {
+        "costPerTaskUsd": 10.04,
+        "outputTokensPerTaskK": null,
+        "reasoningSharePct": null,
+        "timePerTaskMin": 25.5,
+        "notes": "Strong coding and WebDev (#2 LMArena WebDev at 1,818 Elo); lowering effort to high cuts task cost from $10.04 to $3.46 (score 51.8)."
+      },
+      "caveats": [
+        "At max effort, real task cost ($10.04) exceeds GPT-6.3 Astra Max ($6.13) despite half the per-token price."
+      ],
+      "sources": [
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
+        { "label": "AI Explorers Combined Boards", "url": "https://aiexplorershub.com/leaderboards/" }
+      ]
+    },
+    {
+      "id": "gpt-6-2-sol-max",
+      "name": "GPT-6.2 Sol",
+      "variant": "Max effort",
+      "provider": "OpenAI",
+      "country": "United States",
+      "region": "US",
+      "license": "proprietary",
+      "releaseDate": "2026-11-17",
+      "contextWindow": 1050000,
+      "speedTokPerSec": 69,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 2.0,
+          "output": 10.0,
+          "cachedInput": 0.1,
+          "providerLabel": "OpenAI Direct API",
+          "notes": "Over 272K input: $4.00 in / $15.00 out."
+        },
+        "westernHosted": {
+          "input": 2.0,
+          "output": 10.0,
+          "cachedInput": 0.1,
+          "providerLabel": "Azure / AWS Bedrock / Vertex",
+          "notes": "Matches direct rate."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 57.3,
+        "frontierCode": 44.4,
+        "hleDiamond": 64.0,
+        "liveBench": 80.3,
+        "arenaText": 1464,
+        "arenaWebDev": 1754
+      },
+      "reasoning": {
+        "costPerTaskUsd": 1.01,
+        "outputTokensPerTaskK": null,
+        "reasoningSharePct": null,
+        "timePerTaskMin": 9.7,
+        "notes": "Standout mid-price Pareto leader: scores 57.3 for just $1.01/task (10x cheaper per task than Claude Sonnet 5.5 Max at the same $2/$10 sticker price). At medium effort it uses only 14k output tokens (4k reasoning)."
+      },
+      "caveats": [
+        "Ranks lower on LMArena Text human preference (1,464 Elo) than its strong objective benchmark scores suggest."
+      ],
+      "sources": [
+        { "label": "OpenAI Official Pricing", "url": "https://developers.openai.com/api/docs/pricing" },
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
+        { "label": "BenchLeader GPT-6.2 Sol Comparison", "url": "https://www.benchleader.com/compare/gemini-4-neon-vs-gpt-6-2-sol" }
+      ]
+    },
+    {
+      "id": "claude-sonnet-5-5-max",
+      "name": "Claude Sonnet 5.5",
+      "variant": "Max effort",
+      "provider": "Anthropic",
+      "country": "United States",
+      "region": "US",
+      "license": "proprietary",
+      "releaseDate": "2026-09-28",
+      "contextWindow": 1000000,
+      "speedTokPerSec": 151,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 2.0,
+          "output": 10.0,
+          "cachedInput": 0.1,
+          "providerLabel": "Anthropic Direct API",
+          "notes": "Flat up to 1M context tokens."
+        },
+        "westernHosted": {
+          "input": 2.0,
+          "output": 10.0,
+          "cachedInput": 0.1,
+          "providerLabel": "AWS Bedrock / Vertex / Azure",
+          "notes": "Matches direct rate."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 54.7,
+        "frontierCode": 41.9,
+        "hleDiamond": 53.3,
+        "liveBench": 76.8,
+        "arenaText": 1473,
+        "arenaWebDev": 1771
+      },
+      "reasoning": {
+        "costPerTaskUsd": 10.02,
+        "outputTokensPerTaskK": null,
+        "reasoningSharePct": null,
+        "timePerTaskMin": 31.9,
+        "notes": "At max effort, extensive thinking drives task cost to $10.02 — nearly identical to Opus 5.5 Max ($10.04) despite half the list price. High effort drops cost to $1.64 (score 41.5)."
+      },
+      "caveats": [
+        "Major thinking-token jump between high ($1.64/task) and max ($10.02/task) effort.",
+        "Very strong on WebDev (#5 LMArena WebDev at 1,771 Elo) and Terminal-Bench 4.0 (63.6%)."
+      ],
+      "sources": [
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
+        { "label": "Moneylab Dec 14 Price Audit", "url": "https://money-lab.app/blog/llm-api-pricing-per-million-tokens-gpt-6-claude-gemini-grok-table-2026" }
+      ]
+    },
+    {
+      "id": "gemini-4-hydrogen-xhigh",
+      "name": "Gemini 4 Hydrogen",
+      "variant": "Xhigh effort",
+      "provider": "Google DeepMind",
+      "country": "United States",
+      "region": "US",
+      "license": "proprietary",
+      "releaseDate": "2026-11-12",
+      "contextWindow": 1000000,
+      "speedTokPerSec": 203,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 1.5,
+          "output": 7.5,
+          "cachedInput": 0.075,
+          "providerLabel": "Google Gemini API",
+          "notes": "Flat up to 1M context. Flex tier 50% off ($0.75/$3.75)."
+        },
+        "westernHosted": {
+          "input": 1.5,
+          "output": 7.5,
+          "cachedInput": 0.075,
+          "providerLabel": "Google Vertex AI",
+          "notes": "Matches direct rate."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 54.1,
+        "frontierCode": 39.0,
+        "hleDiamond": 58.8,
+        "liveBench": 77.0,
+        "arenaText": 1502,
+        "arenaWebDev": 1702
+      },
+      "reasoning": {
+        "costPerTaskUsd": 3.16,
+        "outputTokensPerTaskK": null,
+        "reasoningSharePct": null,
+        "timePerTaskMin": 12.6,
+        "notes": "Fast (203 tok/s) with strong science/reasoning (#1 GPQA Diamond at 96.8% on Epoch AI runs) and high non-hallucination rate (91.5%)."
+      },
+      "caveats": [
+        "Very high output speed (203 tok/s) makes it well-suited for interactive workflows."
+      ],
+      "sources": [
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
+        { "label": "AI Explorers Combined Boards", "url": "https://aiexplorershub.com/leaderboards/" }
+      ]
+    },
+    {
+      "id": "gpt-6-1-terra-max",
+      "name": "GPT-6.1 Terra",
+      "variant": "Max effort",
+      "provider": "OpenAI",
+      "country": "United States",
+      "region": "US",
+      "license": "proprietary",
+      "releaseDate": "2026-10-26",
+      "contextWindow": 1050000,
+      "speedTokPerSec": 67,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 1.0,
+          "output": 5.0,
+          "cachedInput": 0.05,
+          "providerLabel": "OpenAI Direct API",
+          "notes": "Over 272K input: $2.00 / $7.50."
+        },
+        "westernHosted": {
+          "input": 1.0,
+          "output": 5.0,
+          "cachedInput": 0.05,
+          "providerLabel": "Azure / Vertex Global",
+          "notes": "Matches direct rate."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 51.4,
+        "frontierCode": 42.1,
+        "hleDiamond": 47.3,
+        "liveBench": 78.6,
+        "arenaText": 1474,
+        "arenaWebDev": 1692
+      },
+      "reasoning": {
+        "costPerTaskUsd": 0.96,
+        "outputTokensPerTaskK": null,
+        "reasoningSharePct": null,
+        "timePerTaskMin": 15.4,
+        "notes": "Crosses 51+ on AA Intelligence Index for under $1 per task ($0.96); slower time-to-first-token at max effort (~194s)."
+      },
+      "caveats": [
+        "Long initial thinking wait (~194s TTFT) at max effort; xhigh drops wait to ~45s at $0.40/task (score 45.3)."
+      ],
+      "sources": [
+        { "label": "OpenAI Official Pricing", "url": "https://developers.openai.com/api/docs/pricing" },
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" }
+      ]
+    },
+    {
+      "id": "minimax-m4-max",
+      "name": "MiniMax-M4",
+      "variant": "Max effort",
+      "provider": "MiniMax",
+      "country": "China",
+      "region": "China / East Asia",
+      "license": "proprietary",
+      "releaseDate": "2026-12-03",
+      "contextWindow": 1000000,
+      "speedTokPerSec": 78,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 0.8,
+          "output": 3.1,
+          "cachedInput": 0.05,
+          "providerLabel": "MiniMax Official API",
+          "notes": "Highspeed tier costs 2x ($1.60/$6.20). Open weights announced as pending."
+        },
+        "westernHosted": null
+      },
+      "benchmarks": {
+        "aaIndex": 46.7,
+        "frontierCode": 32.9,
+        "hleDiamond": 43.7,
+        "liveBench": null,
+        "arenaText": null,
+        "arenaWebDev": null
+      },
+      "reasoning": {
+        "costPerTaskUsd": 1.74,
+        "outputTokensPerTaskK": 149,
+        "reasoningSharePct": 69,
+        "timePerTaskMin": 30.6,
+        "notes": "Highest-scoring Chinese model on AA Intelligence Index (46.7). Spends 149k output tokens per task (103k hidden reasoning), pushing real task cost above GPT-6.2 Sol ($1.01) despite a 2.9x cheaper sticker price."
+      },
+      "caveats": [
+        "No independent US/EU serverless host available yet — currently direct MiniMax API only.",
+        "Open-weights release was announced but weights are not yet publicly hosted."
+      ],
+      "sources": [
+        { "label": "MiniMax Official Pricing", "url": "https://platform.minimax.io/docs/pricing/overview" },
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
+        { "label": "BenchLeader MiniMax-M4 Profile", "url": "https://www.benchleader.com/compare/gpt-6-2-sol-vs-minimax-m4" }
+      ]
+    },
+    {
+      "id": "kimi-k3-1-pro",
+      "name": "Kimi K3.1 Pro",
+      "variant": "Default reasoning",
+      "provider": "Moonshot AI",
+      "country": "China",
+      "region": "China / East Asia",
+      "license": "open-weights",
+      "releaseDate": "2026-10-23",
+      "contextWindow": 1048576,
+      "speedTokPerSec": 31,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 2.0,
+          "output": 10.0,
+          "cachedInput": 0.2,
+          "providerLabel": "Moonshot AI API",
+          "notes": "Batch API priced at 60% of standard. Highspeed endpoint is $4/$20."
+        },
+        "westernHosted": {
+          "input": 2.5,
+          "output": 12.5,
+          "cachedInput": 0.25,
+          "providerLabel": "Fireworks US-Only (Bedrock US: $4.40/$22)",
+          "notes": "Global Fireworks/Together match $2/$10; strict US-only data residency adds 25% on Fireworks or 120% on AWS Bedrock US."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 46.6,
+        "frontierCode": 25.5,
+        "hleDiamond": 37.3,
+        "liveBench": null,
+        "arenaText": null,
+        "arenaWebDev": null
+      },
+      "reasoning": {
+        "costPerTaskUsd": 3.68,
+        "outputTokensPerTaskK": 72,
+        "reasoningSharePct": 61,
+        "timePerTaskMin": 38.2,
+        "notes": "Very disciplined token budget (72k tokens/task, 61% reasoning) and leads Terminal-Bench 4.0 among tracked models (67.2%) plus AA-LCR long-context (86.3%)."
+      },
+      "caveats": [
+        "Direct API speed measured by AA is slow (31 tok/s), whereas Western hosts reach ~160 tok/s.",
+        "Large US hosting spread: $2.00/$10.00 global vs. $4.40/$22.00 on AWS Bedrock US-East-1."
+      ],
+      "sources": [
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
+        { "label": "Fireworks Serverless Pricing", "url": "https://fireworks.ai/pricing" },
+        { "label": "Pricing.fru.dev Route Audit", "url": "https://pricing.fru.dev/llms-full.txt" }
+      ]
+    },
+    {
+      "id": "muse-wonder-max",
+      "name": "Muse Wonder",
+      "variant": "Max effort",
+      "provider": "Meta",
+      "country": "United States",
+      "region": "US",
+      "license": "proprietary",
+      "releaseDate": "2026-10-12",
+      "contextWindow": 1048576,
+      "speedTokPerSec": 127,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 4.0,
+          "output": 20.0,
+          "cachedInput": 0.2,
+          "providerLabel": "Meta Model API (Standard)",
+          "notes": "Flat pricing across full 1M context window. No Contributor mode on Muse Wonder."
+        },
+        "westernHosted": {
+          "input": 4.0,
+          "output": 20.0,
+          "cachedInput": 0.2,
+          "providerLabel": "Google Vertex Global",
+          "notes": "Matches Meta Model API standard rate."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 43.7,
+        "frontierCode": 27.9,
+        "hleDiamond": 39.0,
+        "liveBench": null,
+        "arenaText": 1504,
+        "arenaWebDev": 1643
+      },
+      "reasoning": {
+        "costPerTaskUsd": 6.95,
+        "outputTokensPerTaskK": null,
+        "reasoningSharePct": null,
+        "timePerTaskMin": 12.3,
+        "notes": "Strong human preference (#7 LMArena Text at 1,504 Elo); note that Meta's newer Muse Wonder Full (AA Index 49.9) does not yet have public API pricing."
+      },
+      "caveats": [
+        "At $4/$20, sits below the cost-intelligence Pareto frontier compared to Gemini 4 Neon ($3/$15) and GPT-6.2 Sol ($2/$10).",
+        "Muse Wonder Full (49.9 AA Index) is tracked separately once public pricing launches."
+      ],
+      "sources": [
+        { "label": "Meta Model API Pricing", "url": "https://dev.meta.ai/docs/pricing-rate-limits" },
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" }
+      ]
+    },
+    {
+      "id": "qwen4-max",
+      "name": "Qwen4 Max",
+      "variant": "Thinking enabled",
+      "provider": "Alibaba (Qwen)",
+      "country": "China",
+      "region": "China / East Asia",
+      "license": "proprietary",
+      "releaseDate": "2026-11-16",
+      "contextWindow": 984000,
+      "speedTokPerSec": 94,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 1.413,
+          "output": 4.24,
+          "cachedInput": 0.071,
+          "providerLabel": "Alibaba QwenCloud (Global)",
+          "notes": "Global deployment scope rate. Explicit cache writes billed at 125% of input."
+        },
+        "westernHosted": {
+          "input": 1.5,
+          "output": 4.5,
+          "cachedInput": 0.075,
+          "providerLabel": "QwenCloud US-Virginia / Fireworks / Together",
+          "notes": "Minimal ~6% premium for US-Virginia or Fireworks/Together hosting."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 42.8,
+        "frontierCode": 26.5,
+        "hleDiamond": 44.9,
+        "liveBench": 73.1,
+        "arenaText": null,
+        "arenaWebDev": 1741
+      },
+      "reasoning": {
+        "costPerTaskUsd": 3.27,
+        "outputTokensPerTaskK": 105,
+        "reasoningSharePct": 66,
+        "timePerTaskMin": 18.9,
+        "notes": "Strong across all 4 public boards it appears on (Top 15 combined global rank), especially hard reasoning (44.9% HLE-Diamond) and WebDev (1,741 Elo)."
+      },
+      "caveats": [
+        "Flagship Qwen4 Max is proprietary; smaller sibling Qwen4 35B A3B is Apache-2.0 open-weights."
+      ],
+      "sources": [
+        { "label": "Alibaba QwenCloud Model Prices", "url": "https://docs.qwencloud.com/developer-guides/getting-started/model-prices" },
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
+        { "label": "AI Explorers Combined Boards", "url": "https://aiexplorershub.com/leaderboards/" }
+      ]
+    },
+    {
+      "id": "glm-5-4-max",
+      "name": "GLM-5.4",
+      "variant": "Max effort",
+      "provider": "Zhipu AI (Z.ai)",
+      "country": "China",
+      "region": "China / East Asia",
+      "license": "open-weights",
+      "releaseDate": "2026-12-02",
+      "contextWindow": 1000000,
+      "speedTokPerSec": 101,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 1.4,
+          "output": 4.4,
+          "cachedInput": 0.26,
+          "providerLabel": "Z.ai Official API",
+          "notes": "Cached input is ~19% of standard input (higher cache ratio than OpenAI/Anthropic/DeepSeek)."
+        },
+        "westernHosted": {
+          "input": 1.54,
+          "output": 4.84,
+          "cachedInput": 0.28,
+          "providerLabel": "AWS Bedrock US (Modal/Nebius Global: $1.40/$4.40)",
+          "notes": "Broad Western cloud availability across Bedrock, Nebius, Modal, Crusoe, and Baseten."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 41.7,
+        "frontierCode": 28.2,
+        "hleDiamond": 36.9,
+        "liveBench": null,
+        "arenaText": null,
+        "arenaWebDev": null
+      },
+      "reasoning": {
+        "costPerTaskUsd": 5.08,
+        "outputTokensPerTaskK": null,
+        "reasoningSharePct": null,
+        "timePerTaskMin": 13.1,
+        "notes": "High non-hallucination rate (88.1% on AA-Omniscience), but higher task cost ($5.08) than Qwen4 Max ($3.27) and MiniMax-M4 ($1.74) at max effort."
+      },
+      "caveats": [
+        "Cache read discount (~81% off) is shallower than DeepSeek (~98% off) or OpenAI/Anthropic (~95-97.5% off), which affects heavy agentic caching."
+      ],
+      "sources": [
+        { "label": "Z.ai Official Pricing", "url": "https://docs.z.ai/guides/overview/pricing" },
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
+        { "label": "Pricing.fru.dev Route Audit", "url": "https://pricing.fru.dev/llms-full.txt" }
+      ]
+    },
+    {
+      "id": "deepseek-v4-1-flash-1214-max",
+      "name": "DeepSeek V4.1 Flash",
+      "variant": "1214 · Max effort",
+      "provider": "DeepSeek",
+      "country": "China",
+      "region": "China / East Asia",
+      "license": "open-weights",
+      "releaseDate": "2026-12-14",
+      "contextWindow": 1000000,
+      "speedTokPerSec": 223,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 0.3,
+          "output": 1.2,
+          "cachedInput": 0.006,
+          "providerLabel": "DeepSeek API (Peak; 50% off Off-Peak)",
+          "notes": "Peak hours are 01:00–04:00 & 06:00–10:00 UTC Mon–Fri. Off-peak (including all weekends) is $0.15 in / $0.60 out / $0.003 cached. MIT open weights."
+        },
+        "westernHosted": {
+          "input": 0.45,
+          "output": 1.8,
+          "cachedInput": 0.009,
+          "providerLabel": "Fireworks US-Only (Together US: $0.375/$1.50)",
+          "notes": "Global Fireworks/Together match $0.30/$1.20; strict US-only hosting adds 25–50%."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 41.0,
+        "frontierCode": null,
+        "hleDiamond": null,
+        "liveBench": null,
+        "arenaText": null,
+        "arenaWebDev": null
+      },
+      "reasoning": {
+        "costPerTaskUsd": 0.86,
+        "outputTokensPerTaskK": 208,
+        "reasoningSharePct": 70,
+        "timePerTaskMin": 14.7,
+        "notes": "Huge +8.6 point jump over the Oct 17 checkpoint (32.4 -> 41.0). Heavy thinker: burns 208k output tokens per task (70% hidden reasoning), yet stays under $0.86/task thanks to ultra-low token rates and 98% cache discount."
+      },
+      "caveats": [
+        "Brand-new Dec 14 checkpoint: sub-benchmark breakdowns (FrontierCode, HLE-Diamond) are still populating.",
+        "Very high reasoning verbosity (208k tokens/task) — watch output token volume on US-hosted endpoints."
+      ],
+      "sources": [
+        { "label": "DeepSeek Official Pricing", "url": "https://api-docs.deepseek.com/quick_start/pricing/" },
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
+        { "label": "BenchLeader Tokens per Task", "url": "https://www.benchleader.com/leaderboards/tokens-per-task" }
+      ]
+    },
+    {
+      "id": "muse-ember-1-1-max",
+      "name": "Muse Ember 1.1",
+      "variant": "Max effort",
+      "provider": "Meta",
+      "country": "United States",
+      "region": "US",
+      "license": "proprietary",
+      "releaseDate": "2026-12-08",
+      "contextWindow": 1048576,
+      "speedTokPerSec": 160,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 0.07,
+          "output": 0.35,
+          "cachedInput": 0.002,
+          "providerLabel": "Meta Model API",
+          "notes": "Flat pricing to 1M context (no long-context surcharge). Free launch promo ended Dec 15, 2026."
+        },
+        "westernHosted": {
+          "input": 0.07,
+          "output": 0.35,
+          "cachedInput": 0.002,
+          "providerLabel": "Meta Model API (US)",
+          "notes": "Standard US-hosted first-party endpoint."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 40.8,
+        "frontierCode": 29.7,
+        "hleDiamond": 29.0,
+        "liveBench": null,
+        "arenaText": null,
+        "arenaWebDev": null
+      },
+      "reasoning": {
+        "costPerTaskUsd": 0.077,
+        "outputTokensPerTaskK": 96,
+        "reasoningSharePct": 70,
+        "timePerTaskMin": 10.2,
+        "notes": "Dominates the extreme budget Pareto frontier: 40.8 AA Intelligence Index for just 7.7 cents per hard task ($0.077), beating DeepSeek V4.1 Flash on cost per task by 11x."
+      },
+      "caveats": [
+        "Weak factual recall (AA-Omniscience Index 6.8; accuracy 25.0%) — strong at reasoning/agentic workflows, less reliable as an open-book trivia source without search."
+      ],
+      "sources": [
+        { "label": "Meta Model API Pricing", "url": "https://dev.meta.ai/docs/pricing-rate-limits" },
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
+        { "label": "BenchLeader Tokens per Task", "url": "https://www.benchleader.com/leaderboards/tokens-per-task" }
+      ]
+    },
+    {
+      "id": "step-5",
+      "name": "Step 5",
+      "variant": "Default reasoning",
+      "provider": "StepFun",
+      "country": "China",
+      "region": "China / East Asia",
+      "license": "open-weights",
+      "releaseDate": "2026-11-20",
+      "contextWindow": 1048576,
+      "speedTokPerSec": 129,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 1.0,
+          "output": 2.7,
+          "cachedInput": 0.1,
+          "providerLabel": "StepFun Official API",
+          "notes": "Cache-miss input price includes cache write. Output includes thinking tokens."
+        },
+        "westernHosted": {
+          "input": 1.0,
+          "output": 2.7,
+          "cachedInput": 0.1,
+          "providerLabel": "Together AI (US)",
+          "notes": "Matches direct list rate on Together AI."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 40.4,
+        "frontierCode": 25.1,
+        "hleDiamond": 43.5,
+        "liveBench": null,
+        "arenaText": null,
+        "arenaWebDev": null
+      },
+      "reasoning": {
+        "costPerTaskUsd": 1.48,
+        "outputTokensPerTaskK": 113,
+        "reasoningSharePct": 70,
+        "timePerTaskMin": 7.0,
+        "notes": "Fast task completion (7.0 min avg) and strong factual knowledge (AA-Omniscience Index 32.1 — highest among Chinese open-weights models)."
+      },
+      "caveats": [
+        "Token usage figure (113k, 70% reasoning) is from the Step 5 Preview evaluation run; final release task cost dropped to $1.48."
+      ],
+      "sources": [
+        { "label": "StepFun Official Pricing", "url": "https://platform.stepfun.ai/docs/en/guides/pricing/details" },
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
+        { "label": "LLMtrack Together AI Pricing", "url": "https://llm-track.com/model-prices" }
+      ]
+    },
+    {
+      "id": "amazon-ergo-1-0",
+      "name": "Amazon Ergo 1.0",
+      "variant": "Default reasoning",
+      "provider": "Amazon",
+      "country": "United States",
+      "region": "US",
+      "license": "open-weights",
+      "releaseDate": "2026-12-01",
+      "contextWindow": 1048576,
+      "speedTokPerSec": 334,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 1.0,
+          "output": 3.0,
+          "cachedInput": 0.03,
+          "providerLabel": "AWS Bedrock (Global)",
+          "notes": "30-minute cache write billed at $1.25/1M. Open-weight model."
+        },
+        "westernHosted": {
+          "input": 1.1,
+          "output": 3.3,
+          "cachedInput": 0.033,
+          "providerLabel": "AWS Bedrock (US Cross-Region)",
+          "notes": "10% surcharge for US-pinned cross-region routing."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 38.0,
+        "frontierCode": 28.8,
+        "hleDiamond": 20.5,
+        "liveBench": null,
+        "arenaText": null,
+        "arenaWebDev": null
+      },
+      "reasoning": {
+        "costPerTaskUsd": 1.67,
+        "outputTokensPerTaskK": 141,
+        "reasoningSharePct": 60,
+        "timePerTaskMin": 7.1,
+        "notes": "Fastest output throughput on the board (334 tok/s), completing AA Index tasks in just 7.1 minutes despite generating 141k tokens/task."
+      },
+      "caveats": [
+        "Built primarily for software engineering and fast agent loops; weaker on pure academic reasoning (HLE-Diamond 20.5%)."
+      ],
+      "sources": [
+        { "label": "AWS Amazon Ergo Pricing", "url": "https://aws.amazon.com/products/ergo/pricing/" },
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
+        { "label": "BenchLeader Tokens per Task", "url": "https://www.benchleader.com/leaderboards/tokens-per-task" }
+      ]
+    },
+    {
+      "id": "claude-haiku-5-5-max",
+      "name": "Claude Haiku 5.5",
+      "variant": "Max effort",
+      "provider": "Anthropic",
+      "country": "United States",
+      "region": "US",
+      "license": "proprietary",
+      "releaseDate": "2026-10-07",
+      "contextWindow": 1000000,
+      "speedTokPerSec": 255,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 0.1,
+          "output": 0.5,
+          "cachedInput": 0.01,
+          "providerLabel": "Anthropic Direct API",
+          "notes": "Steep 5x long-context cliff: prompts over 100K input tokens bill at $0.50 in / $2.50 out / $0.05 cached."
+        },
+        "westernHosted": {
+          "input": 0.1,
+          "output": 0.5,
+          "cachedInput": 0.01,
+          "providerLabel": "AWS Bedrock / Vertex / Azure",
+          "notes": "Matches direct pricing and 100K tier cliff."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 36.5,
+        "frontierCode": 34.9,
+        "hleDiamond": 29.6,
+        "liveBench": null,
+        "arenaText": null,
+        "arenaWebDev": null
+      },
+      "reasoning": {
+        "costPerTaskUsd": 1.87,
+        "outputTokensPerTaskK": null,
+        "reasoningSharePct": null,
+        "timePerTaskMin": 14.8,
+        "notes": "Tiny $0.10/$0.50 sticker price, yet costs $1.87/task at max effort — more than GPT-6.2 Sol ($1.01) — due to long thinking bursts and the 100K prompt price jump."
+      },
+      "caveats": [
+        "100K prompt cliff (5x price jump) triggers quickly in multi-turn coding agents.",
+        "Impressive coding score (34.9% FrontierCode) for a small/fast 255 tok/s model."
+      ],
+      "sources": [
+        { "label": "Moneylab Dec 14 Price Audit", "url": "https://money-lab.app/blog/llm-api-pricing-per-million-tokens-gpt-6-claude-gemini-grok-table-2026" },
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" }
+      ]
+    },
+    {
+      "id": "grok-4-7-xhigh",
+      "name": "Grok 4.7",
+      "variant": "Xhigh effort",
+      "provider": "xAI",
+      "country": "United States",
+      "region": "US",
+      "license": "proprietary",
+      "releaseDate": "2026-09-21",
+      "contextWindow": 500000,
+      "speedTokPerSec": 100,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 2.0,
+          "output": 6.0,
+          "cachedInput": 0.5,
+          "providerLabel": "xAI Direct API",
+          "notes": "Over 200K input: entire request doubles to $4.00 in / $12.00 out / $1.00 cached. Cache hit is 25% of input (less generous than 5–10% peers)."
+        },
+        "westernHosted": {
+          "input": 2.0,
+          "output": 6.0,
+          "cachedInput": 0.5,
+          "providerLabel": "AWS Bedrock / Vertex Global",
+          "notes": "Matches direct xAI rate."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 35.4,
+        "frontierCode": 28.9,
+        "hleDiamond": 23.2,
+        "liveBench": null,
+        "arenaText": null,
+        "arenaWebDev": null
+      },
+      "reasoning": {
+        "costPerTaskUsd": 12.43,
+        "outputTokensPerTaskK": null,
+        "reasoningSharePct": null,
+        "timePerTaskMin": 17.5,
+        "notes": "Severe thinking/caching tax on long agentic suites: $12.43/task at xhigh (higher than Claude Opus 5.5 Max at $10.04) due to 25% cache-read pricing, 200K cliff, and heavy reasoning."
+      },
+      "caveats": [
+        "500K max context (half the 1M standard of most late-2026 peers).",
+        "Cache reads cost $0.50/1M (5x higher than Claude Sonnet 5.5 or GPT-6.2 Sol)."
+      ],
+      "sources": [
+        { "label": "MeasuredLab xAI Price Verification", "url": "https://measuredlab.com/api-pricing/" },
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" }
+      ]
+    },
+    {
+      "id": "tencent-hy4",
+      "name": "Tencent Hy4",
+      "variant": "High reasoning",
+      "provider": "Tencent",
+      "country": "China",
+      "region": "China / East Asia",
+      "license": "open-weights",
+      "releaseDate": "2026-11-15",
+      "contextWindow": 1048576,
+      "speedTokPerSec": 97,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 0.834,
+          "output": 2.501,
+          "cachedInput": 0.042,
+          "providerLabel": "Tencent Hunyuan API",
+          "notes": "Multimodal reasoning open-weight model (text + vision)."
+        },
+        "westernHosted": {
+          "input": 0.834,
+          "output": 2.501,
+          "cachedInput": 0.042,
+          "providerLabel": "Together AI (US)",
+          "notes": "Matches direct list pricing on Together AI."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 34.6,
+        "frontierCode": 31.2,
+        "hleDiamond": 32.7,
+        "liveBench": null,
+        "arenaText": null,
+        "arenaWebDev": null
+      },
+      "reasoning": {
+        "costPerTaskUsd": 1.03,
+        "outputTokensPerTaskK": 78,
+        "reasoningSharePct": 70,
+        "timePerTaskMin": 13.6,
+        "notes": "Compact token footprint (78k tokens/task) keeps real task cost around $1.03 with solid coding (31.2% FrontierCode)."
+      },
+      "caveats": [
+        "Low AA-Omniscience non-hallucination score (10.9%) — tends to guess instead of abstaining when uncertain."
+      ],
+      "sources": [
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
+        { "label": "LLMtrack Together AI Pricing", "url": "https://llm-track.com/model-prices" },
+        { "label": "BenchLeader Tokens per Task", "url": "https://www.benchleader.com/leaderboards/tokens-per-task" }
+      ]
+    },
+    {
+      "id": "ernie-5-5-flash",
+      "name": "ERNIE 5.5 Flash",
+      "variant": "Preview",
+      "provider": "Baidu",
+      "country": "China",
+      "region": "China / East Asia",
+      "license": "open-weights",
+      "releaseDate": "2026-11-10",
+      "contextWindow": 1000000,
+      "speedTokPerSec": 191,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 0.28,
+          "output": 1.13,
+          "cachedInput": 0.028,
+          "providerLabel": "Baidu Qianfan AI Cloud",
+          "notes": "Same rate for standard and deep thinking modes."
+        },
+        "westernHosted": null
+      },
+      "benchmarks": {
+        "aaIndex": 31.3,
+        "frontierCode": 22.6,
+        "hleDiamond": 22.5,
+        "liveBench": null,
+        "arenaText": null,
+        "arenaWebDev": null
+      },
+      "reasoning": {
+        "costPerTaskUsd": 1.14,
+        "outputTokensPerTaskK": 138,
+        "reasoningSharePct": 75,
+        "timePerTaskMin": 12.0,
+        "notes": "Fast (191 tok/s) with strong AutomationBench score (70.6%), though 75% of output tokens go to hidden thinking."
+      },
+      "caveats": [
+        "Preview status; currently no major US/EU serverless host."
+      ],
+      "sources": [
+        { "label": "Baidu AI Cloud Qianfan Pricing", "url": "https://intl.cloud.baidu.com/en/doc/qianfan/s/Jm8r1826a-intl-en" },
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
+        { "label": "BenchLeader Tokens per Task", "url": "https://www.benchleader.com/leaderboards/tokens-per-task" }
+      ]
+    },
+    {
+      "id": "mimo-v2-6-pro",
+      "name": "MiMo-V2.6-Pro",
+      "variant": "Default reasoning",
+      "provider": "Xiaomi",
+      "country": "China",
+      "region": "China / East Asia",
+      "license": "open-weights",
+      "releaseDate": "2026-10-20",
+      "contextWindow": 1000000,
+      "speedTokPerSec": 45,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 0.435,
+          "output": 0.87,
+          "cachedInput": 0.0036,
+          "providerLabel": "Xiaomi MiMo API",
+          "notes": "Unusually flat 2:1 output-to-input ratio ($0.435/$0.87) and ultra-cheap 99% cache discount."
+        },
+        "westernHosted": null
+      },
+      "benchmarks": {
+        "aaIndex": 29.9,
+        "frontierCode": 24.0,
+        "hleDiamond": 15.2,
+        "liveBench": null,
+        "arenaText": 1493,
+        "arenaWebDev": 1627
+      },
+      "reasoning": {
+        "costPerTaskUsd": 0.26,
+        "outputTokensPerTaskK": 121,
+        "reasoningSharePct": 71,
+        "timePerTaskMin": 44.3,
+        "notes": "Very low real task cost ($0.26) and #14 on LMArena Text (1,493 Elo), but slow generation speed (45 tok/s -> 44.3 min per hard task)."
+      },
+      "caveats": [
+        "Large gap between human preference (#14 LMArena Text) and objective AA Intelligence Index (29.9) — a classic reminder to check both."
+      ],
+      "sources": [
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
+        { "label": "FlyMy.AI Pricing Reference", "url": "https://docs.flymy.ai/guides/qwen-glm-hunyuan-mimo-muse" },
+        { "label": "ModelAny Arena Tracker", "url": "https://www.modelany.app/benchmarks/" }
+      ]
+    },
+    {
+      "id": "gpt-6-luna-max",
+      "name": "GPT-6 Luna",
+      "variant": "Max effort",
+      "provider": "OpenAI",
+      "country": "United States",
+      "region": "US",
+      "license": "proprietary",
+      "releaseDate": "2026-09-22",
+      "contextWindow": 1050000,
+      "speedTokPerSec": 153,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 0.1,
+          "output": 0.5,
+          "cachedInput": 0.01,
+          "providerLabel": "OpenAI Direct API",
+          "notes": "Over 272K input: $0.20 in / $0.75 out."
+        },
+        "westernHosted": {
+          "input": 0.1,
+          "output": 0.5,
+          "cachedInput": 0.01,
+          "providerLabel": "Azure / AWS Bedrock / Vertex",
+          "notes": "Matches direct rate."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 27.9,
+        "frontierCode": 25.2,
+        "hleDiamond": 22.2,
+        "liveBench": null,
+        "arenaText": null,
+        "arenaWebDev": null
+      },
+      "reasoning": {
+        "costPerTaskUsd": 0.2,
+        "outputTokensPerTaskK": null,
+        "reasoningSharePct": null,
+        "timePerTaskMin": 8.3,
+        "notes": "Ultra-cheap ($0.20/task) and concise, though Meta's Muse Ember 1.1 now scores +12.9 points higher for even less ($0.077/task)."
+      },
+      "caveats": [
+        "Outperformed on the budget Pareto frontier by Meta's newer Muse Ember 1.1."
+      ],
+      "sources": [
+        { "label": "OpenAI Official Pricing", "url": "https://developers.openai.com/api/docs/pricing" },
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" }
+      ]
+    },
+    {
+      "id": "mistral-large-4-high",
+      "name": "Mistral Large 4",
+      "variant": "High effort",
+      "provider": "Mistral AI",
+      "country": "France",
+      "region": "Europe",
+      "license": "open-weights",
+      "releaseDate": "2026-10-06",
+      "contextWindow": 1000000,
+      "speedTokPerSec": 92,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 0.7,
+          "output": 2.1,
+          "cachedInput": 0.07,
+          "providerLabel": "Mistral AI EU API (ZDR)",
+          "notes": "European zero-data-retention hosting included at standard rate."
+        },
+        "westernHosted": {
+          "input": 0.7,
+          "output": 2.1,
+          "cachedInput": 0.07,
+          "providerLabel": "Mistral EU (First-party)",
+          "notes": "Native EU-hosted endpoint."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 26.1,
+        "frontierCode": 15.0,
+        "hleDiamond": 17.3,
+        "liveBench": null,
+        "arenaText": null,
+        "arenaWebDev": null
+      },
+      "reasoning": {
+        "costPerTaskUsd": 2.06,
+        "outputTokensPerTaskK": 82,
+        "reasoningSharePct": 67,
+        "timePerTaskMin": 14.7,
+        "notes": "Europe's leading flagship open-weights model with native EU compliance, though it currently trails top US and Chinese peers on reasoning-heavy benchmarks."
+      },
+      "caveats": [
+        "Strong EU data-residency story, but lower intelligence-per-dollar than US/Chinese peers in late 2026."
+      ],
+      "sources": [
+        { "label": "MeasuredLab Mistral Price Check", "url": "https://measuredlab.com/api-pricing/" },
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
+        { "label": "BenchLeader Tokens per Task", "url": "https://www.benchleader.com/leaderboards/tokens-per-task" }
+      ]
+    },
+    {
+      "id": "qwen4-35b-a3b-xhigh",
+      "name": "Qwen4 35B A3B",
+      "variant": "Xhigh · Apache-2.0",
+      "provider": "Alibaba (Qwen)",
+      "country": "China",
+      "region": "China / East Asia",
+      "license": "open-weights",
+      "releaseDate": "2026-12-04",
+      "contextWindow": 984000,
+      "speedTokPerSec": 116,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 0.06,
+          "output": 0.36,
+          "cachedInput": 0.003,
+          "providerLabel": "Alibaba / OpenRouter Standard",
+          "notes": "Tiny 3B-active MoE architecture (35B total) under Apache-2.0 — easy to self-host."
+        },
+        "westernHosted": {
+          "input": 0.06,
+          "output": 0.36,
+          "cachedInput": 0.003,
+          "providerLabel": "Modal / DeepInfra (US/Global)",
+          "notes": "Widely hosted on Western inference providers at list rate (spot/flex as low as $0.03/$0.18)."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 24.7,
+        "frontierCode": 16.1,
+        "hleDiamond": 11.1,
+        "liveBench": null,
+        "arenaText": null,
+        "arenaWebDev": null
+      },
+      "reasoning": {
+        "costPerTaskUsd": 0.55,
+        "outputTokensPerTaskK": null,
+        "reasoningSharePct": null,
+        "timePerTaskMin": 30.5,
+        "notes": "Strong non-hallucination score (79.6%) for a 3B-active open model, though extended thinking makes tasks take ~30 minutes at xhigh."
+      },
+      "caveats": [
+        "Best suited for self-hosting and cheap high-volume classification/extraction rather than frontier coding."
+      ],
+      "sources": [
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
+        { "label": "Pricing.fru.dev Qwen4 35B Routes", "url": "https://pricing.fru.dev/llms-full.txt" }
+      ]
+    },
+    {
+      "id": "solar-mini-4-5",
+      "name": "Solar Mini 4.5",
+      "variant": "Default reasoning",
+      "provider": "Upstage",
+      "country": "South Korea",
+      "region": "China / East Asia",
+      "license": "proprietary",
+      "releaseDate": "2026-12-03",
+      "contextWindow": 524288,
+      "speedTokPerSec": 272,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 0.1,
+          "output": 0.4,
+          "cachedInput": 0.01,
+          "providerLabel": "Upstage Console (List price)",
+          "notes": "List price shown ($0.10/$0.40/$0.01). A temporary 90% promo currently bills $0.01/$0.04/$0.001."
+        },
+        "westernHosted": null
+      },
+      "benchmarks": {
+        "aaIndex": 24.5,
+        "frontierCode": 16.8,
+        "hleDiamond": 16.4,
+        "liveBench": null,
+        "arenaText": null,
+        "arenaWebDev": null
+      },
+      "reasoning": {
+        "costPerTaskUsd": 1.02,
+        "outputTokensPerTaskK": 195,
+        "reasoningSharePct": 71,
+        "timePerTaskMin": 12.7,
+        "notes": "Leading Korean compact model (34B total / 3B active, 272 tok/s) with native EN/KO/JA support. Heavy thinking (195k tokens/task, 71% reasoning) raises list-price task cost to $1.02."
+      },
+      "caveats": [
+        "We plot official list price ($0.10/$0.40) so temporary 90% promo discounts don't distort long-term comparisons."
+      ],
+      "sources": [
+        { "label": "Upstage Official Solar Mini 4.5 Docs", "url": "https://console.upstage.ai/docs/models/solar-mini-4-5" },
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
+        { "label": "BenchLeader Tokens per Task", "url": "https://www.benchleader.com/leaderboards/tokens-per-task" }
+      ]
+    }
+  ]
+}
