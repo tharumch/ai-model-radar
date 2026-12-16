@@ -5,6 +5,7 @@ import type {
   ModelEntry,
   PriceTier,
   Region,
+  VerificationStatus,
 } from '../types';
 
 export interface LensMeta {
@@ -262,6 +263,39 @@ export function computeParetoFrontier(points: Omit<PlottedPoint, 'onPareto'>[]):
     ...pt,
     onPareto: frontierIds.has(pt.model.id),
   }));
+}
+
+export function verificationPresentation(status: VerificationStatus): {
+  label: string;
+  title: string;
+  badgeClass: string;
+  iconClass: string;
+} {
+  if (status === 'pending') {
+    return {
+      label: 'Pending independent eval',
+      title: 'List price checked. No independent benchmark yet.',
+      badgeClass:
+        'bg-amber-50 text-amber-900 dark:bg-amber-950/70 dark:text-amber-200',
+      iconClass: 'text-amber-700 dark:text-amber-300',
+    };
+  }
+  if (status === 'vendor-only') {
+    return {
+      label: 'Vendor-only',
+      title: 'Figures come from the vendor. No independent benchmark yet.',
+      badgeClass:
+        'bg-amber-50 text-amber-900 dark:bg-amber-950/70 dark:text-amber-200',
+      iconClass: 'text-amber-700 dark:text-amber-300',
+    };
+  }
+  return {
+    label: 'Independently verified',
+    title: 'Independent benchmark scores are on file.',
+    badgeClass:
+      'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300',
+    iconClass: 'text-emerald-700 dark:text-emerald-400',
+  };
 }
 
 export function formatUsd(value: number | null): string {

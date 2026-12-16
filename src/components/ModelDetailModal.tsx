@@ -17,6 +17,7 @@ import {
   formatUsd,
   getLensCost,
   getVerbosityMultiplier,
+  verificationPresentation,
 } from '../utils/metrics';
 
 interface ModelDetailModalProps {
@@ -38,6 +39,7 @@ export function ModelDetailModal({ model, hostingMode, onClose }: ModelDetailMod
   if (!model) return null;
 
   const regionStyle = REGION_STYLE[model.region];
+  const verification = verificationPresentation(model.verificationStatus);
   const { multiplier, measured } = getVerbosityMultiplier(model);
 
   return (
@@ -64,9 +66,16 @@ export function ModelDetailModal({ model, hostingMode, onClose }: ModelDetailMod
               <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
                 {model.license === 'open-weights' ? 'Open-Weights' : 'Proprietary'}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
-                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                Independently Verified · {model.lastVerified}
+              <span
+                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium ${verification.badgeClass}`}
+                title={verification.title}
+              >
+                {model.verificationStatus === 'independent' ? (
+                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+                {verification.label} · {model.lastVerified}
               </span>
             </div>
             <h2

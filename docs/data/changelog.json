@@ -3,9 +3,49 @@
   "entries": [
     {
       "date": "2026-12-16",
+      "category": "new_model",
+      "title": "ByteDance lists Doubao Seed 2.2 Turbo on Volcengine Ark",
+      "summary": "Ark's China list for doubao-seed-2-2-turbo-261215 (model id dated 2026-12-15, 1024K context) is CNY 3.00 input / CNY 0.15 cache-hit / CNY 15.00 output per 1M non-audio tokens. USD figures use the 2026-12-15 ECB reference rate (1 USD = 6.6986 CNY): $0.4479 / $0.0224 / $2.2393. No Fireworks or Together listing, and no Artificial Analysis, LiveBench, or LMArena score yet, so verification stays pending.",
+      "models": ["doubao-seed-2-2-turbo"],
+      "sourceUrl": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh"
+    },
+    {
+      "date": "2026-12-16",
       "category": "price_change",
-      "title": "Meta Muse Ember 1.1 transitions from free promo to $0.07 / $0.35 list rates",
-      "summary": "Meta's launch free-tier window ended Dec 15 at 23:59 PT. Even at standard paid rates ($0.07 in / $0.35 out / $0.002 cached), Muse Ember 1.1 Max sits on the extreme budget Pareto frontier at $0.077 per hard AA Index task (score 40.8).",
+      "title": "Fireworks US price for DeepSeek V4.1 Flash 1214 is $0.1875 / $0.75",
+      "summary": "Fireworks lists the 1214 checkpoint separately from generic DeepSeek V4.1 Flash. US-only standard is $0.1875 input / $0.00375 cached / $0.75 output per 1M tokens. Fireworks global standard for 1214 is $0.15/$0.60, and Together lists 1214 (FP4) at $0.24/$0.96. DeepSeek's own peak list is unchanged at $0.30/$1.20.",
+      "models": ["deepseek-v4-1-flash-1214-max"],
+      "sourceUrl": "https://docs.fireworks.ai/serverless/pricing"
+    },
+    {
+      "date": "2026-12-16",
+      "category": "benchmark_shift",
+      "title": "LiveBench 2.0 overall scores filled for 12 tracked models",
+      "summary": "Overall scores that were blank are now recorded: MiniMax-M4 73.0, DeepSeek V4.1 Flash 1214 72.6, Muse Wonder 1.0 70.7, Muse Ember 1.1 69.9, Claude Haiku 5.5 68.9, Kimi K3.1 Pro 68.7, GLM-5.4 68.2, Grok 4.7 67.9, MiMo-V2.6-Pro 66.1, Amazon Ergo 1.0 63.1, Qwen4 35B A3B 61.1, and GPT-6 Luna 60.4. Step 5's LiveBench row is still labeled Preview, so that score was not copied onto the final Step 5 entry.",
+      "models": ["minimax-m4-max", "deepseek-v4-1-flash-1214-max", "muse-wonder-max", "muse-ember-1-1-max", "claude-haiku-5-5-max", "kimi-k3-1-pro", "glm-5-4-max", "grok-4-7-xhigh", "mimo-v2-6-pro", "amazon-ergo-1-0", "qwen4-35b-a3b-xhigh", "gpt-6-luna-max"],
+      "sourceUrl": "https://livebench.ai/"
+    },
+    {
+      "date": "2026-12-16",
+      "category": "benchmark_shift",
+      "title": "GPT-6.3 Astra takes LMArena Text #1 as Text Elos move",
+      "summary": "On the Dec 15 Text board, GPT-6.3 Astra Max is #1 at 1,549 Elo. Gemini 4 Carbon High moves from 1,539 to 1,528, Muse Wonder Max from 1,504 to 1,513, Gemini 4 Neon xHigh from 1,523 to 1,511, Claude Fable 5.2 Max from 1,502 to 1,507, Gemini 4 Hydrogen xHigh from 1,502 to 1,495, and MiMo-V2.6-Pro from 1,493 to 1,480.",
+      "models": ["gpt-6-3-astra-max", "gemini-4-carbon-high", "muse-wonder-max", "gemini-4-neon-xhigh", "claude-fable-5-2-max", "gemini-4-hydrogen-xhigh", "mimo-v2-6-pro"],
+      "sourceUrl": "https://arena.ai/leaderboard/chat/text"
+    },
+    {
+      "date": "2026-12-16",
+      "category": "benchmark_shift",
+      "title": "LMArena WebDev Elos shift, with Astra still #1 at 1,949",
+      "summary": "On the Dec 15 WebDev board, GPT-6.3 Astra Max is 1,949 (was 1,951). Gemini 4 Carbon High and Gemini 4 Neon xHigh are 1,758, GPT-6.2 Sol Max is 1,755, Qwen4-Max xHigh is 1,739, MiniMax-M4 is 1,732, DeepSeek V4.1 Flash 1214 Max is 1,710, and Muse Ember 1.1 Max is 1,645.",
+      "models": ["gpt-6-3-astra-max", "gemini-4-carbon-high", "gemini-4-neon-xhigh", "gpt-6-2-sol-max", "qwen4-max", "minimax-m4-max", "deepseek-v4-1-flash-1214-max", "muse-ember-1-1-max"],
+      "sourceUrl": "https://arena.ai/leaderboard/code/webdev"
+    },
+    {
+      "date": "2026-12-16",
+      "category": "caveat",
+      "title": "Meta Muse Ember 1.1 free window still open through 23:59 PT on Dec 15",
+      "summary": "Meta's pricing page still posts muse-ember-1.1 as free through 23:59 PT on 2026-12-15, after which the list rate is $0.07 input / $0.35 output / $0.002 cached. This check was at 2026-12-16 02:07 UTC (18:07 PT on Dec 15), so the free window had not closed. The radar continues to plot the standard list rate.",
       "models": ["muse-ember-1-1-max"],
       "sourceUrl": "https://dev.meta.ai/docs/pricing-rate-limits"
     },

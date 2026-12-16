@@ -37,7 +37,7 @@
         "frontierCode": 48.8,
         "hleDiamond": 80.2,
         "liveBench": 84.9,
-        "arenaText": 1502,
+        "arenaText": 1507,
         "arenaWebDev": 1817
       },
       "reasoning": {
@@ -54,7 +54,8 @@
       "sources": [
         { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
         { "label": "Anthropic / Moneylab Dec 14 Price Audit", "url": "https://money-lab.app/blog/llm-api-pricing-per-million-tokens-gpt-6-claude-gemini-grok-table-2026" },
-        { "label": "LiveBench 2.0", "url": "https://livebench.ai/" }
+        { "label": "LiveBench 2.0", "url": "https://livebench.ai/" },
+        { "label": "LMArena Text", "url": "https://arena.ai/leaderboard/chat/text" }
       ]
     },
     {
@@ -91,8 +92,8 @@
         "frontierCode": 48.4,
         "hleDiamond": 73.9,
         "liveBench": 85.0,
-        "arenaText": null,
-        "arenaWebDev": 1951
+        "arenaText": 1549,
+        "arenaWebDev": 1949
       },
       "reasoning": {
         "costPerTaskUsd": 6.13,
@@ -103,12 +104,14 @@
       },
       "caveats": [
         "Above 272K input tokens, the entire request jumps to 2x input / 1.5x output ($16/$60).",
-        "Not yet ranked on LMArena Text; leads LMArena WebDev (#1 at 1,951 Elo)."
+        "Leads LMArena Text (#1 at 1,549 Elo on the Dec 15 board) and LMArena WebDev (#1 at 1,949 Elo)."
       ],
       "sources": [
         { "label": "OpenAI Official Pricing", "url": "https://developers.openai.com/api/docs/pricing" },
         { "label": "Artificial Analysis GPT-6.3 Astra Report", "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" },
-        { "label": "BenchLeader Token Comparison", "url": "https://www.benchleader.com/compare/claude-fable-5-2-vs-gpt-6-3-astra" }
+        { "label": "BenchLeader Token Comparison", "url": "https://www.benchleader.com/compare/claude-fable-5-2-vs-gpt-6-3-astra" },
+        { "label": "LMArena Text", "url": "https://arena.ai/leaderboard/chat/text" },
+        { "label": "LMArena WebDev", "url": "https://arena.ai/leaderboard/code/webdev" }
       ]
     },
     {
@@ -145,8 +148,8 @@
         "frontierCode": 44.4,
         "hleDiamond": 71.3,
         "liveBench": 87.4,
-        "arenaText": 1523,
-        "arenaWebDev": 1757
+        "arenaText": 1511,
+        "arenaWebDev": 1758
       },
       "reasoning": {
         "costPerTaskUsd": 6.44,
@@ -156,13 +159,15 @@
         "notes": "Sticker price ($3/$15) is 2.7x cheaper than GPT-6.3 Astra, yet real AA task cost ($6.44) is slightly higher because Neon writes 142k tokens/task (81k reasoning) vs. Astra's 45k."
       },
       "caveats": [
-        "#1 overall on LiveBench 2.0 (87.4) and #3 on LMArena Text (1,523 Elo).",
+        "#1 overall on LiveBench 2.0 (87.4). LMArena Text is 1,511 Elo (5th on the Dec 15 board).",
         "Textbook example of why sticker price alone misleads: lower per-token rate, higher reasoning verbosity."
       ],
       "sources": [
         { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
         { "label": "LiveBench 2.0", "url": "https://livebench.ai/" },
-        { "label": "BenchLeader Gemini 4 Neon Profile", "url": "https://www.benchleader.com/models/gemini-4-neon" }
+        { "label": "BenchLeader Gemini 4 Neon Profile", "url": "https://www.benchleader.com/models/gemini-4-neon" },
+        { "label": "LMArena Text", "url": "https://arena.ai/leaderboard/chat/text" },
+        { "label": "LMArena WebDev", "url": "https://arena.ai/leaderboard/code/webdev" }
       ]
     },
     {
@@ -199,22 +204,24 @@
         "frontierCode": 40.6,
         "hleDiamond": 69.1,
         "liveBench": 83.3,
-        "arenaText": 1539,
-        "arenaWebDev": 1759
+        "arenaText": 1528,
+        "arenaWebDev": 1758
       },
       "reasoning": {
         "costPerTaskUsd": 7.76,
         "outputTokensPerTaskK": null,
         "reasoningSharePct": null,
         "timePerTaskMin": 26.5,
-        "notes": "Ranks #1 on LMArena Text human preference (1,539 Elo), though Gemini 4 Neon beats it on objective benchmarks at lower cost."
+        "notes": "LMArena Text is 1,528 Elo on the Dec 15 board, second to GPT-6.3 Astra Max at 1,549. Gemini 4 Neon still leads it on the AA Intelligence Index and LiveBench 2.0."
       },
       "caveats": [
-        "Human-preference champion on LMArena Text, but sits behind Gemini 4 Neon on AA Intelligence Index and LiveBench 2.0."
+        "No longer the LMArena Text leader (1,528 Elo, behind GPT-6.3 Astra Max). Still behind Gemini 4 Neon on the AA Intelligence Index and LiveBench 2.0."
       ],
       "sources": [
         { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
-        { "label": "ModelAny Arena & LiveBench Tracker", "url": "https://www.modelany.app/benchmarks/" }
+        { "label": "ModelAny Arena & LiveBench Tracker", "url": "https://www.modelany.app/benchmarks/" },
+        { "label": "LMArena Text", "url": "https://arena.ai/leaderboard/chat/text" },
+        { "label": "LMArena WebDev", "url": "https://arena.ai/leaderboard/code/webdev" }
       ]
     },
     {
@@ -304,7 +311,7 @@
         "hleDiamond": 64.0,
         "liveBench": 80.3,
         "arenaText": 1464,
-        "arenaWebDev": 1754
+        "arenaWebDev": 1755
       },
       "reasoning": {
         "costPerTaskUsd": 1.01,
@@ -319,7 +326,8 @@
       "sources": [
         { "label": "OpenAI Official Pricing", "url": "https://developers.openai.com/api/docs/pricing" },
         { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
-        { "label": "BenchLeader GPT-6.2 Sol Comparison", "url": "https://www.benchleader.com/compare/gemini-4-neon-vs-gpt-6-2-sol" }
+        { "label": "BenchLeader GPT-6.2 Sol Comparison", "url": "https://www.benchleader.com/compare/gemini-4-neon-vs-gpt-6-2-sol" },
+        { "label": "LMArena WebDev", "url": "https://arena.ai/leaderboard/code/webdev" }
       ]
     },
     {
@@ -409,7 +417,7 @@
         "frontierCode": 39.0,
         "hleDiamond": 58.8,
         "liveBench": 77.0,
-        "arenaText": 1502,
+        "arenaText": 1495,
         "arenaWebDev": 1702
       },
       "reasoning": {
@@ -424,7 +432,8 @@
       ],
       "sources": [
         { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
-        { "label": "AI Explorers Combined Boards", "url": "https://aiexplorershub.com/leaderboards/" }
+        { "label": "AI Explorers Combined Boards", "url": "https://aiexplorershub.com/leaderboards/" },
+        { "label": "LMArena Text", "url": "https://arena.ai/leaderboard/chat/text" }
       ]
     },
     {
@@ -506,9 +515,9 @@
         "aaIndex": 46.7,
         "frontierCode": 32.9,
         "hleDiamond": 43.7,
-        "liveBench": null,
+        "liveBench": 73.0,
         "arenaText": null,
-        "arenaWebDev": null
+        "arenaWebDev": 1732
       },
       "reasoning": {
         "costPerTaskUsd": 1.74,
@@ -524,7 +533,9 @@
       "sources": [
         { "label": "MiniMax Official Pricing", "url": "https://platform.minimax.io/docs/pricing/overview" },
         { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
-        { "label": "BenchLeader MiniMax-M4 Profile", "url": "https://www.benchleader.com/compare/gpt-6-2-sol-vs-minimax-m4" }
+        { "label": "BenchLeader MiniMax-M4 Profile", "url": "https://www.benchleader.com/compare/gpt-6-2-sol-vs-minimax-m4" },
+        { "label": "LiveBench 2.0", "url": "https://livebench.ai/" },
+        { "label": "LMArena WebDev", "url": "https://arena.ai/leaderboard/code/webdev" }
       ]
     },
     {
@@ -560,7 +571,7 @@
         "aaIndex": 46.6,
         "frontierCode": 25.5,
         "hleDiamond": 37.3,
-        "liveBench": null,
+        "liveBench": 68.7,
         "arenaText": null,
         "arenaWebDev": null
       },
@@ -578,7 +589,8 @@
       "sources": [
         { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
         { "label": "Fireworks Serverless Pricing", "url": "https://fireworks.ai/pricing" },
-        { "label": "Pricing.fru.dev Route Audit", "url": "https://pricing.fru.dev/llms-full.txt" }
+        { "label": "Pricing.fru.dev Route Audit", "url": "https://pricing.fru.dev/llms-full.txt" },
+        { "label": "LiveBench 2.0", "url": "https://livebench.ai/" }
       ]
     },
     {
@@ -614,8 +626,8 @@
         "aaIndex": 43.7,
         "frontierCode": 27.9,
         "hleDiamond": 39.0,
-        "liveBench": null,
-        "arenaText": 1504,
+        "liveBench": 70.7,
+        "arenaText": 1513,
         "arenaWebDev": 1643
       },
       "reasoning": {
@@ -623,7 +635,7 @@
         "outputTokensPerTaskK": null,
         "reasoningSharePct": null,
         "timePerTaskMin": 12.3,
-        "notes": "Strong human preference (#7 LMArena Text at 1,504 Elo); note that Meta's newer Muse Wonder Full (AA Index 49.9) does not yet have public API pricing."
+        "notes": "LMArena Text is 1,513 Elo (4th on the Dec 15 board). Meta's newer Muse Wonder Full (AA Index 49.9) does not yet have public API pricing."
       },
       "caveats": [
         "At $4/$20, sits below the cost-intelligence Pareto frontier compared to Gemini 4 Neon ($3/$15) and GPT-6.2 Sol ($2/$10).",
@@ -631,7 +643,9 @@
       ],
       "sources": [
         { "label": "Meta Model API Pricing", "url": "https://dev.meta.ai/docs/pricing-rate-limits" },
-        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" }
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
+        { "label": "LiveBench 2.0", "url": "https://livebench.ai/" },
+        { "label": "LMArena Text", "url": "https://arena.ai/leaderboard/chat/text" }
       ]
     },
     {
@@ -669,14 +683,14 @@
         "hleDiamond": 44.9,
         "liveBench": 73.1,
         "arenaText": null,
-        "arenaWebDev": 1741
+        "arenaWebDev": 1739
       },
       "reasoning": {
         "costPerTaskUsd": 3.27,
         "outputTokensPerTaskK": 105,
         "reasoningSharePct": 66,
         "timePerTaskMin": 18.9,
-        "notes": "Strong across all 4 public boards it appears on (Top 15 combined global rank), especially hard reasoning (44.9% HLE-Diamond) and WebDev (1,741 Elo)."
+        "notes": "Hard reasoning is 44.9% HLE-Diamond. The Dec 15 LMArena WebDev row for Qwen4-Max xHigh is 1,739 Elo."
       },
       "caveats": [
         "Flagship Qwen4 Max is proprietary; smaller sibling Qwen4 35B A3B is Apache-2.0 open-weights."
@@ -684,7 +698,8 @@
       "sources": [
         { "label": "Alibaba QwenCloud Model Prices", "url": "https://docs.qwencloud.com/developer-guides/getting-started/model-prices" },
         { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
-        { "label": "AI Explorers Combined Boards", "url": "https://aiexplorershub.com/leaderboards/" }
+        { "label": "AI Explorers Combined Boards", "url": "https://aiexplorershub.com/leaderboards/" },
+        { "label": "LMArena WebDev", "url": "https://arena.ai/leaderboard/code/webdev" }
       ]
     },
     {
@@ -720,7 +735,7 @@
         "aaIndex": 41.7,
         "frontierCode": 28.2,
         "hleDiamond": 36.9,
-        "liveBench": null,
+        "liveBench": 68.2,
         "arenaText": null,
         "arenaWebDev": null
       },
@@ -737,7 +752,8 @@
       "sources": [
         { "label": "Z.ai Official Pricing", "url": "https://docs.z.ai/guides/overview/pricing" },
         { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
-        { "label": "Pricing.fru.dev Route Audit", "url": "https://pricing.fru.dev/llms-full.txt" }
+        { "label": "Pricing.fru.dev Route Audit", "url": "https://pricing.fru.dev/llms-full.txt" },
+        { "label": "LiveBench 2.0", "url": "https://livebench.ai/" }
       ]
     },
     {
@@ -762,20 +778,20 @@
           "notes": "Peak hours are 01:00–04:00 & 06:00–10:00 UTC Mon–Fri. Off-peak (including all weekends) is $0.15 in / $0.60 out / $0.003 cached. MIT open weights."
         },
         "westernHosted": {
-          "input": 0.45,
-          "output": 1.8,
-          "cachedInput": 0.009,
-          "providerLabel": "Fireworks US-Only (Together US: $0.375/$1.50)",
-          "notes": "Global Fireworks/Together match $0.30/$1.20; strict US-only hosting adds 25–50%."
+          "input": 0.1875,
+          "output": 0.75,
+          "cachedInput": 0.00375,
+          "providerLabel": "Fireworks US-Only (1214 checkpoint)",
+          "notes": "1214-specific Fireworks US list. Fireworks global standard for 1214 is $0.15/$0.60. Together lists 1214 (FP4) at $0.24/$0.96 and has no separate US-only 1214 row. Generic DeepSeek V4.1 Flash on Fireworks US remains $0.45/$1.80. Official DeepSeek peak list is unchanged at $0.30/$1.20."
         }
       },
       "benchmarks": {
         "aaIndex": 41.0,
         "frontierCode": null,
         "hleDiamond": null,
-        "liveBench": null,
+        "liveBench": 72.6,
         "arenaText": null,
-        "arenaWebDev": null
+        "arenaWebDev": 1710
       },
       "reasoning": {
         "costPerTaskUsd": 0.86,
@@ -791,7 +807,10 @@
       "sources": [
         { "label": "DeepSeek Official Pricing", "url": "https://api-docs.deepseek.com/quick_start/pricing/" },
         { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
-        { "label": "BenchLeader Tokens per Task", "url": "https://www.benchleader.com/leaderboards/tokens-per-task" }
+        { "label": "BenchLeader Tokens per Task", "url": "https://www.benchleader.com/leaderboards/tokens-per-task" },
+        { "label": "LiveBench 2.0", "url": "https://livebench.ai/" },
+        { "label": "LMArena WebDev", "url": "https://arena.ai/leaderboard/code/webdev" },
+        { "label": "Fireworks Serverless Pricing", "url": "https://docs.fireworks.ai/serverless/pricing" }
       ]
     },
     {
@@ -813,7 +832,7 @@
           "output": 0.35,
           "cachedInput": 0.002,
           "providerLabel": "Meta Model API",
-          "notes": "Flat pricing to 1M context (no long-context surcharge). Free launch promo ended Dec 15, 2026."
+          "notes": "Flat pricing to 1M context (no long-context surcharge). Standard list rate. Meta's free window runs through 23:59 PT on 2026-12-15 and was still open at the 2026-12-16 02:07 UTC check."
         },
         "westernHosted": {
           "input": 0.07,
@@ -827,9 +846,9 @@
         "aaIndex": 40.8,
         "frontierCode": 29.7,
         "hleDiamond": 29.0,
-        "liveBench": null,
+        "liveBench": 69.9,
         "arenaText": null,
-        "arenaWebDev": null
+        "arenaWebDev": 1645
       },
       "reasoning": {
         "costPerTaskUsd": 0.077,
@@ -844,7 +863,9 @@
       "sources": [
         { "label": "Meta Model API Pricing", "url": "https://dev.meta.ai/docs/pricing-rate-limits" },
         { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
-        { "label": "BenchLeader Tokens per Task", "url": "https://www.benchleader.com/leaderboards/tokens-per-task" }
+        { "label": "BenchLeader Tokens per Task", "url": "https://www.benchleader.com/leaderboards/tokens-per-task" },
+        { "label": "LiveBench 2.0", "url": "https://livebench.ai/" },
+        { "label": "LMArena WebDev", "url": "https://arena.ai/leaderboard/code/webdev" }
       ]
     },
     {
@@ -933,7 +954,7 @@
         "aaIndex": 38.0,
         "frontierCode": 28.8,
         "hleDiamond": 20.5,
-        "liveBench": null,
+        "liveBench": 63.1,
         "arenaText": null,
         "arenaWebDev": null
       },
@@ -950,7 +971,8 @@
       "sources": [
         { "label": "AWS Amazon Ergo Pricing", "url": "https://aws.amazon.com/products/ergo/pricing/" },
         { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
-        { "label": "BenchLeader Tokens per Task", "url": "https://www.benchleader.com/leaderboards/tokens-per-task" }
+        { "label": "BenchLeader Tokens per Task", "url": "https://www.benchleader.com/leaderboards/tokens-per-task" },
+        { "label": "LiveBench 2.0", "url": "https://livebench.ai/" }
       ]
     },
     {
@@ -986,7 +1008,7 @@
         "aaIndex": 36.5,
         "frontierCode": 34.9,
         "hleDiamond": 29.6,
-        "liveBench": null,
+        "liveBench": 68.9,
         "arenaText": null,
         "arenaWebDev": null
       },
@@ -1003,7 +1025,8 @@
       ],
       "sources": [
         { "label": "Moneylab Dec 14 Price Audit", "url": "https://money-lab.app/blog/llm-api-pricing-per-million-tokens-gpt-6-claude-gemini-grok-table-2026" },
-        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" }
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
+        { "label": "LiveBench 2.0", "url": "https://livebench.ai/" }
       ]
     },
     {
@@ -1039,7 +1062,7 @@
         "aaIndex": 35.4,
         "frontierCode": 28.9,
         "hleDiamond": 23.2,
-        "liveBench": null,
+        "liveBench": 67.9,
         "arenaText": null,
         "arenaWebDev": null
       },
@@ -1056,7 +1079,8 @@
       ],
       "sources": [
         { "label": "MeasuredLab xAI Price Verification", "url": "https://measuredlab.com/api-pricing/" },
-        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" }
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
+        { "label": "LiveBench 2.0", "url": "https://livebench.ai/" }
       ]
     },
     {
@@ -1186,8 +1210,8 @@
         "aaIndex": 29.9,
         "frontierCode": 24.0,
         "hleDiamond": 15.2,
-        "liveBench": null,
-        "arenaText": 1493,
+        "liveBench": 66.1,
+        "arenaText": 1480,
         "arenaWebDev": 1627
       },
       "reasoning": {
@@ -1195,7 +1219,7 @@
         "outputTokensPerTaskK": 121,
         "reasoningSharePct": 71,
         "timePerTaskMin": 44.3,
-        "notes": "Very low real task cost ($0.26) and #14 on LMArena Text (1,493 Elo), but slow generation speed (45 tok/s -> 44.3 min per hard task)."
+        "notes": "Very low real task cost ($0.26). LMArena Text lists MiMo-V2.6-Pro at 1,480 Elo on the Dec 15 Pareto table, outside the published top 15. Slow generation speed (45 tok/s -> 44.3 min per hard task)."
       },
       "caveats": [
         "Large gap between human preference (#14 LMArena Text) and objective AA Intelligence Index (29.9) — a classic reminder to check both."
@@ -1203,7 +1227,9 @@
       "sources": [
         { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
         { "label": "FlyMy.AI Pricing Reference", "url": "https://docs.flymy.ai/guides/qwen-glm-hunyuan-mimo-muse" },
-        { "label": "ModelAny Arena Tracker", "url": "https://www.modelany.app/benchmarks/" }
+        { "label": "ModelAny Arena Tracker", "url": "https://www.modelany.app/benchmarks/" },
+        { "label": "LiveBench 2.0", "url": "https://livebench.ai/" },
+        { "label": "LMArena Text", "url": "https://arena.ai/leaderboard/chat/text" }
       ]
     },
     {
@@ -1239,7 +1265,7 @@
         "aaIndex": 27.9,
         "frontierCode": 25.2,
         "hleDiamond": 22.2,
-        "liveBench": null,
+        "liveBench": 60.4,
         "arenaText": null,
         "arenaWebDev": null
       },
@@ -1255,7 +1281,8 @@
       ],
       "sources": [
         { "label": "OpenAI Official Pricing", "url": "https://developers.openai.com/api/docs/pricing" },
-        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" }
+        { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
+        { "label": "LiveBench 2.0", "url": "https://livebench.ai/" }
       ]
     },
     {
@@ -1344,7 +1371,7 @@
         "aaIndex": 24.7,
         "frontierCode": 16.1,
         "hleDiamond": 11.1,
-        "liveBench": null,
+        "liveBench": 61.1,
         "arenaText": null,
         "arenaWebDev": null
       },
@@ -1360,7 +1387,8 @@
       ],
       "sources": [
         { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
-        { "label": "Pricing.fru.dev Qwen4 35B Routes", "url": "https://pricing.fru.dev/llms-full.txt" }
+        { "label": "Pricing.fru.dev Qwen4 35B Routes", "url": "https://pricing.fru.dev/llms-full.txt" },
+        { "label": "LiveBench 2.0", "url": "https://livebench.ai/" }
       ]
     },
     {
@@ -1408,6 +1436,54 @@
         { "label": "Upstage Official Solar Mini 4.5 Docs", "url": "https://console.upstage.ai/docs/models/solar-mini-4-5" },
         { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
         { "label": "BenchLeader Tokens per Task", "url": "https://www.benchleader.com/leaderboards/tokens-per-task" }
+      ]
+    },
+    {
+      "id": "doubao-seed-2-2-turbo",
+      "name": "Doubao Seed 2.2 Turbo",
+      "variant": "261215",
+      "provider": "ByteDance",
+      "country": "China",
+      "region": "China / East Asia",
+      "license": "proprietary",
+      "releaseDate": "2026-12-15",
+      "contextWindow": 1048576,
+      "speedTokPerSec": null,
+      "verificationStatus": "pending",
+      "lastVerified": "2026-12-16",
+      "pricing": {
+        "direct": {
+          "input": 0.4479,
+          "output": 2.2393,
+          "cachedInput": 0.0224,
+          "providerLabel": "Volcengine Ark China (CNY list, ECB conversion)",
+          "notes": "Ark list price is CNY 3.00 input / CNY 0.15 cache-hit / CNY 15.00 output per 1M non-audio tokens, for inputs up to 1024K. USD uses the 2026-12-15 ECB reference rate, 1 USD = 6.6986 CNY. Audio input is a separate CNY 45 / CNY 2.25 cache-hit rate. The low-priority tier is half of standard input and output (CNY 1.50 / CNY 7.50) and is not the plotted rate."
+        },
+        "westernHosted": null
+      },
+      "benchmarks": {
+        "aaIndex": null,
+        "frontierCode": null,
+        "hleDiamond": null,
+        "liveBench": null,
+        "arenaText": null,
+        "arenaWebDev": null
+      },
+      "reasoning": {
+        "costPerTaskUsd": null,
+        "outputTokensPerTaskK": null,
+        "reasoningSharePct": null,
+        "timePerTaskMin": null,
+        "notes": "No Artificial Analysis task-cost or token-usage figure was published for this checkpoint on 2026-12-16."
+      },
+      "caveats": [
+        "Pending independent evaluation: not on the Artificial Analysis Intelligence Index, LiveBench 2.0, or LMArena Text/WebDev boards checked 2026-12-16.",
+        "USD amounts are a currency conversion of the China CNY list, not a vendor USD price card. No Fireworks or Together listing was found."
+      ],
+      "sources": [
+        { "label": "Volcengine Ark Model Pricing", "url": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh" },
+        { "label": "Volcengine Ark Model List", "url": "https://docs.volcengine.com/docs/ark/model-list?lang=zh" },
+        { "label": "ECB USD/CNY reference via Frankfurter", "url": "https://api.frankfurter.app/latest?from=USD&to=CNY" }
       ]
     }
   ]

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpDown, ExternalLink, ShieldCheck, Table2 } from 'lucide-react';
+import { AlertCircle, ArrowUpDown, ExternalLink, ShieldCheck, Table2 } from 'lucide-react';
 import type { CostLens, HostingMode, ModelEntry } from '../types';
 import {
   COST_LENSES,
@@ -8,6 +8,7 @@ import {
   formatUsd,
   getActivePriceTier,
   getLensCost,
+  verificationPresentation,
 } from '../utils/metrics';
 
 interface ModelTableProps {
@@ -161,6 +162,7 @@ export function ModelTable({
               const tier = getActivePriceTier(m, hostingMode);
               const costRes = getLensCost(m, lens, hostingMode);
               const regionStyle = REGION_STYLE[m.region];
+              const verification = verificationPresentation(m.verificationStatus);
               const isPareto = paretoIds.has(m.id);
 
               return (
@@ -248,10 +250,14 @@ export function ModelTable({
                   <td className="py-3 pl-2 text-right">
                     <div className="inline-flex items-center gap-1.5">
                       <span
-                        title={`Independently verified on ${m.lastVerified}`}
-                        className="inline-flex items-center gap-1 text-[11px] text-emerald-700 dark:text-emerald-400"
+                        title={`${verification.title} Checked ${m.lastVerified}.`}
+                        className={`inline-flex items-center gap-1 text-[11px] ${verification.iconClass}`}
                       >
-                        <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                        {m.verificationStatus === 'independent' ? (
+                          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                        ) : (
+                          <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                        )}
                         <span className="font-mono-num">{m.lastVerified.slice(5)}</span>
                       </span>
                       {m.sources[0] && (
