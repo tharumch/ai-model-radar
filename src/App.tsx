@@ -28,15 +28,33 @@ function currentPage(): Page {
   return sections.find(([id]) => location.hash === '#' + id)?.[0] ?? 'frontier-chart';
 }
 
+// The legacy key also held automatic light defaults. Only remember explicit choices.
+const themeChoiceKey = 'ai-model-radar-theme-choice';
+
 function Header({ page }: { page: Page }) {
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [page]);
-  const [light, setLight] = useState(() => localStorage.getItem('ai-model-radar-theme') === 'light');
+  const [light, setLight] = useState(() => {
+    try {
+      return localStorage.getItem(themeChoiceKey) === 'light';
+    } catch {
+      return false;
+    }
+  });
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.classList.toggle('light', light);
-    localStorage.setItem('ai-model-radar-theme', light ? 'light' : 'dark');
   }, [light]);
+
+  function toggleTheme() {
+    const nextLight = !light;
+    setLight(nextLight);
+    try {
+      localStorage.setItem(themeChoiceKey, nextLight ? 'light' : 'dark');
+    } catch {
+      // Keep the switch usable when the browser blocks storage.
+    }
+  }
 
   return (
     <header className="main-nav" onKeyDown={e => { if (e.key === 'Escape') setOpen(false); }}>
@@ -47,7 +65,7 @@ function Header({ page }: { page: Page }) {
         ))}
       </nav>
       <div className="nav-end">
-        <button className="icon-button" aria-label={light ? 'Dark mode' : 'Light mode'} onClick={() => setLight(!light)}>
+        <button className="icon-button" aria-label={light ? 'Dark mode' : 'Light mode'} onClick={toggleTheme}>
           {light ? <Moon size={18} /> : <Sun size={18} />}
         </button>
         <a className="outline" href={repository} target="_blank" rel="noopener noreferrer">GitHub</a>
