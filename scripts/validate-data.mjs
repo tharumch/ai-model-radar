@@ -38,14 +38,19 @@ function validatePriceTier(tier, label) {
 
 const modelsDoc = JSON.parse(readFileSync(modelsPath, 'utf8'));
 assert(DATE_RE.test(modelsDoc.lastUpdated), 'models.json lastUpdated must be YYYY-MM-DD');
-assert(Array.isArray(modelsDoc.models) && modelsDoc.models.length > 0, 'models.json must contain at least 1 model');
+assert(
+  Array.isArray(modelsDoc.models) && modelsDoc.models.length >= 10,
+  'models.json must contain at least 10 verified models (anti-wipe guardrail)'
+);
 
 const seenIds = new Set();
+const seenRegions = new Set();
 for (const m of modelsDoc.models || []) {
   const tag = `model[${m.id || 'unknown'}]`;
   assert(typeof m.id === 'string' && /^[a-z0-9-]+$/.test(m.id), `${tag}: id must be kebab-case`);
   assert(!seenIds.has(m.id), `${tag}: duplicate id`);
   seenIds.add(m.id);
+  if (ALLOWED_REGIONS.has(m.region)) seenRegions.add(m.region);
 
   assert(typeof m.name === 'string' && m.name.length > 0, `${tag}: name required`);
   assert(typeof m.provider === 'string' && m.provider.length > 0, `${tag}: provider required`);
@@ -85,6 +90,11 @@ for (const m of modelsDoc.models || []) {
     assert(isValidUrl(s.url), `${tag}: invalid source URL "${s.url}"`);
   }
 }
+
+assert(
+  seenRegions.has('US') && seenRegions.has('China / East Asia'),
+  'Dataset must maintain balanced global coverage (both US and China / East Asia models required)'
+);
 
 const changelogDoc = JSON.parse(readFileSync(changelogPath, 'utf8'));
 assert(Array.isArray(changelogDoc.entries) && changelogDoc.entries.length > 0, 'changelog.json must have entries');
