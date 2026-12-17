@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "lastUpdated": "2026-12-16",
+  "lastUpdated": "2026-12-17",
   "methodologyNote": "Every price and benchmark score is pulled from primary pricing schedules and independent evaluation suites (Artificial Analysis Intelligence Index v5.0.2, LiveBench 2.0, LMArena). No scores are estimated from memory; missing cells remain null.",
   "models": [
     {
@@ -15,7 +15,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 108,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-16",
+      "lastVerified": "2026-12-17",
       "pricing": {
         "direct": {
           "input": 8.0,
@@ -36,7 +36,7 @@
         "aaIndex": 64.8,
         "frontierCode": 48.8,
         "hleDiamond": 80.2,
-        "liveBench": 84.9,
+        "liveBench": 85.1,
         "arenaText": 1507,
         "arenaWebDev": 1817
       },
@@ -49,7 +49,7 @@
       },
       "caveats": [
         "Highest real-task bill on the frontier ($26.54/task at max) despite matching GPT-6.3 Astra's $8/$40 sticker price.",
-        "LiveBench 2.0 score (84.9) is measured at xhigh effort."
+        "LiveBench 2.0 score (85.1) is the xhigh run on the Dec 16 release."
       ],
       "sources": [
         { "label": "Artificial Analysis Leaderboard", "url": "https://artificialanalysis.ai/leaderboards/models" },
@@ -126,7 +126,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 109,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-16",
+      "lastVerified": "2026-12-17",
       "pricing": {
         "direct": {
           "input": 3.0,
@@ -147,7 +147,7 @@
         "aaIndex": 61.5,
         "frontierCode": 44.4,
         "hleDiamond": 71.3,
-        "liveBench": 87.4,
+        "liveBench": 85.7,
         "arenaText": 1511,
         "arenaWebDev": 1758
       },
@@ -159,7 +159,7 @@
         "notes": "Sticker price ($3/$15) is 2.7x cheaper than GPT-6.3 Astra, yet real AA task cost ($6.44) is slightly higher because Neon writes 142k tokens/task (81k reasoning) vs. Astra's 45k."
       },
       "caveats": [
-        "#1 overall on LiveBench 2.0 (87.4). LMArena Text is 1,511 Elo (5th on the Dec 15 board).",
+        "#1 overall on LiveBench 2.0 (85.7 on the Dec 16 release). LMArena Text is 1,511 Elo (5th on the Dec 15 board).",
         "Textbook example of why sticker price alone misleads: lower per-token rate, higher reasoning verbosity."
       ],
       "sources": [
@@ -182,7 +182,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 78,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-16",
+      "lastVerified": "2026-12-17",
       "pricing": {
         "direct": {
           "input": 4.0,
@@ -203,7 +203,7 @@
         "aaIndex": 60.1,
         "frontierCode": 40.6,
         "hleDiamond": 69.1,
-        "liveBench": 83.3,
+        "liveBench": 82.2,
         "arenaText": 1528,
         "arenaWebDev": 1758
       },
@@ -236,7 +236,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 111,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-16",
+      "lastVerified": "2026-12-17",
       "pricing": {
         "direct": {
           "input": 4.0,
@@ -257,7 +257,7 @@
         "aaIndex": 59.1,
         "frontierCode": 46.9,
         "hleDiamond": 67.9,
-        "liveBench": 83.4,
+        "liveBench": 82.3,
         "arenaText": 1514,
         "arenaWebDev": 1818
       },
@@ -288,7 +288,7 @@
       "contextWindow": 1050000,
       "speedTokPerSec": 69,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-16",
+      "lastVerified": "2026-12-17",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -309,7 +309,7 @@
         "aaIndex": 57.3,
         "frontierCode": 44.4,
         "hleDiamond": 64.0,
-        "liveBench": 80.3,
+        "liveBench": 80.0,
         "arenaText": 1464,
         "arenaWebDev": 1755
       },
@@ -342,7 +342,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 151,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-16",
+      "lastVerified": "2026-12-17",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -363,7 +363,7 @@
         "aaIndex": 54.7,
         "frontierCode": 41.9,
         "hleDiamond": 53.3,
-        "liveBench": 76.8,
+        "liveBench": 75.4,
         "arenaText": 1473,
         "arenaWebDev": 1771
       },
@@ -395,7 +395,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 203,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-16",
+      "lastVerified": "2026-12-17",
       "pricing": {
         "direct": {
           "input": 1.5,
@@ -416,7 +416,7 @@
         "aaIndex": 54.1,
         "frontierCode": 39.0,
         "hleDiamond": 58.8,
-        "liveBench": 77.0,
+        "liveBench": 75.4,
         "arenaText": 1495,
         "arenaWebDev": 1702
       },
@@ -448,7 +448,7 @@
       "contextWindow": 1050000,
       "speedTokPerSec": 67,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-16",
+      "lastVerified": "2026-12-17",
       "pricing": {
         "direct": {
           "input": 1.0,
@@ -469,7 +469,7 @@
         "aaIndex": 51.4,
         "frontierCode": 42.1,
         "hleDiamond": 47.3,
-        "liveBench": 78.6,
+        "liveBench": 76.9,
         "arenaText": 1474,
         "arenaWebDev": 1692
       },
@@ -500,7 +500,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 78,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-16",
+      "lastVerified": "2026-12-17",
       "pricing": {
         "direct": {
           "input": 0.8,
@@ -515,7 +515,7 @@
         "aaIndex": 46.7,
         "frontierCode": 32.9,
         "hleDiamond": 43.7,
-        "liveBench": 73.0,
+        "liveBench": 69.9,
         "arenaText": null,
         "arenaWebDev": 1732
       },
@@ -550,7 +550,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 31,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-16",
+      "lastVerified": "2026-12-17",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -571,7 +571,7 @@
         "aaIndex": 46.6,
         "frontierCode": 25.5,
         "hleDiamond": 37.3,
-        "liveBench": 68.7,
+        "liveBench": 66.3,
         "arenaText": null,
         "arenaWebDev": null
       },
@@ -605,7 +605,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 127,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-16",
+      "lastVerified": "2026-12-17",
       "pricing": {
         "direct": {
           "input": 4.0,
@@ -626,7 +626,7 @@
         "aaIndex": 43.7,
         "frontierCode": 27.9,
         "hleDiamond": 39.0,
-        "liveBench": 70.7,
+        "liveBench": 67.8,
         "arenaText": 1513,
         "arenaWebDev": 1643
       },
@@ -660,7 +660,7 @@
       "contextWindow": 984000,
       "speedTokPerSec": 94,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-16",
+      "lastVerified": "2026-12-17",
       "pricing": {
         "direct": {
           "input": 1.413,
@@ -681,7 +681,7 @@
         "aaIndex": 42.8,
         "frontierCode": 26.5,
         "hleDiamond": 44.9,
-        "liveBench": 73.1,
+        "liveBench": 69.3,
         "arenaText": null,
         "arenaWebDev": 1739
       },
@@ -714,7 +714,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 101,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-16",
+      "lastVerified": "2026-12-17",
       "pricing": {
         "direct": {
           "input": 1.4,
@@ -735,7 +735,7 @@
         "aaIndex": 41.7,
         "frontierCode": 28.2,
         "hleDiamond": 36.9,
-        "liveBench": 68.2,
+        "liveBench": 66.1,
         "arenaText": null,
         "arenaWebDev": null
       },
@@ -768,7 +768,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 223,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-16",
+      "lastVerified": "2026-12-17",
       "pricing": {
         "direct": {
           "input": 0.3,
@@ -789,7 +789,7 @@
         "aaIndex": 41.0,
         "frontierCode": null,
         "hleDiamond": null,
-        "liveBench": 72.6,
+        "liveBench": 70.2,
         "arenaText": null,
         "arenaWebDev": 1710
       },
@@ -825,14 +825,14 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 160,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-16",
+      "lastVerified": "2026-12-17",
       "pricing": {
         "direct": {
           "input": 0.07,
           "output": 0.35,
           "cachedInput": 0.002,
           "providerLabel": "Meta Model API",
-          "notes": "Flat pricing to 1M context (no long-context surcharge). Standard list rate. Meta's free window runs through 23:59 PT on 2026-12-15 and was still open at the 2026-12-16 02:07 UTC check."
+          "notes": "Flat pricing to 1M context (no long-context surcharge). Standard list rate. Meta's free window ended at 23:59 PT on 2026-12-15; the pricing page now lists only this standard rate."
         },
         "westernHosted": {
           "input": 0.07,
@@ -846,7 +846,7 @@
         "aaIndex": 40.8,
         "frontierCode": 29.7,
         "hleDiamond": 29.0,
-        "liveBench": 69.9,
+        "liveBench": 66.3,
         "arenaText": null,
         "arenaWebDev": 1645
       },
@@ -933,7 +933,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 334,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-16",
+      "lastVerified": "2026-12-17",
       "pricing": {
         "direct": {
           "input": 1.0,
@@ -954,7 +954,7 @@
         "aaIndex": 38.0,
         "frontierCode": 28.8,
         "hleDiamond": 20.5,
-        "liveBench": 63.1,
+        "liveBench": 60.5,
         "arenaText": null,
         "arenaWebDev": null
       },
@@ -987,7 +987,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 255,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-16",
+      "lastVerified": "2026-12-17",
       "pricing": {
         "direct": {
           "input": 0.1,
@@ -1008,7 +1008,7 @@
         "aaIndex": 36.5,
         "frontierCode": 34.9,
         "hleDiamond": 29.6,
-        "liveBench": 68.9,
+        "liveBench": 67.5,
         "arenaText": null,
         "arenaWebDev": null
       },
@@ -1041,7 +1041,7 @@
       "contextWindow": 500000,
       "speedTokPerSec": 100,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-16",
+      "lastVerified": "2026-12-17",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -1062,7 +1062,7 @@
         "aaIndex": 35.4,
         "frontierCode": 28.9,
         "hleDiamond": 23.2,
-        "liveBench": 67.9,
+        "liveBench": 64.2,
         "arenaText": null,
         "arenaWebDev": null
       },
@@ -1195,7 +1195,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 45,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-16",
+      "lastVerified": "2026-12-17",
       "pricing": {
         "direct": {
           "input": 0.435,
@@ -1210,7 +1210,7 @@
         "aaIndex": 29.9,
         "frontierCode": 24.0,
         "hleDiamond": 15.2,
-        "liveBench": 66.1,
+        "liveBench": 62.2,
         "arenaText": 1480,
         "arenaWebDev": 1627
       },
@@ -1244,7 +1244,7 @@
       "contextWindow": 1050000,
       "speedTokPerSec": 153,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-16",
+      "lastVerified": "2026-12-17",
       "pricing": {
         "direct": {
           "input": 0.1,
@@ -1265,7 +1265,7 @@
         "aaIndex": 27.9,
         "frontierCode": 25.2,
         "hleDiamond": 22.2,
-        "liveBench": 60.4,
+        "liveBench": 58.3,
         "arenaText": null,
         "arenaWebDev": null
       },
@@ -1350,7 +1350,7 @@
       "contextWindow": 984000,
       "speedTokPerSec": 116,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-16",
+      "lastVerified": "2026-12-17",
       "pricing": {
         "direct": {
           "input": 0.06,
@@ -1371,7 +1371,7 @@
         "aaIndex": 24.7,
         "frontierCode": 16.1,
         "hleDiamond": 11.1,
-        "liveBench": 61.1,
+        "liveBench": 57.4,
         "arenaText": null,
         "arenaWebDev": null
       },
@@ -1403,14 +1403,14 @@
       "contextWindow": 524288,
       "speedTokPerSec": 272,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-16",
+      "lastVerified": "2026-12-17",
       "pricing": {
         "direct": {
           "input": 0.1,
           "output": 0.4,
           "cachedInput": 0.01,
           "providerLabel": "Upstage Console (List price)",
-          "notes": "List price shown ($0.10/$0.40/$0.01). A temporary 90% promo currently bills $0.01/$0.04/$0.001."
+          "notes": "List price remains $0.10/$0.40/$0.01. The 90% promo ($0.01/$0.04/$0.001) ended 2026-12-16 00:00 UTC. Through 2027-01-07 00:00 UTC the short-term rate is $0.03/$0.12/$0.003, then $0.08/$0.32/$0.008."
         },
         "westernHosted": null
       },
@@ -1430,7 +1430,7 @@
         "notes": "Leading Korean compact model (34B total / 3B active, 272 tok/s) with native EN/KO/JA support. Heavy thinking (195k tokens/task, 71% reasoning) raises list-price task cost to $1.02."
       },
       "caveats": [
-        "We plot official list price ($0.10/$0.40) so temporary 90% promo discounts don't distort long-term comparisons."
+        "List price stays $0.10/$0.40. The short-term rate is $0.03/$0.12 through 2027-01-07 00:00 UTC; the 90% promo ended 2026-12-16."
       ],
       "sources": [
         { "label": "Upstage Official Solar Mini 4.5 Docs", "url": "https://console.upstage.ai/docs/models/solar-mini-4-5" },

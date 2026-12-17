@@ -2,6 +2,30 @@
   "schemaVersion": "1.0.0",
   "entries": [
     {
+      "date": "2026-12-17",
+      "category": "benchmark_shift",
+      "title": "LiveBench 2.0 Dec 16 release resets tracked overall scores",
+      "summary": "The Dec 16 LiveBench 2.0 release replaces the previous overalls. Gemini 4 Neon remains #1 at 85.7 (was 87.4). Claude Fable 5.2's published row is the xhigh run at 85.1 (was 84.9). GPT-6.3 Astra Max stays 85.0. Other tracked overalls: Opus 5.5 82.3, Carbon 82.2, Sol 80.0, Terra 76.9, Hydrogen 75.4, Sonnet 5.5 75.4, DeepSeek V4.1 Flash 1214 70.2, MiniMax-M4 69.9, Qwen4 Max 69.3, Muse Wonder 67.8, Haiku 5.5 67.5, Muse Ember 1.1 66.3, Kimi K3.1 Pro 66.3, GLM-5.4 66.1, Grok 4.7 64.2, MiMo-V2.6-Pro 62.2, Ergo 1.0 60.5, GPT-6 Luna 58.3, and Qwen4 35B A3B 57.4. Step 5 is still absent. The Mistral row is labeled 1029, so that 57.0 was not copied onto Mistral Large 4.",
+      "models": ["gemini-4-neon-xhigh", "claude-fable-5-2-max", "claude-opus-5-5-max", "gemini-4-carbon-high", "gpt-6-2-sol-max", "gpt-6-1-terra-max", "gemini-4-hydrogen-xhigh", "claude-sonnet-5-5-max", "deepseek-v4-1-flash-1214-max", "minimax-m4-max", "qwen4-max", "muse-wonder-max", "claude-haiku-5-5-max", "muse-ember-1-1-max", "kimi-k3-1-pro", "glm-5-4-max", "grok-4-7-xhigh", "mimo-v2-6-pro", "amazon-ergo-1-0", "gpt-6-luna-max", "qwen4-35b-a3b-xhigh"],
+      "sourceUrl": "https://livebench.ai/"
+    },
+    {
+      "date": "2026-12-17",
+      "category": "caveat",
+      "title": "Meta Muse Ember 1.1 free window has ended",
+      "summary": "Meta's pricing page no longer lists a free window for muse-ember-1.1. The standard list rate is unchanged at $0.07 input / $0.35 output / $0.002 cached per 1M tokens, and that is what the radar plots. The free period ran through 23:59 PT on 2026-12-15.",
+      "models": ["muse-ember-1-1-max"],
+      "sourceUrl": "https://dev.meta.ai/docs/pricing-rate-limits"
+    },
+    {
+      "date": "2026-12-17",
+      "category": "caveat",
+      "title": "Solar Mini 4.5 promo steps up to $0.03 / $0.12",
+      "summary": "Upstage's list price for Solar Mini 4.5 is still $0.10 input / $0.40 output / $0.01 cached per 1M tokens, which is what the radar plots. The 90% promo ($0.01 / $0.04 / $0.001) ended at 2026-12-16 00:00 UTC. From then until 2027-01-07 00:00 UTC the short-term rate is $0.03 / $0.12 / $0.003, after which the page schedules $0.08 / $0.32 / $0.008.",
+      "models": ["solar-mini-4-5"],
+      "sourceUrl": "https://www.upstage.ai/pricing/api"
+    },
+    {
       "date": "2026-12-16",
       "category": "new_model",
       "title": "ByteDance lists Doubao Seed 2.2 Turbo on Volcengine Ark",
