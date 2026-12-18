@@ -2,6 +2,22 @@
   "schemaVersion": "1.0.0",
   "entries": [
     {
+      "date": "2026-12-18",
+      "category": "new_model",
+      "title": "Mistral 5 Flash and Nano previews enter the independent boards",
+      "summary": "Mistral's Dec 17 public previews list at Flash $0.21 input / $0.025 cached / $0.60 output and Nano $0.105 / $0.0125 / $0.30 per 1M tokens, with a 1M context window. Artificial Analysis max runs score 40 and 36, at $0.83 and $0.48 per task. LiveBench 2.0's Dec 16 preview rows are 70.0 and 64.5. Mistral's launch post cites 40.4 for Flash; the radar plots Artificial Analysis' published 40. OpenRouter catalog rates below the Mistral list are not plotted.",
+      "models": ["mistral-5-flash-max", "mistral-5-nano-max"],
+      "sourceUrl": "https://artificialanalysis.ai/articles/mistral-5-flash-and-nano"
+    },
+    {
+      "date": "2026-12-18",
+      "category": "price_change",
+      "title": "MiniMax lists a US partner endpoint for M4 at $1.20 / $4.65",
+      "summary": "MiniMax's pricing page now lists MiniMax-M4 US Hosting at api-us.minimax.io: $1.20 input / $4.65 output / $0.075 cached per 1M tokens, 1.5× the direct list of $0.80 / $3.10 / $0.05, which is unchanged. Fireworks' untagged MiniMax M4 row is still the global $0.80/$3.10 rate, so the radar plots the documented US endpoint as the US host price.",
+      "models": ["minimax-m4-max"],
+      "sourceUrl": "https://platform.minimax.io/docs/pricing/overview"
+    },
+    {
       "date": "2026-12-17",
       "category": "benchmark_shift",
       "title": "LiveBench 2.0 Dec 16 release resets tracked overall scores",

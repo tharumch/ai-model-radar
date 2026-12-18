@@ -231,9 +231,11 @@ export function verificationPresentation(status: VerificationStatus) {
 export function formatUsd(value: number | null): string {
   if (value === null || !Number.isFinite(value)) return '—';
   if (value === 0) return '$0.00';
-  if (value < 0.01) return `$${value.toFixed(4)}`;
-  if (value < 0.1) return `$${value.toFixed(3)}`;
-  return `$${value.toFixed(2)}`;
+  const abs = Math.abs(value);
+  let decimals = abs < 0.01 ? 4 : abs < 0.1 ? 3 : 2;
+  // Keep another digit when rounding would hide a published list price, such as $0.105 or $1.413.
+  while (decimals < 6 && Math.abs(value - Number(value.toFixed(decimals))) > 1e-8) decimals += 1;
+  return `$${value.toFixed(decimals)}`;
 }
 
 export function formatContext(tokens: number): string {

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "lastUpdated": "2026-12-17",
+  "lastUpdated": "2026-12-18",
   "methodologyNote": "Every price and benchmark score is pulled from primary pricing schedules and independent evaluation suites (Artificial Analysis Intelligence Index v5.0.2, LiveBench 2.0, LMArena). No scores are estimated from memory; missing cells remain null.",
   "models": [
     {
@@ -15,7 +15,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 108,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-18",
       "pricing": {
         "direct": {
           "input": 8.0,
@@ -70,7 +70,7 @@
       "contextWindow": 1050000,
       "speedTokPerSec": 62,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-16",
+      "lastVerified": "2026-12-18",
       "pricing": {
         "direct": {
           "input": 8.0,
@@ -126,7 +126,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 109,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-18",
       "pricing": {
         "direct": {
           "input": 3.0,
@@ -182,7 +182,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 78,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-18",
       "pricing": {
         "direct": {
           "input": 4.0,
@@ -236,7 +236,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 111,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-18",
       "pricing": {
         "direct": {
           "input": 4.0,
@@ -288,7 +288,7 @@
       "contextWindow": 1050000,
       "speedTokPerSec": 69,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-18",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -342,7 +342,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 151,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-18",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -395,7 +395,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 203,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-18",
       "pricing": {
         "direct": {
           "input": 1.5,
@@ -448,7 +448,7 @@
       "contextWindow": 1050000,
       "speedTokPerSec": 67,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-18",
       "pricing": {
         "direct": {
           "input": 1.0,
@@ -500,7 +500,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 78,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-18",
       "pricing": {
         "direct": {
           "input": 0.8,
@@ -509,7 +509,13 @@
           "providerLabel": "MiniMax Official API",
           "notes": "Highspeed tier costs 2x ($1.60/$6.20). Open weights announced as pending."
         },
-        "westernHosted": null
+        "westernHosted": {
+          "input": 1.2,
+          "output": 4.65,
+          "cachedInput": 0.075,
+          "providerLabel": "MiniMax US endpoint (api-us.minimax.io)",
+          "notes": "Official partner US hosting is 1.5× the direct list. Fireworks' untagged MiniMax M4 row is still the global $0.80/$3.10 rate, not this US endpoint. Highspeed US hosting is $2.40/$9.30."
+        }
       },
       "benchmarks": {
         "aaIndex": 46.7,
@@ -527,7 +533,7 @@
         "notes": "Highest-scoring Chinese model on AA Intelligence Index (46.7). Spends 149k output tokens per task (103k hidden reasoning), pushing real task cost above GPT-6.2 Sol ($1.01) despite a 2.9x cheaper sticker price."
       },
       "caveats": [
-        "No independent US/EU serverless host available yet — currently direct MiniMax API only.",
+        "US partner hosting at api-us.minimax.io is $1.20/$4.65/$0.075, 1.5× the direct list. The direct $0.80/$3.10/$0.05 rate is unchanged.",
         "Open-weights release was announced but weights are not yet publicly hosted."
       ],
       "sources": [
@@ -550,7 +556,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 31,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-18",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -605,7 +611,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 127,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-18",
       "pricing": {
         "direct": {
           "input": 4.0,
@@ -660,7 +666,7 @@
       "contextWindow": 984000,
       "speedTokPerSec": 94,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-18",
       "pricing": {
         "direct": {
           "input": 1.413,
@@ -714,7 +720,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 101,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-18",
       "pricing": {
         "direct": {
           "input": 1.4,
@@ -768,7 +774,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 223,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-18",
       "pricing": {
         "direct": {
           "input": 0.3,
@@ -825,7 +831,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 160,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-18",
       "pricing": {
         "direct": {
           "input": 0.07,
@@ -880,7 +886,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 129,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-16",
+      "lastVerified": "2026-12-18",
       "pricing": {
         "direct": {
           "input": 1.0,
@@ -922,6 +928,64 @@
       ]
     },
     {
+      "id": "mistral-5-flash-max",
+      "name": "Mistral 5 Flash",
+      "variant": "Max effort · Preview",
+      "provider": "Mistral AI",
+      "country": "France",
+      "region": "Europe",
+      "license": "open-weights",
+      "releaseDate": "2026-12-17",
+      "contextWindow": 1000000,
+      "speedTokPerSec": 253,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-18",
+      "pricing": {
+        "direct": {
+          "input": 0.21,
+          "output": 0.6,
+          "cachedInput": 0.025,
+          "providerLabel": "Mistral AI API (List)",
+          "notes": "Public-preview list price. The 2026-12-18 pricing.fru.dev audit shows an OpenRouter catalog rate of $0.084/$0.24 (cached $0.01), which is below this list and is not plotted."
+        },
+        "westernHosted": {
+          "input": 0.21,
+          "output": 0.6,
+          "cachedInput": 0.025,
+          "providerLabel": "Mistral AI EU API",
+          "notes": "First-party EU list rate. No separate US-residency list price was published."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 40,
+        "frontierCode": 24.9,
+        "hleDiamond": 32.7,
+        "liveBench": 70.0,
+        "arenaText": null,
+        "arenaWebDev": null
+      },
+      "reasoning": {
+        "costPerTaskUsd": 0.83,
+        "outputTokensPerTaskK": 113,
+        "reasoningSharePct": 62,
+        "timePerTaskMin": 7.4,
+        "notes": "Artificial Analysis max run: 113k output tokens per Intelligence Index task, $0.83 per task, 7.4 minutes at 253 tok/s. BenchLeader's token breakdown puts reasoning at 62% of output tokens. The API defaults to high effort; these figures are the max run."
+      },
+      "caveats": [
+        "Public preview. The Mistral Ecosystem Open-Weight license requires a separate commercial license for model-hosting businesses and for organizations above $1B annual revenue.",
+        "Mistral's launch post cites 40.4 on the Intelligence Index. Artificial Analysis publishes 40 for the max run, which is the score plotted here.",
+        "LiveBench 2.0 overall is 70.0 on the Dec 16 release. That row is labeled Preview, matching this public preview."
+      ],
+      "sources": [
+        { "label": "Mistral 5 announcement", "url": "https://mistral.ai/news/mistral-5/" },
+        { "label": "Mistral 5 Flash docs", "url": "https://docs.mistral.ai/models/mistral-5-flash" },
+        { "label": "Artificial Analysis Mistral 5 Flash", "url": "https://artificialanalysis.ai/models/mistral-5-0-flash" },
+        { "label": "Artificial Analysis Mistral 5 article", "url": "https://artificialanalysis.ai/articles/mistral-5-flash-and-nano" },
+        { "label": "LiveBench 2.0", "url": "https://livebench.ai/" },
+        { "label": "BenchLeader Tokens per Task", "url": "https://www.benchleader.com/leaderboards/tokens-per-task" }
+      ]
+    },
+    {
       "id": "amazon-ergo-1-0",
       "name": "Amazon Ergo 1.0",
       "variant": "Default reasoning",
@@ -933,7 +997,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 334,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-18",
       "pricing": {
         "direct": {
           "input": 1.0,
@@ -987,7 +1051,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 255,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-18",
       "pricing": {
         "direct": {
           "input": 0.1,
@@ -1030,6 +1094,63 @@
       ]
     },
     {
+      "id": "mistral-5-nano-max",
+      "name": "Mistral 5 Nano",
+      "variant": "Max effort · Preview",
+      "provider": "Mistral AI",
+      "country": "France",
+      "region": "Europe",
+      "license": "open-weights",
+      "releaseDate": "2026-12-17",
+      "contextWindow": 1000000,
+      "speedTokPerSec": 363,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-18",
+      "pricing": {
+        "direct": {
+          "input": 0.105,
+          "output": 0.3,
+          "cachedInput": 0.0125,
+          "providerLabel": "Mistral AI API (List)",
+          "notes": "Public-preview list price. Artificial Analysis displays the input rate as $0.10. The 2026-12-18 pricing.fru.dev audit shows an OpenRouter catalog rate of $0.042/$0.12 (cached $0.005), which is below this list and is not plotted."
+        },
+        "westernHosted": {
+          "input": 0.105,
+          "output": 0.3,
+          "cachedInput": 0.0125,
+          "providerLabel": "Mistral AI EU API",
+          "notes": "First-party EU list rate. No separate US-residency list price was published."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 36,
+        "frontierCode": 28.2,
+        "hleDiamond": 24.6,
+        "liveBench": 64.5,
+        "arenaText": null,
+        "arenaWebDev": null
+      },
+      "reasoning": {
+        "costPerTaskUsd": 0.48,
+        "outputTokensPerTaskK": 115,
+        "reasoningSharePct": 66,
+        "timePerTaskMin": 5.3,
+        "notes": "Artificial Analysis max run: 115k output tokens per Intelligence Index task, $0.48 per task, 5.3 minutes at 363 tok/s. BenchLeader's token breakdown puts reasoning at 66% of output tokens. The API defaults to high effort; these figures are the max run."
+      },
+      "caveats": [
+        "Public preview. The Mistral Ecosystem Open-Weight license requires a separate commercial license for model-hosting businesses and for organizations above $1B annual revenue.",
+        "LiveBench 2.0 overall is 64.5 on the Dec 16 release. That row is labeled Preview, matching this public preview."
+      ],
+      "sources": [
+        { "label": "Mistral 5 announcement", "url": "https://mistral.ai/news/mistral-5/" },
+        { "label": "Mistral 5 Nano docs", "url": "https://docs.mistral.ai/models/mistral-5-nano" },
+        { "label": "Artificial Analysis Mistral 5 Nano", "url": "https://artificialanalysis.ai/models/mistral-5-0-nano" },
+        { "label": "Artificial Analysis Mistral 5 article", "url": "https://artificialanalysis.ai/articles/mistral-5-flash-and-nano" },
+        { "label": "LiveBench 2.0", "url": "https://livebench.ai/" },
+        { "label": "BenchLeader Tokens per Task", "url": "https://www.benchleader.com/leaderboards/tokens-per-task" }
+      ]
+    },
+    {
       "id": "grok-4-7-xhigh",
       "name": "Grok 4.7",
       "variant": "Xhigh effort",
@@ -1041,7 +1162,7 @@
       "contextWindow": 500000,
       "speedTokPerSec": 100,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-18",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -1195,7 +1316,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 45,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-18",
       "pricing": {
         "direct": {
           "input": 0.435,
@@ -1244,7 +1365,7 @@
       "contextWindow": 1050000,
       "speedTokPerSec": 153,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-18",
       "pricing": {
         "direct": {
           "input": 0.1,
@@ -1350,7 +1471,7 @@
       "contextWindow": 984000,
       "speedTokPerSec": 116,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-18",
       "pricing": {
         "direct": {
           "input": 0.06,
@@ -1403,7 +1524,7 @@
       "contextWindow": 524288,
       "speedTokPerSec": 272,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-18",
       "pricing": {
         "direct": {
           "input": 0.1,
