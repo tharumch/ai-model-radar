@@ -2,11 +2,103 @@
   "schemaVersion": "1.0.0",
   "entries": [
     {
+      "date": "2026-12-19",
+      "category": "new_model",
+      "title": "Gemini Helium enters the radar at list price $1.50 / $7.50",
+      "summary": "Google released Gemini Helium on Dec 18 with a 1M context window. The Gemini API and Vertex Global standard list is $1.50 input / $7.50 output / $0.075 cached per 1M tokens. The plotted AA run is xhigh: Intelligence Index v5.1 score 54.8, $3.80 per task, 166k output tokens, 256 tok/s. LiveBench 2.0 is 80.9. LMArena Text is 1,496 and WebDev is 1,755. The API default effort is high.",
+      "models": [
+        "gemini-helium-xhigh"
+      ],
+      "sourceUrl": "https://artificialanalysis.ai/models/gemini-helium"
+    },
+    {
+      "date": "2026-12-19",
+      "category": "benchmark_shift",
+      "title": "Artificial Analysis Intelligence Index v5.1 rescales tracked scores",
+      "summary": "Index v5.1 replaced CritPt with FrontierPhysics and upgraded AutomationBench-AA and GDP.pdf. Scores are about 3 points lower than v5.0.2 and are not comparable with the previous index. One-decimal scores now include Claude Fable 5.2 Max 61.6, GPT-6.3 Astra Max 61.5, Gemini 4 Neon xhigh 59.1, Gemini Helium xhigh 54.8, and DeepSeek V4.1 Flash 1214 Max 37.7. AA task cost, output tokens, reasoning share, time, and speed were refreshed from the same model pages. Astra FrontierCode is 48.1 and HLE-Diamond is 74.6. DeepSeek 1214 now has FrontierCode 28.4 and HLE-Diamond 33.1.",
+      "models": [
+        "claude-fable-5-2-max",
+        "gpt-6-3-astra-max",
+        "gemini-4-neon-xhigh",
+        "gemini-4-carbon-high",
+        "gemini-helium-xhigh",
+        "claude-opus-5-5-max",
+        "gpt-6-2-sol-max",
+        "claude-sonnet-5-5-max",
+        "gemini-4-hydrogen-xhigh",
+        "gpt-6-1-terra-max",
+        "minimax-m4-max",
+        "kimi-k3-1-pro",
+        "muse-wonder-max",
+        "qwen4-max",
+        "glm-5-4-max",
+        "deepseek-v4-1-flash-1214-max",
+        "muse-ember-1-1-max",
+        "step-5",
+        "mistral-5-flash-max",
+        "amazon-ergo-1-0",
+        "claude-haiku-5-5-max",
+        "mistral-5-nano-max",
+        "grok-4-7-xhigh",
+        "tencent-hy4",
+        "ernie-5-5-flash",
+        "mimo-v2-6-pro",
+        "gpt-6-luna-max",
+        "mistral-large-4-high",
+        "qwen4-35b-a3b-xhigh",
+        "solar-mini-4-5"
+      ],
+      "sourceUrl": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1"
+    },
+    {
+      "date": "2026-12-19",
+      "category": "benchmark_shift",
+      "title": "LMArena Text and WebDev boards moved, and Doubao Seed 2.2 Turbo has a WebDev score",
+      "summary": "The Dec 17 Text board lists GPT-6.3 Astra Max at 1,550, Gemini 4 Carbon High at 1,527, Gemini 4 Neon xHigh at 1,514, and Muse Wonder Max at 1,513. The Dec 18 WebDev board lists Astra Max at 1,942, Opus 5.5 Max at 1,819, Neon xHigh at 1,759, Carbon High at 1,757, Sol Max at 1,755, Qwen4-Max xHigh at 1,738, Hydrogen xHigh at 1,698, Muse Ember 1.1 Max at 1,652, and MiMo-V2.6-Pro at 1,626. Seed-2.2-turbo is 1,671 on that WebDev board. Fable 5.2 and Sonnet 5.5 Max WebDev rows were not replaced with the published xHigh rows. Opus 5.5 Max text Elo was not replaced with the published High row.",
+      "models": [
+        "gpt-6-3-astra-max",
+        "gemini-4-carbon-high",
+        "gemini-4-neon-xhigh",
+        "muse-wonder-max",
+        "claude-opus-5-5-max",
+        "gemini-4-hydrogen-xhigh",
+        "muse-ember-1-1-max",
+        "mimo-v2-6-pro",
+        "qwen4-max",
+        "doubao-seed-2-2-turbo",
+        "gemini-helium-xhigh"
+      ],
+      "sourceUrl": "https://arena.ai/leaderboard/code/webdev"
+    },
+    {
+      "date": "2026-12-19",
+      "category": "price_change",
+      "title": "Doubao Seed 2.2 Turbo USD conversion uses the Dec 18 ECB rate",
+      "summary": "Volcengine Ark still lists Doubao-Seed-2.2-turbo at CNY 3.00 input / CNY 0.15 cache-hit / CNY 15.00 output. The plotted USD conversion now uses the 2026-12-18 ECB reference rate of 6.7038 CNY per USD: $0.4475 / $2.2375 / $0.0224. The previous conversion used the 2026-12-15 rate of 6.6986.",
+      "models": [
+        "doubao-seed-2-2-turbo"
+      ],
+      "sourceUrl": "https://api.frankfurter.app/latest?from=USD&to=CNY"
+    },
+    {
+      "date": "2026-12-19",
+      "category": "caveat",
+      "title": "Tencent Hy4 list price is unchanged; a 50% discount runs through Dec 31",
+      "summary": "Tencent Cloud's international TokenHub list for Hy4 remains $0.834 input / $2.501 output / $0.042 cached per 1M tokens, which is what the radar plots. Through 23:59:59 on Dec 31, 2026 Beijing time, Hy4 usage is billed at 50% of that list.",
+      "models": [
+        "tencent-hy4"
+      ],
+      "sourceUrl": "https://www.tencentcloud.com/document/product/1300/78937?lang=en"
+    },
+    {
       "date": "2026-12-18",
       "category": "new_model",
       "title": "Mistral 5 Flash and Nano previews enter the independent boards",
       "summary": "Mistral's Dec 17 public previews list at Flash $0.21 input / $0.025 cached / $0.60 output and Nano $0.105 / $0.0125 / $0.30 per 1M tokens, with a 1M context window. Artificial Analysis max runs score 40 and 36, at $0.83 and $0.48 per task. LiveBench 2.0's Dec 16 preview rows are 70.0 and 64.5. Mistral's launch post cites 40.4 for Flash; the radar plots Artificial Analysis' published 40. OpenRouter catalog rates below the Mistral list are not plotted.",
-      "models": ["mistral-5-flash-max", "mistral-5-nano-max"],
+      "models": [
+        "mistral-5-flash-max",
+        "mistral-5-nano-max"
+      ],
       "sourceUrl": "https://artificialanalysis.ai/articles/mistral-5-flash-and-nano"
     },
     {
@@ -14,7 +106,9 @@
       "category": "price_change",
       "title": "MiniMax lists a US partner endpoint for M4 at $1.20 / $4.65",
       "summary": "MiniMax's pricing page now lists MiniMax-M4 US Hosting at api-us.minimax.io: $1.20 input / $4.65 output / $0.075 cached per 1M tokens, 1.5× the direct list of $0.80 / $3.10 / $0.05, which is unchanged. Fireworks' untagged MiniMax M4 row is still the global $0.80/$3.10 rate, so the radar plots the documented US endpoint as the US host price.",
-      "models": ["minimax-m4-max"],
+      "models": [
+        "minimax-m4-max"
+      ],
       "sourceUrl": "https://platform.minimax.io/docs/pricing/overview"
     },
     {
@@ -22,7 +116,29 @@
       "category": "benchmark_shift",
       "title": "LiveBench 2.0 Dec 16 release resets tracked overall scores",
       "summary": "The Dec 16 LiveBench 2.0 release replaces the previous overalls. Gemini 4 Neon remains #1 at 85.7 (was 87.4). Claude Fable 5.2's published row is the xhigh run at 85.1 (was 84.9). GPT-6.3 Astra Max stays 85.0. Other tracked overalls: Opus 5.5 82.3, Carbon 82.2, Sol 80.0, Terra 76.9, Hydrogen 75.4, Sonnet 5.5 75.4, DeepSeek V4.1 Flash 1214 70.2, MiniMax-M4 69.9, Qwen4 Max 69.3, Muse Wonder 67.8, Haiku 5.5 67.5, Muse Ember 1.1 66.3, Kimi K3.1 Pro 66.3, GLM-5.4 66.1, Grok 4.7 64.2, MiMo-V2.6-Pro 62.2, Ergo 1.0 60.5, GPT-6 Luna 58.3, and Qwen4 35B A3B 57.4. Step 5 is still absent. The Mistral row is labeled 1029, so that 57.0 was not copied onto Mistral Large 4.",
-      "models": ["gemini-4-neon-xhigh", "claude-fable-5-2-max", "claude-opus-5-5-max", "gemini-4-carbon-high", "gpt-6-2-sol-max", "gpt-6-1-terra-max", "gemini-4-hydrogen-xhigh", "claude-sonnet-5-5-max", "deepseek-v4-1-flash-1214-max", "minimax-m4-max", "qwen4-max", "muse-wonder-max", "claude-haiku-5-5-max", "muse-ember-1-1-max", "kimi-k3-1-pro", "glm-5-4-max", "grok-4-7-xhigh", "mimo-v2-6-pro", "amazon-ergo-1-0", "gpt-6-luna-max", "qwen4-35b-a3b-xhigh"],
+      "models": [
+        "gemini-4-neon-xhigh",
+        "claude-fable-5-2-max",
+        "claude-opus-5-5-max",
+        "gemini-4-carbon-high",
+        "gpt-6-2-sol-max",
+        "gpt-6-1-terra-max",
+        "gemini-4-hydrogen-xhigh",
+        "claude-sonnet-5-5-max",
+        "deepseek-v4-1-flash-1214-max",
+        "minimax-m4-max",
+        "qwen4-max",
+        "muse-wonder-max",
+        "claude-haiku-5-5-max",
+        "muse-ember-1-1-max",
+        "kimi-k3-1-pro",
+        "glm-5-4-max",
+        "grok-4-7-xhigh",
+        "mimo-v2-6-pro",
+        "amazon-ergo-1-0",
+        "gpt-6-luna-max",
+        "qwen4-35b-a3b-xhigh"
+      ],
       "sourceUrl": "https://livebench.ai/"
     },
     {
@@ -30,7 +146,9 @@
       "category": "caveat",
       "title": "Meta Muse Ember 1.1 free window has ended",
       "summary": "Meta's pricing page no longer lists a free window for muse-ember-1.1. The standard list rate is unchanged at $0.07 input / $0.35 output / $0.002 cached per 1M tokens, and that is what the radar plots. The free period ran through 23:59 PT on 2026-12-15.",
-      "models": ["muse-ember-1-1-max"],
+      "models": [
+        "muse-ember-1-1-max"
+      ],
       "sourceUrl": "https://dev.meta.ai/docs/pricing-rate-limits"
     },
     {
@@ -38,7 +156,9 @@
       "category": "caveat",
       "title": "Solar Mini 4.5 promo steps up to $0.03 / $0.12",
       "summary": "Upstage's list price for Solar Mini 4.5 is still $0.10 input / $0.40 output / $0.01 cached per 1M tokens, which is what the radar plots. The 90% promo ($0.01 / $0.04 / $0.001) ended at 2026-12-16 00:00 UTC. From then until 2027-01-07 00:00 UTC the short-term rate is $0.03 / $0.12 / $0.003, after which the page schedules $0.08 / $0.32 / $0.008.",
-      "models": ["solar-mini-4-5"],
+      "models": [
+        "solar-mini-4-5"
+      ],
       "sourceUrl": "https://www.upstage.ai/pricing/api"
     },
     {
@@ -46,7 +166,9 @@
       "category": "new_model",
       "title": "ByteDance lists Doubao Seed 2.2 Turbo on Volcengine Ark",
       "summary": "Ark's China list for doubao-seed-2-2-turbo-261215 (model id dated 2026-12-15, 1024K context) is CNY 3.00 input / CNY 0.15 cache-hit / CNY 15.00 output per 1M non-audio tokens. USD figures use the 2026-12-15 ECB reference rate (1 USD = 6.6986 CNY): $0.4479 / $0.0224 / $2.2393. No Fireworks or Together listing, and no Artificial Analysis, LiveBench, or LMArena score yet, so verification stays pending.",
-      "models": ["doubao-seed-2-2-turbo"],
+      "models": [
+        "doubao-seed-2-2-turbo"
+      ],
       "sourceUrl": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh"
     },
     {
@@ -54,7 +176,9 @@
       "category": "price_change",
       "title": "Fireworks US price for DeepSeek V4.1 Flash 1214 is $0.1875 / $0.75",
       "summary": "Fireworks lists the 1214 checkpoint separately from generic DeepSeek V4.1 Flash. US-only standard is $0.1875 input / $0.00375 cached / $0.75 output per 1M tokens. Fireworks global standard for 1214 is $0.15/$0.60, and Together lists 1214 (FP4) at $0.24/$0.96. DeepSeek's own peak list is unchanged at $0.30/$1.20.",
-      "models": ["deepseek-v4-1-flash-1214-max"],
+      "models": [
+        "deepseek-v4-1-flash-1214-max"
+      ],
       "sourceUrl": "https://docs.fireworks.ai/serverless/pricing"
     },
     {
@@ -62,7 +186,20 @@
       "category": "benchmark_shift",
       "title": "LiveBench 2.0 overall scores filled for 12 tracked models",
       "summary": "Overall scores that were blank are now recorded: MiniMax-M4 73.0, DeepSeek V4.1 Flash 1214 72.6, Muse Wonder 1.0 70.7, Muse Ember 1.1 69.9, Claude Haiku 5.5 68.9, Kimi K3.1 Pro 68.7, GLM-5.4 68.2, Grok 4.7 67.9, MiMo-V2.6-Pro 66.1, Amazon Ergo 1.0 63.1, Qwen4 35B A3B 61.1, and GPT-6 Luna 60.4. Step 5's LiveBench row is still labeled Preview, so that score was not copied onto the final Step 5 entry.",
-      "models": ["minimax-m4-max", "deepseek-v4-1-flash-1214-max", "muse-wonder-max", "muse-ember-1-1-max", "claude-haiku-5-5-max", "kimi-k3-1-pro", "glm-5-4-max", "grok-4-7-xhigh", "mimo-v2-6-pro", "amazon-ergo-1-0", "qwen4-35b-a3b-xhigh", "gpt-6-luna-max"],
+      "models": [
+        "minimax-m4-max",
+        "deepseek-v4-1-flash-1214-max",
+        "muse-wonder-max",
+        "muse-ember-1-1-max",
+        "claude-haiku-5-5-max",
+        "kimi-k3-1-pro",
+        "glm-5-4-max",
+        "grok-4-7-xhigh",
+        "mimo-v2-6-pro",
+        "amazon-ergo-1-0",
+        "qwen4-35b-a3b-xhigh",
+        "gpt-6-luna-max"
+      ],
       "sourceUrl": "https://livebench.ai/"
     },
     {
@@ -70,7 +207,15 @@
       "category": "benchmark_shift",
       "title": "GPT-6.3 Astra takes LMArena Text #1 as Text Elos move",
       "summary": "On the Dec 15 Text board, GPT-6.3 Astra Max is #1 at 1,549 Elo. Gemini 4 Carbon High moves from 1,539 to 1,528, Muse Wonder Max from 1,504 to 1,513, Gemini 4 Neon xHigh from 1,523 to 1,511, Claude Fable 5.2 Max from 1,502 to 1,507, Gemini 4 Hydrogen xHigh from 1,502 to 1,495, and MiMo-V2.6-Pro from 1,493 to 1,480.",
-      "models": ["gpt-6-3-astra-max", "gemini-4-carbon-high", "muse-wonder-max", "gemini-4-neon-xhigh", "claude-fable-5-2-max", "gemini-4-hydrogen-xhigh", "mimo-v2-6-pro"],
+      "models": [
+        "gpt-6-3-astra-max",
+        "gemini-4-carbon-high",
+        "muse-wonder-max",
+        "gemini-4-neon-xhigh",
+        "claude-fable-5-2-max",
+        "gemini-4-hydrogen-xhigh",
+        "mimo-v2-6-pro"
+      ],
       "sourceUrl": "https://arena.ai/leaderboard/chat/text"
     },
     {
@@ -78,7 +223,16 @@
       "category": "benchmark_shift",
       "title": "LMArena WebDev Elos shift, with Astra still #1 at 1,949",
       "summary": "On the Dec 15 WebDev board, GPT-6.3 Astra Max is 1,949 (was 1,951). Gemini 4 Carbon High and Gemini 4 Neon xHigh are 1,758, GPT-6.2 Sol Max is 1,755, Qwen4-Max xHigh is 1,739, MiniMax-M4 is 1,732, DeepSeek V4.1 Flash 1214 Max is 1,710, and Muse Ember 1.1 Max is 1,645.",
-      "models": ["gpt-6-3-astra-max", "gemini-4-carbon-high", "gemini-4-neon-xhigh", "gpt-6-2-sol-max", "qwen4-max", "minimax-m4-max", "deepseek-v4-1-flash-1214-max", "muse-ember-1-1-max"],
+      "models": [
+        "gpt-6-3-astra-max",
+        "gemini-4-carbon-high",
+        "gemini-4-neon-xhigh",
+        "gpt-6-2-sol-max",
+        "qwen4-max",
+        "minimax-m4-max",
+        "deepseek-v4-1-flash-1214-max",
+        "muse-ember-1-1-max"
+      ],
       "sourceUrl": "https://arena.ai/leaderboard/code/webdev"
     },
     {
@@ -86,7 +240,9 @@
       "category": "caveat",
       "title": "Meta Muse Ember 1.1 free window still open through 23:59 PT on Dec 15",
       "summary": "Meta's pricing page still posts muse-ember-1.1 as free through 23:59 PT on 2026-12-15, after which the list rate is $0.07 input / $0.35 output / $0.002 cached. This check was at 2026-12-16 02:07 UTC (18:07 PT on Dec 15), so the free window had not closed. The radar continues to plot the standard list rate.",
-      "models": ["muse-ember-1-1-max"],
+      "models": [
+        "muse-ember-1-1-max"
+      ],
       "sourceUrl": "https://dev.meta.ai/docs/pricing-rate-limits"
     },
     {
@@ -94,7 +250,9 @@
       "category": "new_model",
       "title": "DeepSeek V4.1 Flash 1214 jumps +8.6 points on AA Intelligence Index",
       "summary": "The Dec 14 checkpoint replaces the Oct 17 release behind DeepSeek's `deepseek-flash` endpoint at identical pricing ($0.30/$1.20 peak, 50% off off-peak), jumping from 32.4 to 41.0 while burning 208k output tokens per task (70% hidden reasoning).",
-      "models": ["deepseek-v4-1-flash-1214-max"],
+      "models": [
+        "deepseek-v4-1-flash-1214-max"
+      ],
       "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing/"
     },
     {
@@ -102,7 +260,10 @@
       "category": "new_model",
       "title": "OpenAI GPT-6.3 Astra lands #2 overall at 4.3x lower real task cost than #1",
       "summary": "GPT-6.3 Astra Max scores 64.0 on Artificial Analysis Intelligence Index (0.8 points behind Claude Fable 5.2 Max) and #1 on LMArena WebDev (1,951 Elo), costing $6.13/task vs. Fable's $26.54/task because it writes ~6x fewer output/thinking tokens (45k vs ~275k).",
-      "models": ["gpt-6-3-astra-max", "claude-fable-5-2-max"],
+      "models": [
+        "gpt-6-3-astra-max",
+        "claude-fable-5-2-max"
+      ],
       "sourceUrl": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
     },
     {
@@ -110,7 +271,9 @@
       "category": "new_model",
       "title": "Alibaba releases Qwen4 35B A3B under Apache-2.0",
       "summary": "A 3B-active sparse MoE model priced at $0.06/$0.36 across both Alibaba and Western hosts (Modal, DeepInfra), scoring 24.7 on AA Intelligence Index with a 79.6% non-hallucination rate.",
-      "models": ["qwen4-35b-a3b-xhigh"],
+      "models": [
+        "qwen4-35b-a3b-xhigh"
+      ],
       "sourceUrl": "https://pricing.fru.dev/llms-full.txt"
     },
     {
@@ -118,7 +281,10 @@
       "category": "new_model",
       "title": "MiniMax-M4 takes #1 among Chinese labs; Upstage launches Solar Mini 4.5",
       "summary": "MiniMax-M4 Max reaches 46.7 on AA Intelligence Index at $0.80/$3.10 direct ($1.74/task, 149k tokens/task). South Korea's Upstage ships Solar Mini 4.5 (272 tok/s, 512K context) with a temporary 90% promo below its $0.10/$0.40 list rate.",
-      "models": ["minimax-m4-max", "solar-mini-4-5"],
+      "models": [
+        "minimax-m4-max",
+        "solar-mini-4-5"
+      ],
       "sourceUrl": "https://platform.minimax.io/docs/pricing/overview"
     },
     {
@@ -126,7 +292,10 @@
       "category": "new_model",
       "title": "Zhipu AI (Z.ai) launches open-weights GLM-5.4 & Amazon debuts open-weights Ergo 1.0",
       "summary": "GLM-5.4 reaches 41.7 on AA Intelligence Index ($1.40/$4.40 direct, $1.54/$4.84 Bedrock US). Amazon Ergo 1.0 debuts at 38.0 with industry-leading 334 tok/s speed on AWS Bedrock ($1.00/$3.00 global).",
-      "models": ["glm-5-4-max", "amazon-ergo-1-0"],
+      "models": [
+        "glm-5-4-max",
+        "amazon-ergo-1-0"
+      ],
       "sourceUrl": "https://docs.z.ai/guides/overview/pricing"
     }
   ]
