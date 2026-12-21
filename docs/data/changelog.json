@@ -2,6 +2,36 @@
   "schemaVersion": "1.0.0",
   "entries": [
     {
+      "date": "2026-12-21",
+      "category": "benchmark_shift",
+      "title": "LMArena Text and WebDev ratings move on the Dec 21 boards",
+      "summary": "The Dec 21 LMArena boards show GPT-6.3 Astra Max at 1,552 Text and 1,940 WebDev. Other visible moves: Gemini 4 Carbon High 1,528 Text and 1,760 WebDev, Gemini 4 Neon xHigh 1,761 WebDev, Muse Wonder Max 1,514 Text, Claude Fable 5.2 Max 1,506 Text, Gemini Helium xHigh 1,497 Text and 1,756 WebDev, Claude Opus 5.5 Max 1,820 WebDev, GPT-6.2 Sol Max 1,756 WebDev, Qwen4-Max xHigh 1,736 WebDev, DeepSeek V4.1 Flash 1214 Max 1,704 WebDev, and MiMo-V2.6-Pro 1,481 Text. Fable and Sonnet Max WebDev rows were not replaced with the published xHigh rows, and Opus Max Text was not replaced with the published High row. Rows not visible on the Dec 21 fetch were left unchanged.",
+      "models": [
+        "gpt-6-3-astra-max",
+        "gemini-4-carbon-high",
+        "gemini-4-neon-xhigh",
+        "muse-wonder-max",
+        "claude-fable-5-2-max",
+        "gemini-helium-xhigh",
+        "claude-opus-5-5-max",
+        "gpt-6-2-sol-max",
+        "qwen4-max",
+        "deepseek-v4-1-flash-1214-max",
+        "mimo-v2-6-pro"
+      ],
+      "sourceUrl": "https://arena.ai/leaderboard/chat/text"
+    },
+    {
+      "date": "2026-12-21",
+      "category": "benchmark_shift",
+      "title": "Mistral 5 Nano AA task cost is $0.58 and 137k output tokens",
+      "summary": "Artificial Analysis now publishes the Mistral 5 Nano Max Intelligence Index run at $0.58 per task and 137k output tokens, versus the previously stored $0.56 and 134k. The one-decimal v5.1 index stays 33.3, FrontierCode-AA 2.0 stays 28.2, HLE-Diamond stays 24.6, and reasoning share stays 65%. The official Mistral list price remains $0.105 input / $0.30 output / $0.0125 cached per 1M tokens.",
+      "models": [
+        "mistral-5-nano-max"
+      ],
+      "sourceUrl": "https://artificialanalysis.ai/models/mistral-5-0-nano"
+    },
+    {
       "date": "2026-12-19",
       "category": "new_model",
       "title": "Gemini Helium enters the radar at list price $1.50 / $7.50",

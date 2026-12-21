@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "lastUpdated": "2026-12-19",
+  "lastUpdated": "2026-12-21",
   "methodologyNote": "Every price and benchmark score is pulled from primary pricing schedules and independent evaluation suites (Artificial Analysis Intelligence Index v5.1, LiveBench 2.0, LMArena). No scores are estimated from memory; missing cells remain null. Index v5.1 scores are not comparable with v5.0.2.",
   "models": [
     {
@@ -15,7 +15,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 108,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-21",
       "pricing": {
         "direct": {
           "input": 8.0,
@@ -37,7 +37,7 @@
         "frontierCode": 48.8,
         "hleDiamond": 80.2,
         "liveBench": 85.1,
-        "arenaText": 1507,
+        "arenaText": 1506,
         "arenaWebDev": 1817
       },
       "reasoning": {
@@ -83,7 +83,7 @@
       "contextWindow": 1050000,
       "speedTokPerSec": 54,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-21",
       "pricing": {
         "direct": {
           "input": 8.0,
@@ -105,8 +105,8 @@
         "frontierCode": 48.1,
         "hleDiamond": 74.6,
         "liveBench": 85.0,
-        "arenaText": 1550,
-        "arenaWebDev": 1942
+        "arenaText": 1552,
+        "arenaWebDev": 1940
       },
       "reasoning": {
         "costPerTaskUsd": 8.06,
@@ -117,7 +117,7 @@
       },
       "caveats": [
         "Above 272K input tokens, the entire request jumps to 2x input / 1.5x output ($16/$60).",
-        "Leads LMArena Text (#1 at 1,550 Elo on the Dec 17 board) and LMArena WebDev (#1 at 1,942 Elo on the Dec 18 board)."
+        "Leads LMArena Text (#1 at 1,552 Elo on the Dec 21 board) and LMArena WebDev (#1 at 1,940 Elo on the Dec 21 board)."
       ],
       "sources": [
         {
@@ -154,7 +154,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 126,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-21",
       "pricing": {
         "direct": {
           "input": 3.0,
@@ -177,7 +177,7 @@
         "hleDiamond": 71.3,
         "liveBench": 85.7,
         "arenaText": 1514,
-        "arenaWebDev": 1759
+        "arenaWebDev": 1761
       },
       "reasoning": {
         "costPerTaskUsd": 7.52,
@@ -187,7 +187,7 @@
         "notes": "Sticker price ($3/$15) is lower than GPT-6.3 Astra, yet real AA task cost ($7.52) is close to Astra ($8.06) because Neon writes 158k tokens/task (51% reasoning) versus Astra's 52.6k."
       },
       "caveats": [
-        "#1 overall on LiveBench 2.0 (85.7 on the Dec 16 release). LMArena Text is 1,514 Elo (4th on the Dec 17 board).",
+        "#1 overall on LiveBench 2.0 (85.7 on the Dec 16 release). LMArena Text is 1,514 Elo (4th on the Dec 21 board). LMArena WebDev is 1,761 Elo.",
         "Lower per-token rate than Astra, with higher output-token volume on the AA Index run."
       ],
       "sources": [
@@ -225,7 +225,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 86,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-21",
       "pricing": {
         "direct": {
           "input": 4.0,
@@ -247,18 +247,18 @@
         "frontierCode": 40.6,
         "hleDiamond": 69.1,
         "liveBench": 82.2,
-        "arenaText": 1527,
-        "arenaWebDev": 1757
+        "arenaText": 1528,
+        "arenaWebDev": 1760
       },
       "reasoning": {
         "costPerTaskUsd": 8.8,
         "outputTokensPerTaskK": 134,
         "reasoningSharePct": 54,
         "timePerTaskMin": 25.8,
-        "notes": "LMArena Text is 1,527 Elo on the Dec 17 board, second to GPT-6.3 Astra Max at 1,550. Gemini 4 Neon still leads Carbon on the AA Intelligence Index v5.1 (59.1 vs 55.1) and LiveBench 2.0."
+        "notes": "LMArena Text is 1,528 Elo on the Dec 21 board, second to GPT-6.3 Astra Max at 1,552. Gemini 4 Neon still leads Carbon on the AA Intelligence Index v5.1 (59.1 vs 55.1) and LiveBench 2.0."
       },
       "caveats": [
-        "LMArena Text is 1,527 Elo, behind GPT-6.3 Astra Max at 1,550. Still behind Gemini 4 Neon on the AA Intelligence Index and LiveBench 2.0.",
+        "LMArena Text is 1,528 Elo, behind GPT-6.3 Astra Max at 1,552. Still behind Gemini 4 Neon on the AA Intelligence Index and LiveBench 2.0.",
         "AA task cost is $8.80 at 134k output tokens. Token and reasoning-share cells that were previously null are now filled from the v5.1 run."
       ],
       "sources": [
@@ -292,7 +292,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 256,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-21",
       "pricing": {
         "direct": {
           "input": 1.5,
@@ -314,8 +314,8 @@
         "frontierCode": 40.2,
         "hleDiamond": 64.7,
         "liveBench": 80.9,
-        "arenaText": 1496,
-        "arenaWebDev": 1755
+        "arenaText": 1497,
+        "arenaWebDev": 1756
       },
       "reasoning": {
         "costPerTaskUsd": 3.8,
@@ -326,7 +326,7 @@
       },
       "caveats": [
         "AA-Omniscience non-hallucination rate on the xhigh run is 81.92%.",
-        "LiveBench 2.0 overall is 80.9 on the Dec 16 release. LMArena Text is 1,496 Elo (15th on the Dec 17 board). LMArena WebDev is 1,755 Elo (9th on the Dec 18 board)."
+        "LiveBench 2.0 overall is 80.9 on the Dec 16 release. LMArena Text is 1,497 Elo (14th on the Dec 21 board). LMArena WebDev is 1,756 Elo (9th on the Dec 21 board)."
       ],
       "sources": [
         {
@@ -367,7 +367,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 117,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-21",
       "pricing": {
         "direct": {
           "input": 4.0,
@@ -390,18 +390,18 @@
         "hleDiamond": 67.9,
         "liveBench": 82.3,
         "arenaText": 1514,
-        "arenaWebDev": 1819
+        "arenaWebDev": 1820
       },
       "reasoning": {
         "costPerTaskUsd": 12.22,
         "outputTokensPerTaskK": 202,
         "reasoningSharePct": 66,
         "timePerTaskMin": 28.8,
-        "notes": "Strong coding and WebDev (#2 LMArena WebDev at 1,819 Elo on the Dec 18 board). Max-effort AA task cost is $12.22 at 202k output tokens (66% reasoning)."
+        "notes": "Strong coding and WebDev (#2 LMArena WebDev at 1,820 Elo on the Dec 21 board). Max-effort AA task cost is $12.22 at 202k output tokens (66% reasoning)."
       },
       "caveats": [
         "At max effort, real task cost ($12.22) exceeds GPT-6.3 Astra Max ($8.06) despite half the per-token price.",
-        "The Dec 17 Text board publishes Opus 5.5 High at 1,504. The stored Max text Elo of 1,514 was not replaced with that High row."
+        "The Dec 21 Text board publishes Opus 5.5 High at 1,503. The stored Max text Elo of 1,514 was not replaced with that High row."
       ],
       "sources": [
         {
@@ -426,7 +426,7 @@
       "contextWindow": 1050000,
       "speedTokPerSec": 63,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-21",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -449,7 +449,7 @@
         "hleDiamond": 64.0,
         "liveBench": 80.0,
         "arenaText": 1464,
-        "arenaWebDev": 1755
+        "arenaWebDev": 1756
       },
       "reasoning": {
         "costPerTaskUsd": 1.14,
@@ -809,7 +809,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 121,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-21",
       "pricing": {
         "direct": {
           "input": 4.0,
@@ -831,7 +831,7 @@
         "frontierCode": 27.9,
         "hleDiamond": 39.0,
         "liveBench": 67.8,
-        "arenaText": 1513,
+        "arenaText": 1514,
         "arenaWebDev": 1643
       },
       "reasoning": {
@@ -839,7 +839,7 @@
         "outputTokensPerTaskK": 108,
         "reasoningSharePct": 58,
         "timePerTaskMin": 14.8,
-        "notes": "LMArena Text is 1,513 Elo (5th on the Dec 17 board). AA Intelligence Index v5.1 is 39.9 at $7.83 per task. Muse Wonder Full still has no public API price on Meta's pricing page."
+        "notes": "LMArena Text is 1,514 Elo (5th on the Dec 21 board). AA Intelligence Index v5.1 is 39.9 at $7.83 per task. Muse Wonder Full still has no public API price on Meta's pricing page."
       },
       "caveats": [
         "At $4/$20, AA task cost is $7.83, above Gemini 4 Neon ($7.52) and GPT-6.2 Sol ($1.14).",
@@ -876,7 +876,7 @@
       "contextWindow": 984000,
       "speedTokPerSec": 84,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-21",
       "pricing": {
         "direct": {
           "input": 1.413,
@@ -899,14 +899,14 @@
         "hleDiamond": 44.9,
         "liveBench": 69.3,
         "arenaText": null,
-        "arenaWebDev": 1738
+        "arenaWebDev": 1736
       },
       "reasoning": {
         "costPerTaskUsd": 3.72,
         "outputTokensPerTaskK": 120,
         "reasoningSharePct": 64,
         "timePerTaskMin": 23.7,
-        "notes": "HLE-Diamond is 44.9%. The Dec 18 LMArena WebDev row for Qwen4-Max xHigh is 1,738 Elo. AA task cost is $3.72 at 120k output tokens."
+        "notes": "HLE-Diamond is 44.9%. The Dec 21 LMArena WebDev row for Qwen4-Max xHigh is 1,736 Elo. AA task cost is $3.72 at 120k output tokens."
       },
       "caveats": [
         "Flagship Qwen4 Max is proprietary; smaller sibling Qwen4 35B A3B is Apache-2.0 open-weights."
@@ -1008,7 +1008,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 233,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-21",
       "pricing": {
         "direct": {
           "input": 0.3,
@@ -1031,7 +1031,7 @@
         "hleDiamond": 33.1,
         "liveBench": 70.2,
         "arenaText": null,
-        "arenaWebDev": 1710
+        "arenaWebDev": 1704
       },
       "reasoning": {
         "costPerTaskUsd": 0.97,
@@ -1420,7 +1420,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 353,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-21",
       "pricing": {
         "direct": {
           "input": 0.105,
@@ -1446,11 +1446,11 @@
         "arenaWebDev": null
       },
       "reasoning": {
-        "costPerTaskUsd": 0.56,
-        "outputTokensPerTaskK": 134,
+        "costPerTaskUsd": 0.58,
+        "outputTokensPerTaskK": 137,
         "reasoningSharePct": 65,
         "timePerTaskMin": 6.3,
-        "notes": "Artificial Analysis max run: 134k output tokens per Intelligence Index task, $0.56 per task, 6.3 minutes at 353 tok/s. Reasoning is 65% of output tokens. Index score is the one-decimal v5.1 value 33.3 (leaderboard integer 33)."
+        "notes": "Artificial Analysis max run: 137k output tokens per Intelligence Index task and $0.58 per task. Reasoning is 65% of output tokens. Index score is the one-decimal v5.1 value 33.3 (leaderboard integer 33)."
       },
       "caveats": [
         "Public preview. The Mistral Ecosystem Open-Weight license requires a separate commercial license for model-hosting businesses and for organizations above $1B annual revenue.",
@@ -1677,7 +1677,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 46,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-21",
       "pricing": {
         "direct": {
           "input": 0.435,
@@ -1693,7 +1693,7 @@
         "frontierCode": 24.0,
         "hleDiamond": 15.2,
         "liveBench": 62.2,
-        "arenaText": 1480,
+        "arenaText": 1481,
         "arenaWebDev": 1626
       },
       "reasoning": {
@@ -1701,10 +1701,10 @@
         "outputTokensPerTaskK": 146,
         "reasoningSharePct": 71,
         "timePerTaskMin": 52.4,
-        "notes": "AA task cost is $0.32. LMArena Text lists MiMo-V2.6-Pro at 1,480 Elo on the Dec 17 Pareto table. WebDev is 1,626 Elo on the Dec 18 board. Output speed is 46 tok/s, and the AA task takes 52.4 minutes."
+        "notes": "AA task cost is $0.32. LMArena Text lists MiMo-V2.6-Pro at 1,481 Elo on the Dec 21 Pareto table. WebDev is 1,626 Elo on the Dec 18 board. Output speed is 46 tok/s, and the AA task takes 52.4 minutes."
       },
       "caveats": [
-        "LMArena Text preference (1,480 Elo) sits well above the AA Intelligence Index v5.1 score of 27.4."
+        "LMArena Text preference (1,481 Elo) sits well above the AA Intelligence Index v5.1 score of 27.4."
       ],
       "sources": [
         {
