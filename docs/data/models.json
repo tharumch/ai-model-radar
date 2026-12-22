@@ -1,8 +1,77 @@
 {
   "schemaVersion": "1.0.0",
-  "lastUpdated": "2026-12-21",
+  "lastUpdated": "2026-12-22",
   "methodologyNote": "Every price and benchmark score is pulled from primary pricing schedules and independent evaluation suites (Artificial Analysis Intelligence Index v5.1, LiveBench 2.0, LMArena). No scores are estimated from memory; missing cells remain null. Index v5.1 scores are not comparable with v5.0.2.",
   "models": [
+    {
+      "id": "claude-opus-5-6-max",
+      "name": "Claude Opus 5.6",
+      "variant": "Max effort",
+      "provider": "Anthropic",
+      "country": "United States",
+      "region": "US",
+      "license": "proprietary",
+      "releaseDate": "2026-12-21",
+      "contextWindow": 1000000,
+      "speedTokPerSec": 128,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-22",
+      "pricing": {
+        "direct": {
+          "input": 4.0,
+          "output": 20.0,
+          "cachedInput": 0.2,
+          "providerLabel": "Anthropic Direct API",
+          "notes": "Same list price as Opus 5.5. Flat pricing up to 1M context tokens. Cache write is 1.25x (5m) or 2x (1h). Fast mode is $8/$40 and is not plotted. US inference_geo is 1.1x and is not plotted."
+        },
+        "westernHosted": {
+          "input": 4.0,
+          "output": 20.0,
+          "cachedInput": 0.2,
+          "providerLabel": "Vertex / Azure / Claude Platform on AWS",
+          "notes": "Vertex global, Azure global, and Claude Platform on AWS match the $4/$20 list. A Bedrock route was not listed on the Dec 22 pricing check. Regional and US-pinned endpoints add about 10% and are not plotted."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 64.8,
+        "frontierCode": 50.9,
+        "hleDiamond": 75.9,
+        "liveBench": 87.4,
+        "arenaText": null,
+        "arenaWebDev": null
+      },
+      "reasoning": {
+        "costPerTaskUsd": 11.56,
+        "outputTokensPerTaskK": 199,
+        "reasoningSharePct": 58,
+        "timePerTaskMin": 26.1,
+        "notes": "Leads AA Intelligence Index v5.1 at 64.8. The max run uses 199k output tokens per task (58% reasoning) and costs $11.56, well below Claude Fable 5.2 Max ($32.63) at the same $4/$20 class as Opus 5.5."
+      },
+      "caveats": [
+        "API default effort is medium. This entry plots the max run, which is the AA Intelligence Index leader.",
+        "Not yet listed on LMArena Text or WebDev as of the Dec 21 boards.",
+        "LiveBench 2.0 lists Claude Opus 5.6 at 87.4 on the Dec 16 release without an effort label. BenchLeader labels that LiveBench run max.",
+        "AA output speed and time per task are 5-day rolling averages measured on Dec 22."
+      ],
+      "sources": [
+        {
+          "label": "Anthropic Opus 5.6 and Sonnet 5.6 launch",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "label": "Anthropic Official Pricing",
+          "url": "https://docs.anthropic.com/en/docs/about-claude/pricing"
+        },
+        {
+          "label": "Artificial Analysis Claude Opus 5.6",
+          "url": "https://artificialanalysis.ai/models/claude-opus-5-6"
+        },
+        {
+          "label": "LiveBench 2.0",
+          "url": "https://livebench.ai/"
+        }
+      ]
+    },
     {
       "id": "claude-fable-5-2-max",
       "name": "Claude Fable 5.2",
@@ -15,7 +84,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 108,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 8.0,
@@ -45,10 +114,10 @@
         "outputTokensPerTaskK": 333,
         "reasoningSharePct": 67,
         "timePerTaskMin": 51.2,
-        "notes": "Ranks #1 on AA Intelligence Index v5.1 (61.6), but uses far more output tokens than GPT-6.3 Astra Max (333k vs 52.6k per task) and costs $32.63 per task versus Astra's $8.06. Reasoning is 67% of those output tokens."
+        "notes": "Ranks #2 on AA Intelligence Index v5.1 (61.6), behind Claude Opus 5.6 Max (64.8). It uses far more output tokens than GPT-6.3 Astra Max (333k vs 52.6k per task) and costs $32.63 per task versus Astra's $8.06. Reasoning is 67% of those output tokens."
       },
       "caveats": [
-        "Highest real-task bill on the frontier ($32.63/task at max) despite matching GPT-6.3 Astra's $8/$40 sticker price.",
+        "Highest real-task bill on the frontier ($32.63/task at max) despite matching GPT-6.3 Astra's $8/$40 sticker price. Opus 5.6 Max now leads the v5.1 index at 64.8.",
         "LiveBench 2.0 score (85.1) is the xhigh run on the Dec 16 release.",
         "Intelligence Index v5.1, published Dec 18, replaced CritPt with FrontierPhysics. The 61.6 score is not comparable with the previous v5.0.2 score of 64.8."
       ],
@@ -83,7 +152,7 @@
       "contextWindow": 1050000,
       "speedTokPerSec": 54,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 8.0,
@@ -106,7 +175,7 @@
         "hleDiamond": 74.6,
         "liveBench": 85.0,
         "arenaText": 1552,
-        "arenaWebDev": 1940
+        "arenaWebDev": 1939
       },
       "reasoning": {
         "costPerTaskUsd": 8.06,
@@ -117,7 +186,7 @@
       },
       "caveats": [
         "Above 272K input tokens, the entire request jumps to 2x input / 1.5x output ($16/$60).",
-        "Leads LMArena Text (#1 at 1,552 Elo on the Dec 21 board) and LMArena WebDev (#1 at 1,940 Elo on the Dec 21 board)."
+        "Leads LMArena Text (#1 at 1,552 Elo on the Dec 21 board) and LMArena WebDev (#1 at 1,939 Elo on the Dec 21 board)."
       ],
       "sources": [
         {
@@ -154,7 +223,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 126,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 3.0,
@@ -214,6 +283,75 @@
       ]
     },
     {
+      "id": "claude-sonnet-5-6-max",
+      "name": "Claude Sonnet 5.6",
+      "variant": "Max effort",
+      "provider": "Anthropic",
+      "country": "United States",
+      "region": "US",
+      "license": "proprietary",
+      "releaseDate": "2026-12-21",
+      "contextWindow": 1000000,
+      "speedTokPerSec": 168,
+      "verificationStatus": "independent",
+      "lastVerified": "2026-12-22",
+      "pricing": {
+        "direct": {
+          "input": 2.0,
+          "output": 10.0,
+          "cachedInput": 0.1,
+          "providerLabel": "Anthropic Direct API",
+          "notes": "Same list price as Sonnet 5.5. Flat pricing up to 1M context tokens. Cache write is 1.25x (5m) or 2x (1h). Thinking is always on. US inference_geo is 1.1x and is not plotted."
+        },
+        "westernHosted": {
+          "input": 2.0,
+          "output": 10.0,
+          "cachedInput": 0.1,
+          "providerLabel": "AWS Bedrock / Vertex / Azure Global",
+          "notes": "Vertex global, Azure global, Claude Platform on AWS, and Bedrock match the $2/$10 list. Regional endpoints add the documented 10% premium and are not plotted."
+        }
+      },
+      "benchmarks": {
+        "aaIndex": 59.1,
+        "frontierCode": 48.9,
+        "hleDiamond": 65.7,
+        "liveBench": 82.8,
+        "arenaText": null,
+        "arenaWebDev": null
+      },
+      "reasoning": {
+        "costPerTaskUsd": 7.89,
+        "outputTokensPerTaskK": 221,
+        "reasoningSharePct": 62,
+        "timePerTaskMin": 21.9,
+        "notes": "AA Intelligence Index v5.1 is 59.1, tied with Gemini 4 Neon xhigh on the one-decimal score and above Sonnet 5.5 Max (52.0). The max run uses 221k output tokens per task (62% reasoning) and costs $7.89."
+      },
+      "caveats": [
+        "API default effort is medium, and thinking cannot be turned off. This entry plots the max run.",
+        "Not yet listed on LMArena Text or WebDev as of the Dec 21 boards.",
+        "LiveBench 2.0 lists Claude Sonnet 5.6 at 82.8 on the Dec 16 release without an effort label. BenchLeader labels the matching LiveBench suite runs max.",
+        "AA output speed and time per task are 5-day rolling averages measured on Dec 22."
+      ],
+      "sources": [
+        {
+          "label": "Anthropic Opus 5.6 and Sonnet 5.6 launch",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "label": "Anthropic Official Pricing",
+          "url": "https://docs.anthropic.com/en/docs/about-claude/pricing"
+        },
+        {
+          "label": "Artificial Analysis Claude Sonnet 5.6",
+          "url": "https://artificialanalysis.ai/models/claude-sonnet-5-6"
+        },
+        {
+          "label": "LiveBench 2.0",
+          "url": "https://livebench.ai/"
+        }
+      ]
+    },
+    {
       "id": "gemini-4-carbon-high",
       "name": "Gemini 4 Carbon",
       "variant": "High effort",
@@ -225,7 +363,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 86,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 4.0,
@@ -248,7 +386,7 @@
         "hleDiamond": 69.1,
         "liveBench": 82.2,
         "arenaText": 1528,
-        "arenaWebDev": 1760
+        "arenaWebDev": 1759
       },
       "reasoning": {
         "costPerTaskUsd": 8.8,
@@ -292,7 +430,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 256,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 1.5,
@@ -367,7 +505,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 117,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 4.0,
@@ -426,7 +564,7 @@
       "contextWindow": 1050000,
       "speedTokPerSec": 63,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -492,7 +630,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 149,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -551,7 +689,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 196,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 1.5,
@@ -613,7 +751,7 @@
       "contextWindow": 1050000,
       "speedTokPerSec": 50,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 1.0,
@@ -636,7 +774,7 @@
         "hleDiamond": 47.3,
         "liveBench": 76.9,
         "arenaText": 1474,
-        "arenaWebDev": 1692
+        "arenaWebDev": 1694
       },
       "reasoning": {
         "costPerTaskUsd": 1.08,
@@ -671,7 +809,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 80,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 0.8,
@@ -685,7 +823,7 @@
           "output": 4.65,
           "cachedInput": 0.075,
           "providerLabel": "MiniMax US endpoint (api-us.minimax.io)",
-          "notes": "Official partner US hosting is 1.5× the direct list. Fireworks' untagged MiniMax M4 row is still the global $0.80/$3.10 rate, not this US endpoint. Highspeed US hosting is $2.40/$9.30."
+          "notes": "Official partner US hosting is 1.5\u00d7 the direct list. Fireworks' untagged MiniMax M4 row is still the global $0.80/$3.10 rate, not this US endpoint. Highspeed US hosting is $2.40/$9.30."
         }
       },
       "benchmarks": {
@@ -704,7 +842,7 @@
         "notes": "AA Intelligence Index v5.1 is 42.7. The run uses 174k output tokens per task (69% reasoning) and costs $1.91, above GPT-6.2 Sol ($1.14) despite a lower sticker price."
       },
       "caveats": [
-        "US partner hosting at api-us.minimax.io is $1.20/$4.65/$0.075, 1.5× the direct list. The direct $0.80/$3.10/$0.05 rate is unchanged.",
+        "US partner hosting at api-us.minimax.io is $1.20/$4.65/$0.075, 1.5\u00d7 the direct list. The direct $0.80/$3.10/$0.05 rate is unchanged.",
         "Open-weights release was announced but weights are not yet publicly hosted."
       ],
       "sources": [
@@ -742,7 +880,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 35,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -809,7 +947,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 121,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 4.0,
@@ -876,7 +1014,7 @@
       "contextWindow": 984000,
       "speedTokPerSec": 84,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 1.413,
@@ -899,14 +1037,14 @@
         "hleDiamond": 44.9,
         "liveBench": 69.3,
         "arenaText": null,
-        "arenaWebDev": 1736
+        "arenaWebDev": 1737
       },
       "reasoning": {
         "costPerTaskUsd": 3.72,
         "outputTokensPerTaskK": 120,
         "reasoningSharePct": 64,
         "timePerTaskMin": 23.7,
-        "notes": "HLE-Diamond is 44.9%. The Dec 21 LMArena WebDev row for Qwen4-Max xHigh is 1,736 Elo. AA task cost is $3.72 at 120k output tokens."
+        "notes": "HLE-Diamond is 44.9%. The Dec 21 LMArena WebDev row for Qwen4-Max xHigh is 1,737 Elo. AA task cost is $3.72 at 120k output tokens."
       },
       "caveats": [
         "Flagship Qwen4 Max is proprietary; smaller sibling Qwen4 35B A3B is Apache-2.0 open-weights."
@@ -942,7 +1080,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 95,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 1.4,
@@ -965,7 +1103,7 @@
         "hleDiamond": 36.9,
         "liveBench": 66.1,
         "arenaText": null,
-        "arenaWebDev": null
+        "arenaWebDev": 1692
       },
       "reasoning": {
         "costPerTaskUsd": 6.62,
@@ -999,7 +1137,7 @@
     {
       "id": "deepseek-v4-1-flash-1214-max",
       "name": "DeepSeek V4.1 Flash",
-      "variant": "1214 · Max effort",
+      "variant": "1214 \u00b7 Max effort",
       "provider": "DeepSeek",
       "country": "China",
       "region": "China / East Asia",
@@ -1008,14 +1146,14 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 233,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 0.3,
           "output": 1.2,
           "cachedInput": 0.006,
           "providerLabel": "DeepSeek API (Peak; 50% off Off-Peak)",
-          "notes": "Peak hours are 01:00–04:00 & 06:00–10:00 UTC Mon–Fri. Off-peak (including all weekends) is $0.15 in / $0.60 out / $0.003 cached. MIT open weights."
+          "notes": "Peak hours are 01:00\u201304:00 & 06:00\u201310:00 UTC Mon\u2013Fri. Off-peak (including all weekends) is $0.15 in / $0.60 out / $0.003 cached. MIT open weights."
         },
         "westernHosted": {
           "input": 0.1875,
@@ -1031,7 +1169,7 @@
         "hleDiamond": 33.1,
         "liveBench": 70.2,
         "arenaText": null,
-        "arenaWebDev": 1704
+        "arenaWebDev": 1705
       },
       "reasoning": {
         "costPerTaskUsd": 0.97,
@@ -1083,7 +1221,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 245,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 0.07,
@@ -1116,7 +1254,7 @@
         "notes": "AA Intelligence Index v5.1 is 37.1 at $0.0882 per task, with 109k output tokens (67% reasoning)."
       },
       "caveats": [
-        "Weak factual recall (AA-Omniscience Index 6.8; accuracy 25.0%) — strong at reasoning/agentic workflows, less reliable as an open-book trivia source without search."
+        "Weak factual recall (AA-Omniscience Index 6.8; accuracy 25.0%) \u2014 strong at reasoning/agentic workflows, less reliable as an open-book trivia source without search."
       ],
       "sources": [
         {
@@ -1153,7 +1291,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 138,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 1.0,
@@ -1206,7 +1344,7 @@
     {
       "id": "mistral-5-flash-max",
       "name": "Mistral 5 Flash",
-      "variant": "Max effort · Preview",
+      "variant": "Max effort \u00b7 Preview",
       "provider": "Mistral AI",
       "country": "France",
       "region": "Europe",
@@ -1215,7 +1353,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 213,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 0.21,
@@ -1238,7 +1376,7 @@
         "hleDiamond": 32.7,
         "liveBench": 70.0,
         "arenaText": null,
-        "arenaWebDev": null
+        "arenaWebDev": 1656
       },
       "reasoning": {
         "costPerTaskUsd": 0.99,
@@ -1291,7 +1429,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 337,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 1.0,
@@ -1357,7 +1495,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 258,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 0.1,
@@ -1411,7 +1549,7 @@
     {
       "id": "mistral-5-nano-max",
       "name": "Mistral 5 Nano",
-      "variant": "Max effort · Preview",
+      "variant": "Max effort \u00b7 Preview",
       "provider": "Mistral AI",
       "country": "France",
       "region": "Europe",
@@ -1420,7 +1558,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 353,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 0.105,
@@ -1443,7 +1581,7 @@
         "hleDiamond": 24.6,
         "liveBench": 64.5,
         "arenaText": null,
-        "arenaWebDev": null
+        "arenaWebDev": 1606
       },
       "reasoning": {
         "costPerTaskUsd": 0.58,
@@ -1495,14 +1633,14 @@
       "contextWindow": 500000,
       "speedTokPerSec": 97,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 2.0,
           "output": 6.0,
           "cachedInput": 0.5,
           "providerLabel": "xAI Direct API",
-          "notes": "Over 200K input: entire request doubles to $4.00 in / $12.00 out / $1.00 cached. Cache hit is 25% of input (less generous than 5–10% peers)."
+          "notes": "Over 200K input: entire request doubles to $4.00 in / $12.00 out / $1.00 cached. Cache hit is 25% of input (less generous than 5\u201310% peers)."
         },
         "westernHosted": {
           "input": 2.0,
@@ -1518,7 +1656,7 @@
         "hleDiamond": 23.2,
         "liveBench": 64.2,
         "arenaText": null,
-        "arenaWebDev": null
+        "arenaWebDev": 1639
       },
       "reasoning": {
         "costPerTaskUsd": 14.89,
@@ -1558,7 +1696,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 96,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 0.834,
@@ -1621,7 +1759,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 151,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 0.28,
@@ -1677,7 +1815,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 46,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 0.435,
@@ -1694,14 +1832,14 @@
         "hleDiamond": 15.2,
         "liveBench": 62.2,
         "arenaText": 1481,
-        "arenaWebDev": 1626
+        "arenaWebDev": 1624
       },
       "reasoning": {
         "costPerTaskUsd": 0.32,
         "outputTokensPerTaskK": 146,
         "reasoningSharePct": 71,
         "timePerTaskMin": 52.4,
-        "notes": "AA task cost is $0.32. LMArena Text lists MiMo-V2.6-Pro at 1,481 Elo on the Dec 21 Pareto table. WebDev is 1,626 Elo on the Dec 18 board. Output speed is 46 tok/s, and the AA task takes 52.4 minutes."
+        "notes": "AA task cost is $0.32. LMArena Text lists MiMo-V2.6-Pro at 1,481 Elo on the Dec 21 Pareto table. WebDev is 1,624 Elo on the Dec 21 board. Output speed is 46 tok/s, and the AA task takes 52.4 minutes."
       },
       "caveats": [
         "LMArena Text preference (1,481 Elo) sits well above the AA Intelligence Index v5.1 score of 27.4."
@@ -1741,7 +1879,7 @@
       "contextWindow": 1050000,
       "speedTokPerSec": 141,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 0.1,
@@ -1764,7 +1902,7 @@
         "hleDiamond": 22.2,
         "liveBench": 58.3,
         "arenaText": null,
-        "arenaWebDev": null
+        "arenaWebDev": 1581
       },
       "reasoning": {
         "costPerTaskUsd": 0.27,
@@ -1803,7 +1941,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 108,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 0.7,
@@ -1856,7 +1994,7 @@
     {
       "id": "qwen4-35b-a3b-xhigh",
       "name": "Qwen4 35B A3B",
-      "variant": "Xhigh · Apache-2.0",
+      "variant": "Xhigh \u00b7 Apache-2.0",
       "provider": "Alibaba (Qwen)",
       "country": "China",
       "region": "China / East Asia",
@@ -1865,14 +2003,14 @@
       "contextWindow": 984000,
       "speedTokPerSec": 99,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 0.06,
           "output": 0.36,
           "cachedInput": 0.003,
           "providerLabel": "Alibaba / OpenRouter Standard",
-          "notes": "Tiny 3B-active MoE architecture (35B total) under Apache-2.0 — easy to self-host."
+          "notes": "Tiny 3B-active MoE architecture (35B total) under Apache-2.0 \u2014 easy to self-host."
         },
         "westernHosted": {
           "input": 0.06,
@@ -1927,7 +2065,7 @@
       "contextWindow": 524288,
       "speedTokPerSec": 220,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 0.1,
@@ -1983,14 +2121,14 @@
       "contextWindow": 1048576,
       "speedTokPerSec": null,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-19",
+      "lastVerified": "2026-12-22",
       "pricing": {
         "direct": {
           "input": 0.4475,
-          "output": 2.2375,
+          "output": 2.2374,
           "cachedInput": 0.0224,
           "providerLabel": "Volcengine Ark China (CNY list, ECB conversion)",
-          "notes": "Ark list price is CNY 3.00 input / CNY 0.15 cache-hit / CNY 15.00 output per 1M non-audio tokens, for inputs up to 1024K. USD uses the 2026-12-18 ECB reference rate, 1 USD = 6.7038 CNY. Audio input is a separate CNY 45 / CNY 2.25 cache-hit rate. The low-priority tier is half of standard input and output (CNY 1.50 / CNY 7.50) and is not the plotted rate."
+          "notes": "Ark list price is CNY 3.00 input / CNY 0.15 cache-hit / CNY 15.00 output per 1M non-audio tokens, for inputs up to 1024K. USD uses the 2026-12-21 ECB reference rate, 1 USD = 6.7042 CNY. Audio input is a separate CNY 45 / CNY 2.25 cache-hit rate. The low-priority tier is half of standard input and output (CNY 1.50 / CNY 7.50) and is not the plotted rate."
         },
         "westernHosted": null
       },
@@ -2000,14 +2138,14 @@
         "hleDiamond": null,
         "liveBench": null,
         "arenaText": null,
-        "arenaWebDev": 1671
+        "arenaWebDev": 1672
       },
       "reasoning": {
         "costPerTaskUsd": null,
         "outputTokensPerTaskK": null,
         "reasoningSharePct": null,
         "timePerTaskMin": null,
-        "notes": "No Artificial Analysis task-cost or token-usage figure is published for this checkpoint. LMArena WebDev lists Seed-2.2-turbo at 1,671 Elo on the Dec 18 board."
+        "notes": "No Artificial Analysis task-cost or token-usage figure is published for this checkpoint. LMArena WebDev lists Seed-2.2-turbo at 1,672 Elo on the Dec 21 board."
       },
       "caveats": [
         "Still absent from the Artificial Analysis Intelligence Index and LiveBench 2.0. The independent score on this entry is the LMArena WebDev rating for Seed-2.2-turbo.",

@@ -2,6 +2,48 @@
   "schemaVersion": "1.0.0",
   "entries": [
     {
+      "date": "2026-12-22",
+      "category": "new_model",
+      "title": "Claude Opus 5.6 and Sonnet 5.6 enter the radar at the prior list prices",
+      "summary": "Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on Dec 21. Opus 5.6 stays at $4 input / $20 output / $0.20 cached per 1M tokens, and Sonnet 5.6 stays at $2 / $10 / $0.10. The plotted max runs score 64.8 and 59.1 on Artificial Analysis Intelligence Index v5.1, at $11.56 and $7.89 per task. LiveBench 2.0 is 87.4 and 82.8. Neither model is on the Dec 21 LMArena boards yet. API default effort is medium.",
+      "models": [
+        "claude-opus-5-6-max",
+        "claude-sonnet-5-6-max"
+      ],
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    },
+    {
+      "date": "2026-12-22",
+      "category": "benchmark_shift",
+      "title": "LMArena WebDev ratings move on the Dec 21 board",
+      "summary": "The Dec 21 WebDev board, now at 1,158,475 votes, lists GPT-6.3 Astra Max at 1,939, Gemini 4 Carbon High at 1,759, Qwen4-Max xHigh at 1,737, DeepSeek V4.1 Flash 1214 Max at 1,705, GPT-6.1 Terra Max at 1,694, Seed-2.2-turbo at 1,672, and MiMo-V2.6-Pro at 1,624. Newly recorded matched-effort rows: GLM-5.4 Max 1,692, Mistral 5 Flash max 1,656, Grok 4.7 xHigh 1,639, Mistral 5 Nano max 1,606, and GPT-6 Luna Max 1,581. Fable and Sonnet Max rows were not replaced with the published xHigh rows.",
+      "models": [
+        "gpt-6-3-astra-max",
+        "gemini-4-carbon-high",
+        "qwen4-max",
+        "deepseek-v4-1-flash-1214-max",
+        "gpt-6-1-terra-max",
+        "doubao-seed-2-2-turbo",
+        "mimo-v2-6-pro",
+        "glm-5-4-max",
+        "mistral-5-flash-max",
+        "grok-4-7-xhigh",
+        "mistral-5-nano-max",
+        "gpt-6-luna-max"
+      ],
+      "sourceUrl": "https://arena.ai/leaderboard/webdev"
+    },
+    {
+      "date": "2026-12-22",
+      "category": "price_change",
+      "title": "Doubao Seed 2.2 Turbo USD output conversion moves to $2.2374",
+      "summary": "Volcengine Ark list prices are unchanged at CNY 3.00 input / CNY 0.15 cache-hit / CNY 15.00 output per 1M non-audio tokens. The latest ECB reference rate is 2026-12-21, 1 USD = 6.7042 CNY. Converted output moves from $2.2375 to $2.2374. Converted input stays $0.4475 and cached input stays $0.0224. The low-priority half-price tier is still not plotted.",
+      "models": [
+        "doubao-seed-2-2-turbo"
+      ],
+      "sourceUrl": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh"
+    },
+    {
       "date": "2026-12-21",
       "category": "benchmark_shift",
       "title": "LMArena Text and WebDev ratings move on the Dec 21 boards",
@@ -135,7 +177,7 @@
       "date": "2026-12-18",
       "category": "price_change",
       "title": "MiniMax lists a US partner endpoint for M4 at $1.20 / $4.65",
-      "summary": "MiniMax's pricing page now lists MiniMax-M4 US Hosting at api-us.minimax.io: $1.20 input / $4.65 output / $0.075 cached per 1M tokens, 1.5× the direct list of $0.80 / $3.10 / $0.05, which is unchanged. Fireworks' untagged MiniMax M4 row is still the global $0.80/$3.10 rate, so the radar plots the documented US endpoint as the US host price.",
+      "summary": "MiniMax's pricing page now lists MiniMax-M4 US Hosting at api-us.minimax.io: $1.20 input / $4.65 output / $0.075 cached per 1M tokens, 1.5\u00d7 the direct list of $0.80 / $3.10 / $0.05, which is unchanged. Fireworks' untagged MiniMax M4 row is still the global $0.80/$3.10 rate, so the radar plots the documented US endpoint as the US host price.",
       "models": [
         "minimax-m4-max"
       ],
