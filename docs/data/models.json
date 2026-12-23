@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "lastUpdated": "2026-12-22",
+  "lastUpdated": "2026-12-23",
   "methodologyNote": "Every price and benchmark score is pulled from primary pricing schedules and independent evaluation suites (Artificial Analysis Intelligence Index v5.1, LiveBench 2.0, LMArena). No scores are estimated from memory; missing cells remain null. Index v5.1 scores are not comparable with v5.0.2.",
   "models": [
     {
@@ -15,7 +15,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 128,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 4.0,
@@ -84,7 +84,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 108,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 8.0,
@@ -152,7 +152,7 @@
       "contextWindow": 1050000,
       "speedTokPerSec": 54,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 8.0,
@@ -171,8 +171,8 @@
       },
       "benchmarks": {
         "aaIndex": 61.5,
-        "frontierCode": 48.1,
-        "hleDiamond": 74.6,
+        "frontierCode": 48.4,
+        "hleDiamond": 73.9,
         "liveBench": 85.0,
         "arenaText": 1552,
         "arenaWebDev": 1939
@@ -223,7 +223,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 126,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 3.0,
@@ -294,7 +294,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 168,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -363,7 +363,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 86,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 4.0,
@@ -430,7 +430,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 256,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 1.5,
@@ -505,7 +505,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 117,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 4.0,
@@ -564,7 +564,7 @@
       "contextWindow": 1050000,
       "speedTokPerSec": 63,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -630,7 +630,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 149,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -689,7 +689,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 196,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 1.5,
@@ -751,7 +751,7 @@
       "contextWindow": 1050000,
       "speedTokPerSec": 50,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 1.0,
@@ -809,7 +809,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 80,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 0.8,
@@ -880,7 +880,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 35,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -947,7 +947,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 121,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 4.0,
@@ -1014,7 +1014,7 @@
       "contextWindow": 984000,
       "speedTokPerSec": 84,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 1.413,
@@ -1080,7 +1080,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 95,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 1.4,
@@ -1092,9 +1092,9 @@
         "westernHosted": {
           "input": 1.54,
           "output": 4.84,
-          "cachedInput": 0.28,
+          "cachedInput": 0.286,
           "providerLabel": "AWS Bedrock US (Modal/Nebius Global: $1.40/$4.40)",
-          "notes": "Broad Western cloud availability across Bedrock, Nebius, Modal, Crusoe, and Baseten."
+          "notes": "Broad Western cloud availability across Bedrock, Nebius, Modal, Crusoe, and Baseten. Bedrock US cache read is $0.286 per 1M tokens."
         }
       },
       "benchmarks": {
@@ -1146,7 +1146,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 233,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 0.3,
@@ -1221,7 +1221,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 245,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 0.07,
@@ -1291,7 +1291,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 138,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 1.0,
@@ -1353,7 +1353,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 213,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 0.21,
@@ -1429,7 +1429,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 337,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 1.0,
@@ -1495,7 +1495,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 258,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 0.1,
@@ -1558,7 +1558,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 353,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 0.105,
@@ -1633,7 +1633,7 @@
       "contextWindow": 500000,
       "speedTokPerSec": 97,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -1696,7 +1696,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 96,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 0.834,
@@ -1759,7 +1759,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 151,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 0.28,
@@ -1815,7 +1815,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 46,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 0.435,
@@ -1879,7 +1879,7 @@
       "contextWindow": 1050000,
       "speedTokPerSec": 141,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 0.1,
@@ -1941,7 +1941,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 108,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 0.7,
@@ -2003,7 +2003,7 @@
       "contextWindow": 984000,
       "speedTokPerSec": 99,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 0.06,
@@ -2065,7 +2065,7 @@
       "contextWindow": 524288,
       "speedTokPerSec": 220,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
           "input": 0.1,
@@ -2121,14 +2121,14 @@
       "contextWindow": 1048576,
       "speedTokPerSec": null,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "pricing": {
         "direct": {
-          "input": 0.4475,
-          "output": 2.2374,
+          "input": 0.4473,
+          "output": 2.2366,
           "cachedInput": 0.0224,
           "providerLabel": "Volcengine Ark China (CNY list, ECB conversion)",
-          "notes": "Ark list price is CNY 3.00 input / CNY 0.15 cache-hit / CNY 15.00 output per 1M non-audio tokens, for inputs up to 1024K. USD uses the 2026-12-21 ECB reference rate, 1 USD = 6.7042 CNY. Audio input is a separate CNY 45 / CNY 2.25 cache-hit rate. The low-priority tier is half of standard input and output (CNY 1.50 / CNY 7.50) and is not the plotted rate."
+          "notes": "Ark list price is CNY 3.00 input / CNY 0.15 cache-hit / CNY 15.00 output per 1M non-audio tokens, for inputs up to 1024K. USD uses the 2026-12-22 ECB reference rate, 1 USD = 6.7065 CNY. Audio input is a separate CNY 45 / CNY 2.25 cache-hit rate. The low-priority tier is half of standard input and output (CNY 1.50 / CNY 7.50) and is not the plotted rate."
         },
         "westernHosted": null
       },

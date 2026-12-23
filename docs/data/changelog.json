@@ -2,6 +2,36 @@
   "schemaVersion": "1.0.0",
   "entries": [
     {
+      "date": "2026-12-23",
+      "category": "benchmark_shift",
+      "title": "GPT-6.3 Astra Max FrontierCode and HLE-Diamond scores move",
+      "summary": "Artificial Analysis now lists GPT-6.3 Astra Max FrontierCode-AA 2.0 at 48.4% and HLE-Diamond at 73.9%, versus 48.1% and 74.6% previously recorded. The Intelligence Index v5.1 score stays 61.5, task cost stays $8.06, and output tokens stay 52.6k.",
+      "models": [
+        "gpt-6-3-astra-max"
+      ],
+      "sourceUrl": "https://artificialanalysis.ai/models/gpt-6-3-astra"
+    },
+    {
+      "date": "2026-12-23",
+      "category": "price_change",
+      "title": "Doubao Seed 2.2 Turbo USD conversion uses the Dec 22 ECB rate",
+      "summary": "Volcengine Ark list prices are unchanged at CNY 3.00 input / CNY 0.15 cache-hit / CNY 15.00 output per 1M non-audio tokens. The latest ECB reference rate is 2026-12-22, 1 USD = 6.7065 CNY. Converted input moves from $0.4475 to $0.4473 and output from $2.2374 to $2.2366. Cached input stays $0.0224. The low-priority half-price tier is still not plotted.",
+      "models": [
+        "doubao-seed-2-2-turbo"
+      ],
+      "sourceUrl": "https://api.frankfurter.app/latest?from=USD&to=CNY"
+    },
+    {
+      "date": "2026-12-23",
+      "category": "price_change",
+      "title": "GLM-5.4 Bedrock US cache-read rate recorded as $0.286",
+      "summary": "AWS Bedrock US cross-region pricing for GLM 5.4 lists cache read at $0.286 per 1M tokens. Input stays $1.54 and output stays $4.84. The radar previously stored the US cache-read rate as $0.28.",
+      "models": [
+        "glm-5-4-max"
+      ],
+      "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-4.html"
+    },
+    {
       "date": "2026-12-22",
       "category": "new_model",
       "title": "Claude Opus 5.6 and Sonnet 5.6 enter the radar at the prior list prices",
