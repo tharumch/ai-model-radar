@@ -2,6 +2,84 @@
   "schemaVersion": "1.0.0",
   "entries": [
     {
+      "date": "2026-12-24",
+      "category": "benchmark_shift",
+      "title": "Artificial Analysis Intelligence Index moves to v5.1.1",
+      "summary": "Artificial Analysis published Intelligence Index v5.1.1 on Dec 23. Terminal-Bench 4.1 and Terminal-Bench-Science moved to mini-swe-agent 3.1.0 with context compaction, and FrontierPhysics grading now includes runs that reach the 20-hour limit during a tool call. Claude Opus 5.6 Max is 65.2, up from 64.8. DeepSeek V4.1 Flash 1214 Max is 39.6, up from 37.7, with task cost $1.17 and 292.4k output tokens versus $0.97 and 235k. FrontierCode-AA 2.0 and HLE-Diamond scores for tracked models were unchanged. Mistral Large 4 High output tokens are 100.6k, replacing the previously rounded 101k. AA output speed was left at the previously recorded rolling figures.",
+      "models": [
+        "claude-opus-5-6-max",
+        "claude-fable-5-2-max",
+        "gpt-6-3-astra-max",
+        "gemini-4-neon-xhigh",
+        "claude-sonnet-5-6-max",
+        "gemini-4-carbon-high",
+        "gemini-helium-xhigh",
+        "claude-opus-5-5-max",
+        "gpt-6-2-sol-max",
+        "claude-sonnet-5-5-max",
+        "gemini-4-hydrogen-xhigh",
+        "gpt-6-1-terra-max",
+        "minimax-m4-max",
+        "kimi-k3-1-pro",
+        "muse-wonder-max",
+        "qwen4-max",
+        "glm-5-4-max",
+        "deepseek-v4-1-flash-1214-max",
+        "muse-ember-1-1-max",
+        "step-5",
+        "mistral-5-flash-max",
+        "amazon-ergo-1-0",
+        "claude-haiku-5-5-max",
+        "mistral-5-nano-max",
+        "grok-4-7-xhigh",
+        "tencent-hy4",
+        "ernie-5-5-flash",
+        "mimo-v2-6-pro",
+        "gpt-6-luna-max",
+        "mistral-large-4-high",
+        "qwen4-35b-a3b-xhigh",
+        "solar-mini-4-5"
+      ],
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index"
+    },
+    {
+      "date": "2026-12-24",
+      "category": "benchmark_shift",
+      "title": "LMArena Text and WebDev boards update to Dec 23",
+      "summary": "The Dec 23 LMArena boards moved several effort-matched ratings. Text: Gemini 4 Neon xHigh 1,514 to 1,517, Claude Fable 5.2 Max 1,506 to 1,505, Muse Wonder Max 1,514 to 1,513, GPT-6.2 Sol Max 1,464 to 1,465, and GPT-6.1 Terra Max 1,474 to 1,475. WebDev: GPT-6.3 Astra Max 1,939 to 1,938 and DeepSeek V4.1 Flash 1214 Max 1,705 to 1,701, with smaller moves on Neon, Carbon, Hydrogen, Wonder, Qwen4 Max xHigh, Ember 1.1, Mistral 5 Flash, Mistral 5 Nano, Grok 4.7 xHigh, MiMo-V2.6-Pro, and Seed 2.2 Turbo. The Dec 23 boards no longer list Max rows for Claude Opus 5.5 Text, Claude Fable 5.2 WebDev, or Claude Sonnet 5.5 Text and WebDev. Those cells are now null. Opus 5.5 High at 1,503, Fable 5.2 xHigh at 1,815, Sonnet 5.5 xHigh at 1,473 Text and 1,771 WebDev, and Opus 5.6 High WebDev at 1,853 were not copied onto the plotted Max efforts.",
+      "models": [
+        "gemini-4-neon-xhigh",
+        "claude-fable-5-2-max",
+        "muse-wonder-max",
+        "gpt-6-2-sol-max",
+        "gpt-6-1-terra-max",
+        "gpt-6-3-astra-max",
+        "deepseek-v4-1-flash-1214-max",
+        "gemini-4-carbon-high",
+        "gemini-4-hydrogen-xhigh",
+        "qwen4-max",
+        "muse-ember-1-1-max",
+        "mistral-5-flash-max",
+        "mistral-5-nano-max",
+        "grok-4-7-xhigh",
+        "mimo-v2-6-pro",
+        "doubao-seed-2-2-turbo",
+        "claude-opus-5-5-max",
+        "claude-sonnet-5-5-max"
+      ],
+      "sourceUrl": "https://lmarena.ai/leaderboard/text"
+    },
+    {
+      "date": "2026-12-24",
+      "category": "price_change",
+      "title": "Doubao Seed 2.2 Turbo USD conversion uses the Dec 23 ECB rate",
+      "summary": "Volcengine Ark list prices are unchanged at CNY 3.00 input / CNY 0.15 cache-hit / CNY 15.00 output per 1M non-audio tokens. The latest ECB reference rate is 2026-12-23, 1 USD = 6.703 CNY. Converted input moves from $0.4473 to $0.4476 and output from $2.2366 to $2.2378. Cached input stays $0.0224. The low-priority half-price tier is still not plotted.",
+      "models": [
+        "doubao-seed-2-2-turbo"
+      ],
+      "sourceUrl": "https://api.frankfurter.app/latest?from=USD&to=CNY"
+    },
+    {
       "date": "2026-12-23",
       "category": "benchmark_shift",
       "title": "GPT-6.3 Astra Max FrontierCode and HLE-Diamond scores move",
@@ -207,7 +285,7 @@
       "date": "2026-12-18",
       "category": "price_change",
       "title": "MiniMax lists a US partner endpoint for M4 at $1.20 / $4.65",
-      "summary": "MiniMax's pricing page now lists MiniMax-M4 US Hosting at api-us.minimax.io: $1.20 input / $4.65 output / $0.075 cached per 1M tokens, 1.5\u00d7 the direct list of $0.80 / $3.10 / $0.05, which is unchanged. Fireworks' untagged MiniMax M4 row is still the global $0.80/$3.10 rate, so the radar plots the documented US endpoint as the US host price.",
+      "summary": "MiniMax's pricing page now lists MiniMax-M4 US Hosting at api-us.minimax.io: $1.20 input / $4.65 output / $0.075 cached per 1M tokens, 1.5× the direct list of $0.80 / $3.10 / $0.05, which is unchanged. Fireworks' untagged MiniMax M4 row is still the global $0.80/$3.10 rate, so the radar plots the documented US endpoint as the US host price.",
       "models": [
         "minimax-m4-max"
       ],
