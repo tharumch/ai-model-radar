@@ -2,6 +2,30 @@
   "schemaVersion": "1.0.0",
   "entries": [
     {
+      "date": "2026-12-25",
+      "category": "benchmark_shift",
+      "title": "LMArena Text board updates to Dec 24; Ember WebDev rounds to 1,652",
+      "summary": "The Dec 24 style-controlled LMArena Text board moved four effort-matched ratings after half-up rounding: Gemini 4 Carbon High 1,528 to 1,529, Gemini 4 Neon xHigh 1,517 to 1,518, Muse Wonder Max 1,513 to 1,515, and GPT-6.1 Terra Max 1,475 to 1,474. GPT-6.3 Astra Max stays 1,552, Claude Fable 5.2 Max stays 1,505, and MiMo-V2.6-Pro stays 1,481. The WebDev board is still dated Dec 23. Muse Ember 1.1 Max is 1,652.4586, which rounds to 1,652 rather than the previously stored 1,653. Effort-mismatched rows were not copied: Opus 5.6 Medium Text, Opus 5.5 High Text, Sonnet 5.5 xHigh, Haiku High, Kimi K3.1 Pro Max versus the plotted Default run, and unlabeled MiniMax, Step 5 Preview, Hy4, Ergo, and ERNIE rows.",
+      "models": [
+        "gemini-4-carbon-high",
+        "gemini-4-neon-xhigh",
+        "muse-wonder-max",
+        "gpt-6-1-terra-max",
+        "muse-ember-1-1-max"
+      ],
+      "sourceUrl": "https://lmarena.ai/leaderboard/text"
+    },
+    {
+      "date": "2026-12-25",
+      "category": "price_change",
+      "title": "Doubao Seed 2.2 Turbo USD conversion uses the Dec 24 ECB rate",
+      "summary": "Volcengine Ark list prices are unchanged at CNY 3.00 input / CNY 0.15 cache-hit / CNY 15.00 output per 1M non-audio tokens. The latest ECB reference rate is 2026-12-24, 1 USD = 6.6791 CNY. Converted input moves from $0.4476 to $0.4492, output from $2.2378 to $2.2458, and cached input from $0.0224 to $0.0225. The low-priority half-price tier is still not plotted.",
+      "models": [
+        "doubao-seed-2-2-turbo"
+      ],
+      "sourceUrl": "https://api.frankfurter.app/latest?from=USD&to=CNY"
+    },
+    {
       "date": "2026-12-24",
       "category": "benchmark_shift",
       "title": "Artificial Analysis Intelligence Index moves to v5.1.1",

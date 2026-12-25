@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "lastUpdated": "2026-12-24",
+  "lastUpdated": "2026-12-25",
   "methodologyNote": "Every price and benchmark score is pulled from primary pricing schedules and independent evaluation suites (Artificial Analysis Intelligence Index v5.1.1, LiveBench 2.0, LMArena). No scores are estimated from memory; missing cells remain null. Index v5.1.1 scores are not comparable with v5.1 or v5.0.2.",
   "models": [
     {
@@ -15,7 +15,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 128,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 4.0,
@@ -84,7 +84,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 108,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 8.0,
@@ -153,7 +153,7 @@
       "contextWindow": 1050000,
       "speedTokPerSec": 54,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 8.0,
@@ -224,7 +224,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 126,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 3.0,
@@ -246,7 +246,7 @@
         "frontierCode": 44.4,
         "hleDiamond": 71.3,
         "liveBench": 85.7,
-        "arenaText": 1517,
+        "arenaText": 1518,
         "arenaWebDev": 1762
       },
       "reasoning": {
@@ -257,7 +257,7 @@
         "notes": "Sticker price ($3/$15) is lower than GPT-6.3 Astra, yet real AA task cost ($7.54) is below Astra ($8.71) because Neon writes 158k tokens/task (51% reasoning) versus Astra's 52.6k."
       },
       "caveats": [
-        "#1 overall on LiveBench 2.0 (85.7 on the Dec 16 release). LMArena Text is 1,517 Elo (4th on the Dec 23 board). LMArena WebDev is 1,762 Elo.",
+        "#1 overall on LiveBench 2.0 (85.7 on the Dec 16 release). LMArena Text is 1,518 Elo on the Dec 24 board. LMArena WebDev is 1,762 Elo.",
         "Lower per-token rate than Astra, with higher output-token volume on the AA Index run."
       ],
       "sources": [
@@ -295,7 +295,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 168,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -364,7 +364,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 86,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 4.0,
@@ -386,7 +386,7 @@
         "frontierCode": 40.6,
         "hleDiamond": 69.1,
         "liveBench": 82.2,
-        "arenaText": 1528,
+        "arenaText": 1529,
         "arenaWebDev": 1758
       },
       "reasoning": {
@@ -394,10 +394,10 @@
         "outputTokensPerTaskK": 133.7,
         "reasoningSharePct": 54,
         "timePerTaskMin": 26.2,
-        "notes": "LMArena Text is 1,528 Elo on the Dec 23 board, second to GPT-6.3 Astra Max at 1,552. Gemini 4 Neon still leads Carbon on the AA Intelligence Index v5.1.1 (59.4 vs 55.3) and LiveBench 2.0."
+        "notes": "LMArena Text is 1,529 Elo on the Dec 24 board, second to GPT-6.3 Astra Max at 1,552. Gemini 4 Neon still leads Carbon on the AA Intelligence Index v5.1.1 (59.4 vs 55.3) and LiveBench 2.0."
       },
       "caveats": [
-        "LMArena Text is 1,528 Elo, behind GPT-6.3 Astra Max at 1,552. Still behind Gemini 4 Neon on the AA Intelligence Index and LiveBench 2.0.",
+        "LMArena Text is 1,529 Elo, behind GPT-6.3 Astra Max at 1,552. Still behind Gemini 4 Neon on the AA Intelligence Index and LiveBench 2.0.",
         "AA task cost is $8.75 at 133.7k output tokens. Token and reasoning-share cells are from the v5.1.1 run."
       ],
       "sources": [
@@ -431,7 +431,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 256,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 1.5,
@@ -506,7 +506,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 117,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 4.0,
@@ -565,7 +565,7 @@
       "contextWindow": 1050000,
       "speedTokPerSec": 63,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -631,7 +631,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 149,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -690,7 +690,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 196,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 1.5,
@@ -752,7 +752,7 @@
       "contextWindow": 1050000,
       "speedTokPerSec": 50,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 1.0,
@@ -774,7 +774,7 @@
         "frontierCode": 42.1,
         "hleDiamond": 47.3,
         "liveBench": 76.9,
-        "arenaText": 1475,
+        "arenaText": 1474,
         "arenaWebDev": 1694
       },
       "reasoning": {
@@ -810,7 +810,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 80,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 0.8,
@@ -881,7 +881,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 35,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -948,7 +948,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 121,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 4.0,
@@ -970,7 +970,7 @@
         "frontierCode": 27.9,
         "hleDiamond": 39.0,
         "liveBench": 67.8,
-        "arenaText": 1513,
+        "arenaText": 1515,
         "arenaWebDev": 1644
       },
       "reasoning": {
@@ -978,7 +978,7 @@
         "outputTokensPerTaskK": 116.7,
         "reasoningSharePct": 60,
         "timePerTaskMin": 15.0,
-        "notes": "LMArena Text is 1,513 Elo on the Dec 23 board. AA Intelligence Index v5.1.1 is 40.3 at $8.32 per task. Muse Wonder Full still has no public API price on Meta's pricing page."
+        "notes": "LMArena Text is 1,515 Elo on the Dec 24 board. AA Intelligence Index v5.1.1 is 40.3 at $8.32 per task. Muse Wonder Full still has no public API price on Meta's pricing page."
       },
       "caveats": [
         "At $4/$20, AA task cost is $8.32, above Gemini 4 Neon ($7.54) and GPT-6.2 Sol ($1.14).",
@@ -1015,7 +1015,7 @@
       "contextWindow": 984000,
       "speedTokPerSec": 84,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 1.413,
@@ -1081,7 +1081,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 95,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 1.4,
@@ -1147,7 +1147,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 233,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 0.3,
@@ -1222,7 +1222,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 245,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 0.07,
@@ -1245,7 +1245,7 @@
         "hleDiamond": 29.0,
         "liveBench": 66.3,
         "arenaText": null,
-        "arenaWebDev": 1653
+        "arenaWebDev": 1652
       },
       "reasoning": {
         "costPerTaskUsd": 0.0932,
@@ -1292,7 +1292,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 138,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 1.0,
@@ -1354,7 +1354,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 213,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 0.21,
@@ -1430,7 +1430,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 337,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 1.0,
@@ -1496,7 +1496,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 258,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 0.1,
@@ -1559,7 +1559,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 353,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 0.105,
@@ -1634,7 +1634,7 @@
       "contextWindow": 500000,
       "speedTokPerSec": 97,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -1697,7 +1697,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 96,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 0.834,
@@ -1760,7 +1760,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 151,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 0.28,
@@ -1816,7 +1816,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 46,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 0.435,
@@ -1880,7 +1880,7 @@
       "contextWindow": 1050000,
       "speedTokPerSec": 141,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 0.1,
@@ -1942,7 +1942,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 108,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 0.7,
@@ -2004,7 +2004,7 @@
       "contextWindow": 984000,
       "speedTokPerSec": 99,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 0.06,
@@ -2066,7 +2066,7 @@
       "contextWindow": 524288,
       "speedTokPerSec": 220,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
           "input": 0.1,
@@ -2122,14 +2122,14 @@
       "contextWindow": 1048576,
       "speedTokPerSec": null,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-25",
       "pricing": {
         "direct": {
-          "input": 0.4476,
-          "output": 2.2378,
-          "cachedInput": 0.0224,
+          "input": 0.4492,
+          "output": 2.2458,
+          "cachedInput": 0.0225,
           "providerLabel": "Volcengine Ark China (CNY list, ECB conversion)",
-          "notes": "Ark list price is CNY 3.00 input / CNY 0.15 cache-hit / CNY 15.00 output per 1M non-audio tokens, for inputs up to 1024K. USD uses the 2026-12-23 ECB reference rate, 1 USD = 6.703 CNY. Audio input is a separate CNY 45 / CNY 2.25 cache-hit rate. The low-priority tier is half of standard input and output (CNY 1.50 / CNY 7.50) and is not the plotted rate."
+          "notes": "Ark list price is CNY 3.00 input / CNY 0.15 cache-hit / CNY 15.00 output per 1M non-audio tokens, for inputs up to 1024K. USD uses the 2026-12-24 ECB reference rate, 1 USD = 6.6791 CNY. Audio input is a separate CNY 45 / CNY 2.25 cache-hit rate. The low-priority tier is half of standard input and output (CNY 1.50 / CNY 7.50) and is not the plotted rate."
         },
         "westernHosted": null
       },
