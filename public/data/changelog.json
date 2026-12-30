@@ -2,6 +2,90 @@
   "schemaVersion": "1.0.0",
   "entries": [
     {
+      "date": "2026-12-30",
+      "category": "new_model",
+      "title": "Add Kimi K3.2 Flash Max after the official API went live",
+      "summary": "Moonshot released Kimi K3.2 Flash on 2026-12-22. The live Kimi API platform now serves kimi-k3.2-flash at $0.30 input / $1.20 output / $0.006 cache hit per 1M tokens, with a 1,048,576-token context and default max effort. Weights are not published, so the license is proprietary. Independent scores: AA Intelligence Index v5.1.1 43.7, FrontierCode-AA 2.0 30.3, HLE-Diamond 39.3, LiveBench 2.0 70.3, LMArena Text Max 1,460, WebDev Max 1,772. AA task cost is $1.64 at 297k output tokens. Modal on OpenRouter matches the direct list. Fireworks and Together do not list the model.",
+      "models": [
+        "kimi-k3-2-flash-max"
+      ],
+      "sourceUrl": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart"
+    },
+    {
+      "date": "2026-12-30",
+      "category": "benchmark_shift",
+      "title": "LMArena Text board updates to Dec 28",
+      "summary": "The Dec 28 style-controlled LMArena Text board moved seven effort-matched ratings after half-up rounding: GPT-6.3 Astra Max 1,552 to 1,551, Gemini 4 Carbon High 1,529 to 1,531, Gemini 4 Neon xHigh 1,518 to 1,519, Muse Wonder Max 1,515 to 1,514, Claude Fable 5.2 Max 1,505 to 1,504, Gemini 4 Hydrogen xHigh 1,495 to 1,498, and Gemini Helium xHigh 1,497 to 1,496. MiMo-V2.6-Pro stays 1,481, GPT-6.1 Terra Max stays 1,474, and GPT-6.2 Sol Max stays 1,465. Effort-mismatched rows were not copied.",
+      "models": [
+        "gpt-6-3-astra-max",
+        "gemini-4-carbon-high",
+        "gemini-4-neon-xhigh",
+        "muse-wonder-max",
+        "claude-fable-5-2-max",
+        "gemini-4-hydrogen-xhigh",
+        "gemini-helium-xhigh"
+      ],
+      "sourceUrl": "https://lmarena.ai/leaderboard/text"
+    },
+    {
+      "date": "2026-12-30",
+      "category": "benchmark_shift",
+      "title": "LMArena WebDev board updates to Dec 29; Opus 5.6 Max now listed",
+      "summary": "The Dec 29 LMArena WebDev board moved matched ratings after half-up rounding and now lists Claude Opus 5.6 Max at 1,914. Other moves: GPT-6.3 Astra Max 1,938 to 1,933, Opus 5.5 Max 1,820 to 1,821, Gemini 4 Neon xHigh 1,762 to 1,760, Gemini Helium xHigh 1,756 to 1,754, MiniMax-M4 1,732 to 1,735, Qwen4-Max xHigh 1,736 to 1,734, Gemini 4 Hydrogen xHigh 1,697 to 1,698, DeepSeek V4.1 Flash 1214 Max 1,701 to 1,695, GLM-5.4 Max 1,692 to 1,693, Mistral 5 Flash max 1,657 to 1,656, Muse Ember 1.1 Max 1,652 to 1,656, Muse Wonder Max 1,644 to 1,642, and MiMo-V2.6-Pro 1,625 to 1,627. Carbon High stays 1,758, Sol Max stays 1,756, Terra Max stays 1,694, Seed-2.2-turbo stays 1,671, Grok 4.7 xHigh stays 1,641, Nano max stays 1,607, and Luna Max stays 1,581. Fable xHigh, Sonnet xHigh/High, Haiku High, Kimi K3.1 Pro Max, and unlabeled rows were not copied onto mismatched plotted runs.",
+      "models": [
+        "claude-opus-5-6-max",
+        "gpt-6-3-astra-max",
+        "claude-opus-5-5-max",
+        "gemini-4-neon-xhigh",
+        "gemini-helium-xhigh",
+        "minimax-m4-max",
+        "qwen4-max",
+        "gemini-4-hydrogen-xhigh",
+        "deepseek-v4-1-flash-1214-max",
+        "glm-5-4-max",
+        "mistral-5-flash-max",
+        "muse-ember-1-1-max",
+        "muse-wonder-max",
+        "mimo-v2-6-pro"
+      ],
+      "sourceUrl": "https://lmarena.ai/leaderboard/code/webdev"
+    },
+    {
+      "date": "2026-12-30",
+      "category": "benchmark_shift",
+      "title": "Artificial Analysis task costs move for six plotted runs",
+      "summary": "Artificial Analysis Intelligence Index task costs changed while plotted token counts stayed the same: Gemini 4 Neon xHigh $7.54 to $10.81, Qwen4 Max $3.65 to $2.38, GLM-5.4 Max $6.57 to $9.25, ERNIE 5.5 Flash $1.15 to $0.79, Qwen4 35B A3B xHigh $0.69 to $0.24, and Mistral Large 4 High $2.77 to $1.79. AA now prices Qwen4 Max at the US/International $1.50/$4.50 list. One-decimal index scores, FrontierCode-AA 2.0, and HLE-Diamond for tracked models were unchanged. AA output speed and time per task were left at the previously recorded rolling figures.",
+      "models": [
+        "gemini-4-neon-xhigh",
+        "qwen4-max",
+        "glm-5-4-max",
+        "ernie-5-5-flash",
+        "qwen4-35b-a3b-xhigh",
+        "mistral-large-4-high"
+      ],
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+      "date": "2026-12-30",
+      "category": "price_change",
+      "title": "Doubao Seed 2.2 Turbo USD conversion uses the Dec 29 ECB rate",
+      "summary": "Volcengine Ark list prices are unchanged at CNY 3.00 input / CNY 0.15 cache-hit / CNY 15.00 output per 1M non-audio tokens. The latest ECB reference rate is 2026-12-29, 1 USD = 6.6726 CNY. Converted input moves from $0.4492 to $0.4496 and output from $2.2458 to $2.2480. Cached input stays $0.0225. The low-priority half-price tier is still not plotted.",
+      "models": [
+        "doubao-seed-2-2-turbo"
+      ],
+      "sourceUrl": "https://api.frankfurter.app/latest?from=USD&to=CNY"
+    },
+    {
+      "date": "2026-12-30",
+      "category": "caveat",
+      "title": "Together AI no longer lists Qwen4 Max on serverless",
+      "summary": "Together's Qwen4 Max model page says the model is not available on Together Serverless, and the current Together serverless catalog does not list Qwen/Qwen4-Max. The plotted Western rate stays $1.50/$4.50/$0.075 from QwenCloud US-Virginia and Fireworks.",
+      "models": [
+        "qwen4-max"
+      ],
+      "sourceUrl": "https://www.together.ai/models/qwen4-max"
+    },
+    {
       "date": "2026-12-25",
       "category": "benchmark_shift",
       "title": "LMArena Text board updates to Dec 24; Ember WebDev rounds to 1,652",
