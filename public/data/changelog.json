@@ -2,6 +2,52 @@
   "schemaVersion": "1.0.0",
   "entries": [
     {
+      "date": "2026-12-31",
+      "category": "caveat",
+      "title": "Hy4 China discount extended; international page still ends Dec 31",
+      "summary": "Tencent Hy4 international list price is unchanged at $0.834 input / $2.501 output / $0.042 cached input per 1M tokens, and that list price remains the plotted rate. The international TokenHub page, last updated 2026-12-28, still ends the 50% discount at 2026-12-31 23:59:59 Beijing time. The China TokenHub page, updated 2026-12-31 08:59 Beijing time, extends the 50% discount through 2027-03-31 23:59:59 Beijing time.",
+      "models": [
+        "tencent-hy4"
+      ],
+      "sourceUrl": "https://cloud.tencent.com/document/product/1823/130055"
+    },
+    {
+      "date": "2026-12-31",
+      "category": "benchmark_shift",
+      "title": "Artificial Analysis task costs move for seven plotted runs",
+      "summary": "Artificial Analysis Intelligence Index task costs changed while plotted token counts stayed the same: GPT-6.3 Astra Max $8.71 to $9.33, Gemini 4 Neon xHigh $10.81 to $10.79, Gemini 4 Carbon High $8.75 to $8.74, Gemini Helium xHigh $3.80 to $3.78, Gemini 4 Hydrogen xHigh $3.74 to $3.72, Kimi K3.2 Flash Max $1.64 to $1.13, and Grok 4.7 xHigh $16.07 to $14.48. One-decimal index scores for tracked models were unchanged. AA output speed and time per task were left at the previously recorded rolling figures.",
+      "models": [
+        "gpt-6-3-astra-max",
+        "gemini-4-neon-xhigh",
+        "gemini-4-carbon-high",
+        "gemini-helium-xhigh",
+        "gemini-4-hydrogen-xhigh",
+        "kimi-k3-2-flash-max",
+        "grok-4-7-xhigh"
+      ],
+      "sourceUrl": "https://artificialanalysis.ai/leaderboards/models"
+    },
+    {
+      "date": "2026-12-31",
+      "category": "caveat",
+      "title": "Fireworks lists Kimi K3.2 Flash at the direct list rate",
+      "summary": "Fireworks serverless now lists Kimi K3.2 Flash at $0.30 input / $1.20 output / $0.006 cached input per 1M tokens. No US-only Fireworks row is published. The plotted Western rate stays $0.30/$1.20/$0.006. Modal on OpenRouter still matches. Together serverless still does not list the model.",
+      "models": [
+        "kimi-k3-2-flash-max"
+      ],
+      "sourceUrl": "https://docs.fireworks.ai/serverless/pricing"
+    },
+    {
+      "date": "2026-12-31",
+      "category": "price_change",
+      "title": "Doubao Seed 2.2 Turbo USD conversion uses the Dec 30 ECB rate",
+      "summary": "Volcengine Ark list prices are unchanged at CNY 3.00 input / CNY 0.15 cache-hit / CNY 15.00 output per 1M non-audio tokens. The latest ECB reference rate is 2026-12-30, 1 USD = 6.6621 CNY. Converted input moves from $0.4496 to $0.4503 and output from $2.2480 to $2.2515. Cached input stays $0.0225. The low-priority half-price tier is still not plotted.",
+      "models": [
+        "doubao-seed-2-2-turbo"
+      ],
+      "sourceUrl": "https://api.frankfurter.app/latest?from=USD&to=CNY"
+    },
+    {
       "date": "2026-12-30",
       "category": "new_model",
       "title": "Add Kimi K3.2 Flash Max after the official API went live",
