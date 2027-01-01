@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "lastUpdated": "2026-12-31",
+  "lastUpdated": "2027-01-01",
   "methodologyNote": "Every price and benchmark score is pulled from primary pricing schedules and independent evaluation suites (Artificial Analysis Intelligence Index v5.1.1, LiveBench 2.0, LMArena). No scores are estimated from memory; missing cells remain null. Index v5.1.1 scores are not comparable with v5.1 or v5.0.2.",
   "models": [
     {
@@ -15,7 +15,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 128,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 4.0,
@@ -84,7 +84,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 108,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 8.0,
@@ -153,7 +153,7 @@
       "contextWindow": 1050000,
       "speedTokPerSec": 54,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 8.0,
@@ -213,6 +213,69 @@
       ]
     },
     {
+      "id": "grok-5-high",
+      "name": "Grok 5",
+      "variant": "High effort",
+      "provider": "xAI",
+      "country": "United States",
+      "region": "US",
+      "license": "proprietary",
+      "releaseDate": "2026-12-31",
+      "contextWindow": 576000,
+      "speedTokPerSec": 159,
+      "verificationStatus": "independent",
+      "lastVerified": "2027-01-01",
+      "pricing": {
+        "direct": {
+          "input": 2.0,
+          "output": 6.0,
+          "cachedInput": 0.2,
+          "providerLabel": "SpaceXSI Direct API",
+          "notes": "List price for grok-5-beta. The beta rate is 50% off ($1.00 / $3.00 / $0.10) and is not plotted. Prompts of 256K tokens or more reprice the whole request to the list long-context rate of $4.00 / $12.00 / $0.40. API access is limited to selected enterprise teams during the beta."
+        },
+        "westernHosted": null
+      },
+      "benchmarks": {
+        "aaIndex": 59.8,
+        "frontierCode": 47.8,
+        "hleDiamond": 59.4,
+        "liveBench": null,
+        "arenaText": null,
+        "arenaWebDev": null
+      },
+      "reasoning": {
+        "costPerTaskUsd": 2.98,
+        "outputTokensPerTaskK": 43.1,
+        "reasoningSharePct": 23,
+        "timePerTaskMin": 4.5,
+        "notes": "Artificial Analysis leaderboard row is Grok 5 High: Intelligence Index v5.1.1 score 59.8, $2.98 per task, 43.1k output tokens (23% reasoning), 4.5 minutes, 159 tok/s. The Max run scores 59.6 and costs $6.97, so High is the plotted effort."
+      },
+      "caveats": [
+        "Released 2026-12-31 by SpaceXSI, formerly documented as xAI. The radar provider label stays xAI so the existing icon mapping applies.",
+        "Official context window is 576,000 tokens. Artificial Analysis lists 500k.",
+        "Beta access is limited to selected enterprise teams. The US regional endpoint currently lists only grok-4.7 and grok-4.6. No Bedrock, Vertex, or OpenRouter listing was verified, so westernHosted stays null.",
+        "LiveBench 2.0 (release 2026-12-16) and the LMArena Text (Dec 28) and WebDev (Dec 29) boards do not list Grok 5."
+      ],
+      "sources": [
+        {
+          "label": "SpaceXSI Grok 5 Beta docs",
+          "url": "https://docs.grok.com/developers/grok-5-beta"
+        },
+        {
+          "label": "SpaceXSI API pricing",
+          "url": "https://docs.grok.com/developers/pricing"
+        },
+        {
+          "label": "Artificial Analysis Grok 5",
+          "url": "https://artificialanalysis.ai/models/grok-5"
+        },
+        {
+          "label": "Artificial Analysis Leaderboard",
+          "url": "https://artificialanalysis.ai/leaderboards/models"
+        }
+      ]
+    },
+    {
       "id": "gemini-4-neon-xhigh",
       "name": "Gemini 4 Neon",
       "variant": "Xhigh effort",
@@ -224,7 +287,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 126,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 3.0,
@@ -295,7 +358,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 168,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -364,7 +427,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 86,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 4.0,
@@ -431,7 +494,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 256,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 1.5,
@@ -506,7 +569,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 117,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 4.0,
@@ -565,7 +628,7 @@
       "contextWindow": 1050000,
       "speedTokPerSec": 63,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -631,7 +694,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 149,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -690,7 +753,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 196,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 1.5,
@@ -752,7 +815,7 @@
       "contextWindow": 1050000,
       "speedTokPerSec": 50,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 1.0,
@@ -810,7 +873,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 80,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 0.8,
@@ -881,7 +944,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 35,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -948,7 +1011,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 142,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 0.3,
@@ -1044,7 +1107,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 121,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 4.0,
@@ -1111,7 +1174,7 @@
       "contextWindow": 984000,
       "speedTokPerSec": 84,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 1.413,
@@ -1178,7 +1241,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 95,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 1.4,
@@ -1244,7 +1307,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 233,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 0.3,
@@ -1319,7 +1382,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 245,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 0.07,
@@ -1389,7 +1452,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 138,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 1.0,
@@ -1451,7 +1514,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 213,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 0.21,
@@ -1527,7 +1590,7 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 337,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 1.0,
@@ -1593,7 +1656,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 258,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 0.1,
@@ -1656,7 +1719,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 353,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 0.105,
@@ -1731,7 +1794,7 @@
       "contextWindow": 500000,
       "speedTokPerSec": 97,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 2.0,
@@ -1794,14 +1857,14 @@
       "contextWindow": 1048576,
       "speedTokPerSec": 96,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 0.834,
           "output": 2.501,
           "cachedInput": 0.042,
           "providerLabel": "Tencent Hunyuan API",
-          "notes": "International TokenHub list price. The international page, last updated 2026-12-28, still says Hy4 is billed at 50% of list ($0.417 / $1.2505 / $0.021) through 2026-12-31 23:59:59 Beijing time. The China TokenHub page, updated 2026-12-31 08:59 Beijing time, extends that 50% discount through 2027-03-31 23:59:59 Beijing time. The radar plots the international list price."
+          "notes": "International TokenHub list price. Both the international page, last updated 2026-12-31 16:15:39, and the China TokenHub page, updated 2026-12-31 14:15 Beijing time, bill Hy4 at 50% of list through 2027-03-31 23:59:59 Beijing time. The radar plots the international list price."
         },
         "westernHosted": {
           "input": 0.834,
@@ -1828,7 +1891,7 @@
       },
       "caveats": [
         "Low AA-Omniscience non-hallucination score (10.93%) on the current AA page.",
-        "International TokenHub still lists the 50% discount through 2026-12-31 23:59:59 Beijing time. China TokenHub extended the same 50% discount through 2027-03-31 23:59:59 Beijing time. The plotted rate is the $0.834 / $2.501 / $0.042 international list price."
+        "International and China TokenHub both list the 50% discount through 2027-03-31 23:59:59 Beijing time. The plotted rate is the $0.834 / $2.501 / $0.042 international list price."
       ],
       "sources": [
         {
@@ -1865,7 +1928,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 151,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 0.28,
@@ -1921,7 +1984,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 46,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 0.435,
@@ -1985,7 +2048,7 @@
       "contextWindow": 1050000,
       "speedTokPerSec": 141,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 0.1,
@@ -2047,7 +2110,7 @@
       "contextWindow": 1000000,
       "speedTokPerSec": 108,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 0.7,
@@ -2109,7 +2172,7 @@
       "contextWindow": 984000,
       "speedTokPerSec": 99,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 0.06,
@@ -2171,14 +2234,14 @@
       "contextWindow": 524288,
       "speedTokPerSec": 220,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
           "input": 0.1,
           "output": 0.4,
           "cachedInput": 0.01,
           "providerLabel": "Upstage Console (List price)",
-          "notes": "List price remains $0.10/$0.40/$0.01. The 90% promo ($0.01/$0.04/$0.001) ended 2026-12-16 00:00 UTC. Through 2027-01-07 00:00 UTC the short-term rate is $0.03/$0.12/$0.003, then $0.08/$0.32/$0.008."
+          "notes": "List price remains $0.10/$0.40/$0.01. The 90% promo ($0.01/$0.04/$0.001) ended 2026-12-16 00:00 UTC. Through 2027-01-07 00:00 UTC the short-term rate is $0.03/$0.12/$0.003, then $0.08/$0.32/$0.008. Contributor mode is scheduled from 2027-01-04 05:00 UTC at $0.01/$0.04/$0.001 through 2027-01-18 00:00 UTC, then $0.03/$0.12/$0.003. Promo and contributor rates are not plotted."
         },
         "westernHosted": null
       },
@@ -2198,7 +2261,7 @@
         "notes": "AA run writes 227.3k output tokens per task (69% reasoning) and costs $1.09 at list price."
       },
       "caveats": [
-        "List price stays $0.10/$0.40. The short-term rate is $0.03/$0.12 through 2027-01-07 00:00 UTC; the 90% promo ended 2026-12-16."
+        "List price stays $0.10/$0.40. The short-term rate is $0.03/$0.12 through 2027-01-07 00:00 UTC; the 90% promo ended 2026-12-16. Contributor mode, which stores prompts and responses for training, is scheduled from 2027-01-04 05:00 UTC and is not the plotted rate."
       ],
       "sources": [
         {
@@ -2227,14 +2290,14 @@
       "contextWindow": 1048576,
       "speedTokPerSec": null,
       "verificationStatus": "independent",
-      "lastVerified": "2026-12-31",
+      "lastVerified": "2027-01-01",
       "pricing": {
         "direct": {
-          "input": 0.4503,
-          "output": 2.2515,
+          "input": 0.45,
+          "output": 2.2501,
           "cachedInput": 0.0225,
           "providerLabel": "Volcengine Ark China (CNY list, ECB conversion)",
-          "notes": "Ark list price is CNY 3.00 input / CNY 0.15 cache-hit / CNY 15.00 output per 1M non-audio tokens, for inputs up to 1024K. USD uses the 2026-12-30 ECB reference rate, 1 USD = 6.6621 CNY. Audio input is a separate CNY 45 / CNY 2.25 cache-hit rate. The low-priority tier is half of standard input and output (CNY 1.50 / CNY 7.50) and is not the plotted rate."
+          "notes": "Ark list price is CNY 3.00 input / CNY 0.15 cache-hit / CNY 15.00 output per 1M non-audio tokens, for inputs up to 1024K. USD uses the 2026-12-31 ECB reference rate, 1 USD = 6.6665 CNY. Audio input is a separate CNY 45 / CNY 2.25 cache-hit rate. The low-priority tier is half of standard input and output (CNY 1.50 / CNY 7.50) and is not the plotted rate."
         },
         "westernHosted": null
       },
