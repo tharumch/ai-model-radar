@@ -2,6 +2,46 @@
   "schemaVersion": "1.0.0",
   "entries": [
     {
+      "date": "2027-01-02",
+      "category": "new_model",
+      "title": "Grok 5 High added from Artificial Analysis",
+      "summary": "Grok 5, released 2026-12-31, is added at high effort. Artificial Analysis Intelligence Index v5.1.1 scores the high run at 59.8, with FrontierCode-AA 2.0 at 47.8%, HLE-Diamond at 59.4%, $2.98 per task, and 43.1k output tokens. The official list price is $2.00 input / $6.00 output / $0.20 cached input per 1M tokens; the 50% beta discount is not plotted. Official context is 576,000 tokens. LiveBench 2.0 and LMArena do not list Grok 5. The US regional endpoint does not serve grok-5-beta, so westernHosted is null.",
+      "models": [
+        "grok-5-high"
+      ],
+      "sourceUrl": "https://artificialanalysis.ai/models/grok-5"
+    },
+    {
+      "date": "2027-01-02",
+      "category": "caveat",
+      "title": "Hy4 international discount extended through March 31",
+      "summary": "Tencent Hy4 international list price is unchanged at $0.834 input / $2.501 output / $0.042 cached input per 1M tokens, and that list price remains the plotted rate. The international TokenHub page, last updated 2026-12-31 16:15:39, now extends the 50% discount through 2027-03-31 23:59:59 Beijing time. The China TokenHub page lists the same extension.",
+      "models": [
+        "tencent-hy4"
+      ],
+      "sourceUrl": "https://www.tencentcloud.com/document/product/1300/78937?lang=en"
+    },
+    {
+      "date": "2027-01-02",
+      "category": "price_change",
+      "title": "Doubao Seed 2.2 Turbo USD conversion updated",
+      "summary": "Ark CNY list prices are unchanged at CNY 3.00 input / CNY 0.15 cache-hit / CNY 15.00 output per 1M tokens. USD amounts now use the 2026-12-31 ECB reference rate, 1 USD = 6.6665 CNY: $0.4500 input, $2.2501 output, and $0.0225 cached input. The low-priority half price is not plotted.",
+      "models": [
+        "doubao-seed-2-2-turbo"
+      ],
+      "sourceUrl": "https://api.frankfurter.app/latest?from=USD&to=CNY"
+    },
+    {
+      "date": "2027-01-02",
+      "category": "caveat",
+      "title": "Solar Mini 4.5 contributor schedule noted",
+      "summary": "Solar Mini 4.5 list price remains $0.10 input / $0.40 output / $0.01 cached input per 1M tokens, and that list price remains the plotted rate. The short-term rate stays $0.03 / $0.12 / $0.003 through 2027-01-07 00:00 UTC, then $0.08 / $0.32 / $0.008. Contributor mode is scheduled from 2027-01-04 05:00 UTC at $0.01 / $0.04 / $0.001 through 2027-01-18, then $0.03 / $0.12 / $0.003. Promo and contributor rates are not plotted.",
+      "models": [
+        "solar-mini-4-5"
+      ],
+      "sourceUrl": "https://www.upstage.ai/pricing/api"
+    },
+    {
       "date": "2026-12-31",
       "category": "caveat",
       "title": "Hy4 China discount extended; international page still ends Dec 31",
